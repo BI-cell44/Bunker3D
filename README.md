@@ -1,5 +1,9 @@
 # Dernier Bunker
 
+**Jouer en ligne : https://bi-cell44.github.io/Bunker3D/**
+
+Un jeu gratuit de T&A Studio, une petite équipe bénévole qui fait aussi [Turf Hockey 3D](https://bi-cell44.github.io/hockey-en-ligne/), [Gangstamen](https://bi-cell44.github.io/Gangstamen/) et [Cube Adventure](https://bi-cell44.github.io/Cube-Adventure/). Tes retours et ton soutien nous encouragent et paient les jetons d’IA, les modèles 3D et un hébergement pour de futures parties en ligne entre amis : [Ko-fi](https://ko-fi.com/tandastudio) · idées, remarques et bugs : jeu.bunker3d@gmail.com.
+
 Jeu de défense en 3D qui se joue dans le navigateur (Three.js, un seul fichier `index.html`).
 
 ## Jouer

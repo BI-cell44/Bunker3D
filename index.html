@@ -50,6 +50,7 @@ body.touch #hot{flex-direction:row}body.touch .hrow{display:contents}body.touch 
 #hover{position:fixed;pointer-events:none;padding:5px 9px;font-size:13px;border-radius:6px;background:rgba(0,0,0,.75);display:none;white-space:nowrap}
 .ov{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(30,20,10,.55),rgba(5,4,3,.92));padding:16px;z-index:5}
 .ov.hidden,#shop.hidden,.hidden{display:none}
+.ta p{margin:8px 0}.taBox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}.taBox img{background:#fff;padding:5px;border-radius:6px;image-rendering:pixelated}.ta a,#tad a{color:#6cc6ff;font-weight:700}.taJeux{display:grid;gap:8px;margin-top:8px}.taJeux a{display:block;padding:8px 12px;border:1px solid #ffffff30;border-radius:8px;text-decoration:none}.taJeux a span{display:block;font-weight:400;color:#cfd6dd;font-size:14px}#tad{margin-top:12px;overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff30;padding-top:8px;font-size:13px}#tad .tadPiste{display:inline-block;padding-left:100%;animation:tad 50s linear infinite}#tad:hover .tadPiste{animation-play-state:paused}#tad span{margin-right:60px}body.joy .ta a,body.joy #tad a{color:#0b6fb8}body.joy .taJeux a span{color:#4a3f60}@keyframes tad{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .card{max-width:640px;width:100%;padding:26px 28px;max-height:92vh;overflow:auto}
 .card h1{font-size:clamp(36px,7vw,56px);line-height:1.02;color:var(--y);text-shadow:0 4px 0 #000}
 .card p{color:#d8d0c3;margin:10px 0}
@@ -147,6 +148,19 @@ body.touch #order{bottom:250px}
  <div class="theme"><span>Ambiance</span><button data-th="dark">Sombre</button><button data-th="joy">Joyeuse</button></div>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="go" id="play" style="font-size:22px;padding:12px 40px">Jouer</button><span id="best" style="color:var(--dim)"></span></div>
+ <!-- (12 déc., T&A Studio) soutien, avis et autres jeux du studio : jeux gratuits, équipe bénévole -->
+ <details class="cmds ta"><summary>☕ Soutenir · ton avis</summary>
+  <p>Dernier Bunker est un jeu <b>gratuit</b>, fait par une petite <b>équipe bénévole</b> sur son temps libre : T&amp;A Studio. Tes retours, les bugs que tu repères et ton soutien nous encouragent, et nous aident à payer les jetons d’intelligence artificielle qui servent au développement, l’achat de modèles 3D et un hébergement pour de futures parties en ligne entre amis. Merci !</p>
+  <div class="taBox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAAC5AQAAAABc1qPxAAABqElEQVR42u1YMY7bMBCctQSQHf0D6iWi09yfAtiQDAW4Z0VUPkL+gOxoQPKkMK67tBsgOVYEthju7GB2QCE+PfcT/nC+Cv9AoYrICceADYcgiohVfNVErnhPdqyGEJKalBxigWNA9DMsqgzq8+hSnfJD2t8RQ3arW6iuxI4NdUej9NnCMWmC30UuOIL9Vb4HUES0wHvA8XWpbxtgAvVoB1mm1KR0ZCxTaqMjSc5K4NxhWACMgIdwoVECPwHVsJ7ckrA5Rq44pOnRTiaMjgmhTMk83Q5F2gs8AMCsbqGJXJLRnLlvgR/+EqgnuBNQ++zu50MgXNhQ9bYaSM5ogbvn082AlC4pdo4rbDx3Ub6VLrXR7are/p4Qcu8RZffY8MNbPXutjwGbuw2MF8D8PJes2LlbUhsrE4R9tiHPqt5+9WZFR/N8bdOrVxScW1IL5RiwATAsyFY5vbo9I+RbwIYuNc2VSsYykat77TdN2nGIhbsNCNnwIecpagfIapIEv2euuAerDO5mYKszbCj66fU1/fuADVNsyum17rD0u39cXK/WuXx9Dvx3hd/WRQPGYA7FeAAAAABJRU5ErkJggg==" alt="Code QR Ko-fi" width="140" height="140"><div>Scanne le code avec ton téléphone, ou :<br><a href="https://ko-fi.com/tandastudio" target="_blank" rel="noopener">Offrir un café sur ko-fi.com/tandastudio</a><br><br>Une idée, une remarque, un bug ? Écris-nous :<br><a href="mailto:jeu.bunker3d@gmail.com?subject=Une%20remarque%20sur%20Dernier%20Bunker">jeu.bunker3d@gmail.com</a></div></div>
+ </details>
+ <details class="cmds ta"><summary>🕹 Nos autres jeux, gratuits eux aussi</summary>
+  <div class="taJeux">
+   <a href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener"><b>🏑 Turf Hockey 3D</b><span>Le hockey sur gazon et en salle, seul ou à plusieurs, à la manette.</span></a>
+   <a href="https://bi-cell44.github.io/Gangstamen/" target="_blank" rel="noopener"><b>🚗 Gangstamen</b><span>Course-poursuite, sauts et police aux trousses dans les vraies rues de Nantes.</span></a>
+   <a href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener"><b>🧊 Cube Adventure</b><span>Un monde de blocs, des slimes, des boss géants et des donjons, seul ou à 4.</span></a>
+  </div>
+ </details>
+ <div id="tad"><div class="tadPiste"><span>☕ Dernier Bunker est gratuit, fait par une équipe bénévole : <a href="https://ko-fi.com/tandastudio" target="_blank" rel="noopener">soutiens-nous sur Ko-fi</a></span><span>🏑 Turf Hockey 3D : le hockey sur gazon et en salle — <a href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener">jouer</a></span><span>🚗 Gangstamen : course-poursuite dans les vraies rues de Nantes — <a href="https://bi-cell44.github.io/Gangstamen/" target="_blank" rel="noopener">jouer</a></span><span>🧊 Cube Adventure : blocs, slimes et boss géants — <a href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener">jouer</a></span><span>✉ Une idée, un bug ? <a href="mailto:jeu.bunker3d@gmail.com">jeu.bunker3d@gmail.com</a></span></div></div>
  <details class="cmds"><summary>Commandes</summary>
  <div class="keys tonly">
   <span><b>Joystick gauche</b></span><span>Se déplacer</span>
