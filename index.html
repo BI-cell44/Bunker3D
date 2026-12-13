@@ -50,7 +50,6 @@ body.touch #hot{flex-direction:row}body.touch .hrow{display:contents}body.touch 
 #hover{position:fixed;pointer-events:none;padding:5px 9px;font-size:13px;border-radius:6px;background:rgba(0,0,0,.75);display:none;white-space:nowrap}
 .ov{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(30,20,10,.55),rgba(5,4,3,.92));padding:16px;z-index:5}
 .ov.hidden,#shop.hidden,.hidden{display:none}
-.ta p{margin:8px 0}.taBox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}.taBox img{background:#fff;padding:5px;border-radius:6px;image-rendering:pixelated}.ta a,#tad a{color:#6cc6ff;font-weight:700}.taJeux{display:grid;gap:8px;margin-top:8px}.taJeux a{display:block;padding:8px 12px;border:1px solid #ffffff30;border-radius:8px;text-decoration:none}.taJeux a span{display:block;font-weight:400;color:#cfd6dd;font-size:14px}#tad{margin-top:12px;overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff30;padding-top:8px;font-size:13px}#tad .tadPiste{display:inline-block;padding-left:100%;animation:tad 50s linear infinite}#tad:hover .tadPiste{animation-play-state:paused}#tad span{margin-right:60px}body.joy .ta a,body.joy #tad a{color:#0b6fb8}body.joy .taJeux a span{color:#4a3f60}@keyframes tad{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .card{max-width:640px;width:100%;padding:26px 28px;max-height:92vh;overflow:auto}
 .card h1{font-size:clamp(36px,7vw,56px);line-height:1.02;color:var(--y);text-shadow:0 4px 0 #000}
 .card p{color:#d8d0c3;margin:10px 0}
@@ -114,9 +113,7 @@ body.touch #order{bottom:250px}
 #bsell.on{background:var(--red);border-color:var(--red)}
 @media(max-width:600px){body.touch #top{left:12px;transform:none;top:118px;width:170px}body.touch #bl{top:176px}}
 @media(max-height:520px){.stick{bottom:70px;width:108px;height:108px}body.touch #bl{top:auto;bottom:12px;width:118px;padding:6px 10px}body.touch #top{width:34vw}body.touch #tr{gap:6px}body.touch #tr button{min-height:38px;padding:5px 10px;font-size:14px}}
-</style><!-- (12 déc.) Mesure d’audience GoatCounter (sans cookie) : seulement sur la page publique, jamais avec Do Not Track ou Global Privacy Control -->
-<script>if(/\.github\.io$/.test(location.hostname)&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://bunker3d.goatcounter.com/count';document.head.appendChild(s);}</script>
-</head><body>
+</style></head><body>
 <div id="view"></div>
 <div id="vig"></div>
 <div id="tl" class="panel"><div class="disp" id="wv">Préparation</div><div class="coins"><span class="coin"></span><span id="coins">0</span></div><div id="left" style="font-size:13px;color:var(--dim)"></div></div>
@@ -150,19 +147,6 @@ body.touch #order{bottom:250px}
  <div class="theme"><span>Ambiance</span><button data-th="dark">Sombre</button><button data-th="joy">Joyeuse</button></div>
  </div>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="go" id="play" style="font-size:22px;padding:12px 40px">Jouer</button><span id="best" style="color:var(--dim)"></span></div>
- <!-- (12 déc., T&A Studio) soutien, avis et autres jeux du studio : jeux gratuits, équipe bénévole -->
- <details class="cmds ta"><summary>☕ Soutenir · ton avis</summary>
-  <p>Dernier Bunker est un jeu <b>gratuit</b>, fait par une petite <b>équipe bénévole</b> sur son temps libre : T&amp;A Studio. Tes retours, les bugs que tu repères et ton soutien nous encouragent, et nous aident à payer les jetons d’intelligence artificielle qui servent au développement, l’achat de modèles 3D et un hébergement pour de futures parties en ligne entre amis. Merci !</p>
-  <div class="taBox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAAC5AQAAAABc1qPxAAABqElEQVR42u1YMY7bMBCctQSQHf0D6iWi09yfAtiQDAW4Z0VUPkL+gOxoQPKkMK67tBsgOVYEthju7GB2QCE+PfcT/nC+Cv9AoYrICceADYcgiohVfNVErnhPdqyGEJKalBxigWNA9DMsqgzq8+hSnfJD2t8RQ3arW6iuxI4NdUej9NnCMWmC30UuOIL9Vb4HUES0wHvA8XWpbxtgAvVoB1mm1KR0ZCxTaqMjSc5K4NxhWACMgIdwoVECPwHVsJ7ckrA5Rq44pOnRTiaMjgmhTMk83Q5F2gs8AMCsbqGJXJLRnLlvgR/+EqgnuBNQ++zu50MgXNhQ9bYaSM5ogbvn082AlC4pdo4rbDx3Ub6VLrXR7are/p4Qcu8RZffY8MNbPXutjwGbuw2MF8D8PJes2LlbUhsrE4R9tiHPqt5+9WZFR/N8bdOrVxScW1IL5RiwATAsyFY5vbo9I+RbwIYuNc2VSsYykat77TdN2nGIhbsNCNnwIecpagfIapIEv2euuAerDO5mYKszbCj66fU1/fuADVNsyum17rD0u39cXK/WuXx9Dvx3hd/WRQPGYA7FeAAAAABJRU5ErkJggg==" alt="Code QR Ko-fi" width="140" height="140"><div>Scanne le code avec ton téléphone, ou :<br><a href="https://ko-fi.com/tandastudio" target="_blank" rel="noopener">Offrir un café sur ko-fi.com/tandastudio</a><br><br>Une idée, une remarque, un bug ? Écris-nous :<br><a href="mailto:jeu.bunker3d@gmail.com?subject=Une%20remarque%20sur%20Dernier%20Bunker">jeu.bunker3d@gmail.com</a></div></div>
- </details>
- <details class="cmds ta"><summary>🕹 Nos autres jeux, gratuits eux aussi</summary>
-  <div class="taJeux">
-   <a href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener"><b>🏑 Turf Hockey 3D</b><span>Le hockey sur gazon et en salle, seul ou à plusieurs, à la manette.</span></a>
-   <a href="https://bi-cell44.github.io/Gangstamen/" target="_blank" rel="noopener"><b>🚗 Gangstamen</b><span>Course-poursuite, sauts et police aux trousses dans les vraies rues de Nantes.</span></a>
-   <a href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener"><b>🧊 Cube Adventure</b><span>Un monde de blocs, des slimes, des boss géants et des donjons, seul ou à 4.</span></a>
-  </div>
- </details>
- <div id="tad"><div class="tadPiste"><span>☕ Dernier Bunker est gratuit, fait par une équipe bénévole : <a href="https://ko-fi.com/tandastudio" target="_blank" rel="noopener">soutiens-nous sur Ko-fi</a></span><span>🏑 Turf Hockey 3D : le hockey sur gazon et en salle — <a href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener">jouer</a></span><span>🚗 Gangstamen : course-poursuite dans les vraies rues de Nantes — <a href="https://bi-cell44.github.io/Gangstamen/" target="_blank" rel="noopener">jouer</a></span><span>🧊 Cube Adventure : blocs, slimes et boss géants — <a href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener">jouer</a></span><span>✉ Une idée, un bug ? <a href="mailto:jeu.bunker3d@gmail.com">jeu.bunker3d@gmail.com</a></span></div></div>
  <details class="cmds"><summary>Commandes</summary>
  <div class="keys tonly">
   <span><b>Joystick gauche</b></span><span>Se déplacer</span>
@@ -659,11 +643,16 @@ function soldierHit(s,act){const d=s.def,p=s.root.position,dmg=d.dmg*(s.team===1
   for(let k=0;k<3;k++){const b=shoot(from,dir.clone().applyAxisAngle(new THREE.Vector3(0,1,0),(Math.random()-.5)*.6),0,Math.random()<.5?M.flame1:M.flame2,12,false,true,.35);b.m.scale.setScalar(1.6);}return;}
  if(d.id==='mort'){const b=shoot(from.setY(p.y+2),dir,0,M.gun,len/.9,false,true,.9);b.m.scale.setScalar(1.8);b.v.y=4.5;b.grav=true;
   setTimeout(()=>{if(state!=='play')return;hit(dmg);const c=new THREE.Vector3(tp.x,.6,tp.z);areaHit(s,c,3,dmg*.5,act.u||act.m);burst(c,'#ffb020',16,7,6);snd('boom');},900);return;}
- if(d.range>2){const big=d.id==='tank'||d.id==='roquette';if(d.fly)from.y=2.6;const b=shoot(from,dir,0,d.id==='roquette'?M.flame1:d.id==='tank'?M.gun:M.bul,big?28:40,false,true,Math.min(1.1,len/(big?28:40)));if(big)b.m.scale.setScalar(2);snd(big?'boom':'shoot');}
+ if(d.range>2){const big=d.id==='tank'||d.id==='roquette';if(d.fly)from.y=2.6;const ty=act.u?entY(act.u)+1:act.pl?P.mesh.position.y+1:1,d3=new THREE.Vector3(tp.x-p.x,ty-from.y,tp.z-p.z).normalize();const b=shoot(from,MODE==='tr'?d3:dir,0,d.id==='roquette'?M.flame1:d.id==='tank'?M.gun:M.bul,big?28:40,false,true,Math.min(1.1,len/(big?28:40)));if(big)b.m.scale.setScalar(2);snd(big?'boom':'shoot');}
  hit(dmg);
  if(d.splash){const c=new THREE.Vector3(tp.x,.6,tp.z);areaHit(s,c,d.splash,dmg*.5,act.u||act.m);burst(c,'#ffb020',12,6,5);}
  if(d.id==='bull'&&act.m&&!act.m.dead&&!act.m.def.boss)moveBy(act.m.root.position,dir.x,dir.z,1.6,act.m.def.fly);if(d.id==='bull'&&act.u&&!act.u.dead&&!act.u.def.veh)moveBy(act.u.root.position,dir.x,dir.z,1.6,act.u.def.fly);}
-function areaHit(s,c,r,a,except){if(MODE==='tr'){for(const o of sold)if(!o.dead&&o.team!==s.team&&o!==except&&o.root.position.distanceTo(c)<r)hurtSoldier(o,a);if(s.team===1&&P.alive&&P.mesh.position.distanceTo(c)<r)hurtPlayer(a*.5);}else for(const m of mons)if(!m.dead&&m!==except&&m.root.position.distanceTo(c)<r)hurt(m,a);}
+function entY(e){return e===P?P.mesh.position.y:e.def&&e.def.fly?2.8:e.root.position.y;}
+function entTop(e){return e===P?1.9:e.def.fly?1.2:e.def.veh?2.4:1.9;}
+function los(x0,y0,z0,x1,y1,z1){if(MODE!=='tr')return true;for(let i=1;i<16;i++){const t=i/16,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,y=y0+(y1-y0)*t;if(y<groundY(x,z)-.05)return false;}return true;}
+const sees=(s,e)=>{const a=s.root.position,b=e===P?P.mesh.position:e.root.position;return los(a.x,entY(s)+1.1,a.z,b.x,entY(e)+1,b.z);};
+const inBlast=(e,c,r)=>{const q=e===P?P.mesh.position:e.root.position;if(Math.hypot(q.x-c.x,q.z-c.z)>=r)return false;const dy=entY(e)-groundY(c.x,c.z);return dy>-1.5&&dy<3;};
+function areaHit(s,c,r,a,except){if(MODE==='tr'){for(const o of sold)if(!o.dead&&o.team!==s.team&&o!==except&&inBlast(o,c,r))hurtSoldier(o,a);if(s.team===1&&P.alive&&inBlast(P,c,r))hurtPlayer(a*.5);}else for(const m of mons)if(!m.dead&&m!==except&&m.root.position.distanceTo(c)<r)hurt(m,a);}
 function turretTr(b,dt){const p=b.mesh.position;let best=null,bd=14;for(const s of sold){if(s.dead||s.team!==1)continue;const dd=s.root.position.distanceTo(p);if(dd<bd){bd=dd;best=s.root.position;}}
  b.cd-=dt;if(!best)return;const ang=Math.atan2(best.x-p.x,best.z-p.z);b.mesh.userData.head.rotation.y=ang;if(b.cd<=0){b.cd=.55;tmpD.set(Math.sin(ang),0,Math.cos(ang));tmpV.set(p.x+tmpD.x*1.2,1.35,p.z+tmpD.z*1.2);shoot(tmpV,tmpD,14*(1+.3*lvl.tur),M.tbul,30,false);}}
 function turretAtk(b,dt){const p=b.mesh.position;let best=null,bd=13;
@@ -771,8 +760,9 @@ function updTr(dt){gen.t-=dt;if(gen.t<=0){if(reserve.length<resCap()){reserve.pu
 function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=1-s.team,ebz=BZ[et],tz0=TRZ[s.team];
  s.slow=!me&&!d.fly?trapFx(p,dt,d.fireproof,a=>hurtSoldier(s,a),s):1;if(s.dead)return;s.cd-=dt;s.lunge=Math.max(0,s.lunge-dt);let tx,tz,act=null,face=null;s.inTr=lev(p.x,p.z)==='P';
  let best=null,bd=1e9;const skip=s.order==='att'&&d.ignore;
- if(!skip)for(const o of sold){if(o.dead||o.team===s.team||(o.def.fly&&d.range<=2&&!d.fly))continue;const q=o.root.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<bd){bd=dd;best=o;}}
- if(!skip&&!me&&P.alive){const q=P.mesh.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<bd){bd=dd;best=P;}}
+ const rng=d.range>2&&d.id!=='mort';
+ if(!skip)for(const o of sold){if(o.dead||o.team===s.team||(o.def.fly&&d.range<=2&&!d.fly))continue;const q=o.root.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<bd&&(!rng||dd>d.range+3||sees(s,o))){bd=dd;best=o;}}
+ if(!skip&&!me&&P.alive){const q=P.mesh.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<bd&&(!rng||dd>d.range+3||sees(s,P))){bd=dd;best=P;}}
  const ag=d.range>2?d.range+(s.order==='def'?1:3):(s.order==='def'?6:8);
  if(d.heal){const HR=d.healR||6;for(const o of sold){if(o!==s&&!o.dead&&o.team===s.team&&o.hp<o.maxHp&&o.root.position.distanceTo(p)<HR)o.hp=Math.min(o.maxHp,o.hp+d.heal*dt);}
   if(me&&P.alive&&P.hp<P.maxHp&&P.mesh.position.distanceTo(p)<HR)P.hp=Math.min(P.maxHp,P.hp+d.heal*dt);
@@ -781,7 +771,8 @@ function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=1-s.te
  else if(d.carry){if(bd<7||tbDist(p.x,p.z,et)<9||(s.order==='def'&&Math.abs(p.z-tz0)<1.5)){unload(s);return;}tx=s.order==='def'?s.px:Math.max(-3,Math.min(3,p.x));tz=s.order==='def'?tz0:ebz;}
  else{
   if(best&&bd<ag){const q=best===P?P.mesh.position:best.root.position,reach=d.range>2?d.range:d.range+(best===P?.4:best.def.r)+(d.r||.45);
-   if(bd<=reach)act=best===P?{pl:true,pos:q}:{u:best,pos:q};else if(s.order==='att'||d.range<=2){tx=q.x;tz=q.z;}}
+   const ok=d.range>2?(d.id==='mort'||sees(s,best)):Math.abs(entY(best)-entY(s))<1.5;
+   if(bd<=reach&&ok)act=best===P?{pl:true,pos:q}:{u:best,pos:q};else if(s.order==='att'||d.range<=2||(bd<=reach&&!ok)){tx=q.x;tz=q.z;}}
   if(!act&&tx===undefined){
    if(s.order==='att'){const bdist=tbDist(p.x,p.z,et),reachB=d.range>2?Math.min(d.range,d.id==='mort'?16:7):.6;
     if(bdist<reachB)act={tb:et,pos:new THREE.Vector3(Math.max(-3,Math.min(3,p.x)),1,Math.max(ebz-3,Math.min(ebz+3,p.z)))};else{tx=Math.max(-2.5,Math.min(2.5,p.x));tz=ebz;}}
@@ -868,7 +859,8 @@ function updBullets(dt){for(const b of bullets){b.m.position.addScaledVector(b.v
    else{const cx=toCell(p.x),cz=toCell(p.z);const g=inB(cx,cz)&&grid[idx(cx,cz)];if(g&&g.def.kind==='wall'){damageBlock(g,b.dmg);b.life=0;}}
    if(b.life<=0)burst(p,'#7dff3a',5,3,2);continue;}
   for(const m of mons){if(m.dead)continue;const q=m.root.position;if(Math.hypot(q.x-p.x,q.z-p.z)<m.def.r+.3){hurt(m,b.dmg);b.life=0;burst(p,m.def.col,3,3,2);snd('hit');break;}}
-  if(MODE==='tr'&&b.life>0){for(const o of sold){if(o.dead||o.team!==1)continue;const q=o.root.position;if(Math.hypot(q.x-p.x,q.z-p.z)<(o.def.r||.45)+.3){hurtSoldier(o,b.dmg);b.life=0;burst(p,o.def.col,3,3,2);snd('hit');break;}}
+  if(MODE==='tr'&&b.life>0&&p.y<groundY(p.x,p.z)-.05){b.life=0;burst(p,'#7a5532',4,3,2);}
+  if(MODE==='tr'&&b.life>0){for(const o of sold){if(o.dead||o.team!==1)continue;const q=o.root.position,ey=entY(o);if(!o.def.fly&&(p.y<ey-.1||p.y>ey+entTop(o)))continue;if(Math.hypot(q.x-p.x,q.z-p.z)<(o.def.r||.45)+.3){hurtSoldier(o,b.dmg);b.life=0;burst(p,o.def.col,3,3,2);snd('hit');break;}}
    if(b.life>0&&tbDist(p.x,p.z,1)<.05){hurtTB(1,b.dmg*.5);b.life=0;}else if(b.life>0&&tbDist(p.x,p.z,0)<.05)b.life=0;}
   if(MODE==='atk'&&b.life>0){const cx=toCell(p.x),cz=toCell(p.z);const g=inB(cx,cz)&&grid[idx(cx,cz)];
    if(g&&g.def.kind==='wall'){damageBlock(g,b.dmg*.5);b.life=0;}else if(bunkerDist(p.x,p.z)<.05){hurtBunker(b.dmg*.5);burst(p,'#8c8a82',3,3,2);b.life=0;}}}
