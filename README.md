@@ -18,6 +18,11 @@ Ouvre `index.html` dans un navigateur récent. Une connexion internet est néces
 
 Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicules, ambiance sombre ou joyeuse.
 
+## Multijoueur
+
+- **2 joueurs sur le même écran** (menu « Joueurs ») : en équipe dans les 3 modes, ou en duel en Tranchée (le joueur 2 combat avec l’armée d’en face). Joueur 1 : ZQSD + souris. Joueur 2 : flèches + Ctrl droit (ou 0 du pavé numérique), avec visée automatique ; une manette branchée contrôle aussi le joueur 2.
+- **En ligne entre deux appareils** (sur claude.ai, l’artifact doit être partagé avec l’autre joueur) : l’un clique « Créer une partie » et donne le code à 4 caractères, l’autre l’entre et clique « Rejoindre ». L’hôte choisit le mode et lance la partie ; c’est son appareil qui calcule le jeu.
+
 ## Commandes
 
 - ZQSD / WASD ou flèches : se déplacer
