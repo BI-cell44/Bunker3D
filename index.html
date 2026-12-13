@@ -1006,6 +1006,8 @@ function padList(pl){const e=E(pl);if(MODE==='tr')return e.reserve.map((t,i)=>({
 function shopList(){return UPG.filter(u=>!u.m||u.m===MODE).map(u=>({u,cmd:['upg',u.id]})).concat(ACT.filter(a=>a.m===MODE).map(a=>({a,cmd:['act',a.id]})));}
 function frontCell(pl){const p=pl.mesh.position;const x=toCell(p.x+Math.sin(pl.face)*2.1),z=toCell(p.z+Math.cos(pl.face)*2.1);return inB(x,z)?idx(x,z):-1;}
 function useItem(pl,it,o){if(it.k==='blk'){const c=frontCell(pl);if(c>=0)act(pl,['place',c,it.i]);else snd('no');}else if(it.k==='dep')act(pl,['dep',utype(it.t)]);else if(it.k==='res')act(pl,['send',it.i,o]);snd('place');}
+function armedOf(pl){return pl===P||NET.role==='guest'?sel:(pl.msel===undefined?-1:pl.msel);}
+function disarm(pl){if(pl===P||NET.role==='guest')select(-1);else pl.msel=-1;}
 function padLocals(){if(NET.role==='guest')return NET.inGame?[P2]:[];return PLS.filter(p=>!p.remote);}
 function padActions(){const locals=padLocals();
  for(const pl of locals){const gp=padOf(pl);let b=gp?padRead(gp).b:{};const kb=pl===P2&&NET.role!=='guest'&&two();
@@ -1014,7 +1016,9 @@ function padActions(){const locals=padLocals();
   if(ed('ST'))setPause(!paused);if(paused)continue;
   if(pl.shop){const L=shopList();if(!L.length){pl.shop=false;continue;}pl.si=((pl.si||0)+L.length)%L.length;if(ed('UP')||ed('LB'))pl.si=(pl.si-1+L.length)%L.length;if(ed('DN')||ed('RB'))pl.si=(pl.si+1)%L.length;if(ed('A'))act(pl,L[pl.si].cmd);if(ed('B')||ed('Y'))pl.shop=false;continue;}
   const L=padList(pl);if(!L.length){pl.pi=0;}else{pl.pi=((pl.pi||0)%L.length+L.length)%L.length;if(ed('LB')||ed('LEFT'))pl.pi=(pl.pi-1+L.length)%L.length;if(ed('RB')||ed('RIGHT'))pl.pi=(pl.pi+1)%L.length;}
-  const it=L[pl.pi];if(ed('A')&&it)useItem(pl,it,0);if(ed('B')&&it&&it.k==='res')useItem(pl,it,1);
+  const it=L[pl.pi],arm=armedOf(pl);
+  if(arm>=0&&ITEMS[arm]){if(ed('A')){const c=frontCell(pl);if(c>=0)act(pl,['place',c,arm]);else snd('no');}if(ed('B'))disarm(pl);}
+  else{if(ed('A')&&it){if(it.k==='blk'){snd('no');pl.tip=2.5;}else useItem(pl,it,0);}if(ed('B')&&it&&it.k==='res')useItem(pl,it,1);}
   if(ed('X')){if(MODE==='def')act(pl,['wave']);else if(MODE==='tr')act(pl,['all',0]);}
   if(ed('BK')&&MODE==='tr')act(pl,['all',1]);
   if(ed('Y')){pl.shop=true;pl.si=0;}}}
@@ -1023,9 +1027,9 @@ function renderPads(){for(const pl of[P,P2]){const el=$('pp'+pl.id);const loc=pa
  const show=state==='play'&&loc&&(pl.usePad||full);el.classList.toggle('hidden',!show);el.classList.toggle('wide',full);el.classList.toggle('mini',full&&!!pl.mini);if(!show)continue;
  const e=E(pl);const head=`<div class="t"><span>${two()?'Joueur '+pl.id:'Manette'}</span><span><span class="coin"></span> ${Math.floor(e.coins)}</span>${full?`<button data-x="mini">${pl.mini?'▼ Ouvrir':'▲ Réduire'}</button>`:''}</div>`;
  const L=padList(pl),it=L[pl.pi||0];const nm=it?(it.k==='res'?it.t.name+' (réserve)':it.t.name+' · '+it.t.cost):'Rien à envoyer';
- const aT=it?(it.k==='blk'?'poser devant toi':it.k==='res'?'à l’attaque':'envoyer'):'';
+ const arm=armedOf(pl),armIt=arm>=0?ITEMS[arm]:null;const aT=armIt?'poser '+armIt.name+' devant toi · <kbd>B</kbd> annuler':it?(it.k==='blk'?'rien (clique d’abord sur un bloc)':it.k==='res'?'à l’attaque':'envoyer'):'';
  const hint0=`<div class="hint">${full?'Manette / pavé : « '+esc(nm)+' » · ':''}<kbd>A</kbd> ${aT}${MODE==='tr'?' · <kbd>B</kbd> en défense · <kbd>X</kbd> tous à l’attaque · <kbd>Back</kbd> tous en défense':MODE==='def'?' · <kbd>X</kbd> vague':''} · <kbd>Y</kbd> boutique${pl===P2&&!padOf(pl)&&NET.role!=='guest'?' · Pavé : 4/6 choisir, 5 utiliser, 2 défense, 7 tous à l’attaque, 1 tous en défense, 8 boutique':''}</div>`;
- let h='';const hint=pl===P&&!padOf(P)?'':hint0;
+ let h='';if(pl.tip>0)pl.tip-=.05;const tipH=pl.tip>0?'<div class="hint" style="color:var(--acc,#f5c518)">Clique ou touche un bloc dans ton panneau pour le choisir, puis <kbd>A</kbd> pour le poser.</div>':'';const hint=(pl===P&&!padOf(P)?'':hint0)+tipH;
  if(full&&pl.mini){el.innerHTML=head;continue;}
  if(pl.shop){const SL=shopList();const rows=SL.map((x,i)=>{const lv=x.u?e.lvl[x.u.id]:0,mx=x.u&&lv>=x.u.max,c=x.u?Math.round(x.u.base*x.u.grow**lv):x.a.cost;return `<div data-s="${i}" class="${i===pl.si?'on':''} ${mx||e.coins<c?'off':''}"><span>${esc(x.u?x.u.name+' '+lv+'/'+x.u.max:x.a.name)}</span><span>${mx?'Max':c}</span></div>`;}).join('');
   h=full?`<div class="col c1">${head}<div class="pbtn"><button data-x="shop">Fermer la boutique</button></div></div><div class="col cs"><div class="hint">Boutique du joueur 2 : clique pour acheter (ou ↑↓ et A)</div><div class="sl">${rows}</div></div>`
