@@ -33,7 +33,11 @@ h1,h2,h3,.disp{font-family:"Russo One",Rubik,sans-serif;font-weight:400;margin:0
 #nCode{width:90px;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#555);background:rgba(0,0,0,.25);color:inherit;font:inherit;text-transform:uppercase}
 body.netguest #next,body.netguest #again,body.netguest #play{display:none!important}
 .pp{position:fixed;top:50%;transform:translateY(-50%);width:230px;padding:10px 12px;font-size:13px;z-index:6}#pp1{left:12px}#pp2{right:12px}.pp .t{font-weight:700;display:flex;justify-content:space-between}.pp .it{margin:6px 0;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:6px}.pp .hint{color:var(--dim);font-size:11px;line-height:1.5}.pp .sl{max-height:46vh;overflow:hidden}.pp .sl div{padding:3px 6px;border-radius:6px;display:flex;justify-content:space-between}.pp .sl .on{background:rgba(245,197,24,.25)}.pp .sl .off{opacity:.45}.pp kbd{font-size:10px}.pp{max-height:92vh;overflow:auto}.pp .sec{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font-weight:600}.pp .sec button{padding:2px 8px;font-size:12px}.pp .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.pp .mi{border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:3px;text-align:center;cursor:pointer}.pp .mi i{display:block;height:16px;border-radius:4px;margin-bottom:2px}.pp .mi small{font-size:10px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pp .mi.on{outline:2px solid var(--acc,#f5c518)}.pp .mi.off{opacity:.45}.pp .pbtn{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.pp .pbtn button{flex:1;padding:6px 8px;font-size:12px}.pp .bar.sm{height:6px}.pp .sl div{cursor:pointer}
-#pp2.wide{top:112px;right:auto;left:50%;transform:translateX(-50%);width:auto;max-width:min(980px,96vw);max-height:42vh;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;padding:8px 12px}#pp2.wide .col{min-width:150px}#pp2.wide .c1{width:190px}#pp2.wide .cs{flex:1;min-width:260px}#pp2.wide .hint{flex-basis:100%}#pp2.wide .grid.g9{grid-template-columns:repeat(9,34px)}#pp2.wide .grid{grid-template-columns:repeat(6,1fr)}#pp2.mini{display:block;width:auto}#pp2.mini .t{gap:12px}.pp .t button{padding:1px 8px;font-size:11px;margin-left:8px}body.touch #pp2.wide .hint{display:none}body.touch #pp2.wide{top:108px;max-height:34vh}body.split #pp2.wide{left:75%;max-width:48vw}
+#pp2.wide{top:112px;left:274px;right:160px;transform:none;width:auto;max-width:none;max-height:40vh;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;padding:8px 12px}#pp2.wide .col{min-width:150px}#pp2.wide .c1{width:190px}#pp2.wide .cs{flex:1;min-width:260px}#pp2.wide .hint{flex-basis:100%}#pp2.wide .grid.g9{grid-template-columns:repeat(9,34px)}#pp2.wide .grid{grid-template-columns:repeat(6,1fr)}#pp2.mini{display:block;width:auto}#pp2.mini .t{gap:12px}.pp .t button{padding:1px 8px;font-size:11px;margin-left:8px}body.touch #pp2.wide .hint{display:none}body.touch #pp2.wide{top:108px;max-height:34vh}body.split #pp2.wide{left:calc(50% + 10px)}
+#pp1.wide{left:12px;top:118px;transform:none;width:252px;max-height:calc(100vh - 250px);display:block}#pp1.wide .grid.g9{grid-template-columns:repeat(5,1fr)}#pp1.wide .col{margin-bottom:4px}#pp1.mini{width:auto}
+body.two2 #hot,body.two2 #bshop,body.two2 #bwave,body.two2 #allAtt,body.two2 #allDef{display:none!important}body.two2 #bl{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:auto!important;bottom:12px!important;width:300px!important}
+body.touch #pp1.wide{max-height:calc(100vh - 330px);min-height:150px}body.touch .pp .pbtn button{min-height:34px;padding:4px 6px}body.touch .pp .t button{min-height:28px}body.two2 #order{bottom:80px}
+.stick{z-index:8!important}#tr{z-index:8}#order{z-index:9!important}
 #netMsg b{color:var(--acc,#f5c518)}
 #tr{position:fixed;top:12px;right:12px;display:grid;gap:8px;justify-items:end}
 button{font:inherit;color:var(--ink);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#2a231b;padding:10px 14px;min-height:44px}
@@ -553,7 +557,7 @@ function begin(mode=curMode,L=1,keep){if(NET.role==='guest')return;MP=NET.role==
  else if(mode==='tr'){setupTrench();toast('Tranchée','Ton générateur remplit ta réserve en bas : touche une unité pour l’envoyer à l’attaque ou en défense. Tu peux aussi poser des blocs de ton côté (Maj + 1 à 9).',4.5);}
  else toast('Prépare-toi','Pose des murs et des pièges, puis lance la vague 1.',3.5);
  if(MP==='vs'&&mode==='tr')toast('Duel en Tranchée','Joueur 1 en bas, joueur 2 avec l’armée d’en face. Le premier bunker détruit perd !',4.5);
- CP=null;P.coins=coins;P.lvl=lvl;P.reserve=reserve;P2.coins=mode==='atk'&&levelStart?levelStart.c2:coins;P2.lvl=mode==='atk'&&levelStart?{...levelStart.l2}:{...lvl};P2.maxHp=P2.hp=100+25*P2.lvl.php;P2.reserve=mode==='tr'?[pick(0),pick(0)]:[];P2.pi=P.pi=0;P2.shop=P.shop=false;P2.msel=-1;P2.selR=-1;P2.mini=!!T;if(P2.showGen===undefined)P2.showGen=true;CP=P;coins=P.coins;lvl=P.lvl;reserve=P.reserve;
+ CP=null;P.coins=coins;P.lvl=lvl;P.reserve=reserve;P2.coins=mode==='atk'&&levelStart?levelStart.c2:coins;P2.lvl=mode==='atk'&&levelStart?{...levelStart.l2}:{...lvl};P2.maxHp=P2.hp=100+25*P2.lvl.php;P2.reserve=mode==='tr'?[pick(0),pick(0)]:[];P2.pi=P.pi=0;P2.shop=P.shop=false;P2.msel=-1;P2.selR=-1;P2.mini=!!T;P.mini=!!T;P.selR=-1;if(P.showGen===undefined)P.showGen=true;if(P2.showGen===undefined)P2.showGen=true;CP=P;coins=P.coins;lvl=P.lvl;reserve=P.reserve;
  P2.tp++;renderHot();}
 const toMenu=()=>{if(NET.role==='guest'&&NET.inGame){netLeave();}reset();state='menu';setPause(false);$('over').classList.add('hidden');$('start').classList.remove('hidden');$('best').textContent=bestTxt();};
 $('play').onclick=()=>begin(OPT.mode,1);$('again').onclick=()=>MODE==='atk'?begin('atk',aLvl,'retry'):begin(MODE);
@@ -967,6 +971,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  const gs=sel>=0?sel:(two()&&P2.msel>=0&&!P2.remote&&NET.role!=='guest'?P2.msel:-1);if(gs>=0&&c>=0){const it=ITEMS[gs];let ok;if(gs===sel)ok=canPlace(c,it)&&coins>=it.cost;else{const pv=CP;ctx(P2);ok=canPlace(c,it)&&coins>=it.cost;ctx(pv);}const h=it.kind==='wall'?2:.25;ghost.visible=true;ghost.scale.set(1.9,h,1.9);ghost.position.set(cellX(c%N),h/2,cellX((c/N)|0));M.ghost.color.setHex(ok?0x40ff60:0xff3030);M.ghost.emissive=M.ghost.color;}else ghost.visible=false;
  ring.visible=state==='play'&&sel<0&&!(two()&&P2.msel>=0)&&mouse.in;ring.position.x=aim.x;ring.position.z=aim.z;
  /* caméra */
+ document.body.classList.toggle('two2',state==='play'&&two()&&!P2.remote&&NET.role!=='guest');
  const cm=camMode();SPLIT=cm==='split';document.body.classList.toggle('split',SPLIT);const far=cm==='fixe';
  {const br=far?1.75:1;hemi.intensity=(JOY?.62:.6)*br;sun.intensity=(JOY?.85:.95)*(far?1.3:1);scene.fog.near=(JOY?70:50)*(far?1.8:1);scene.fog.far=(JOY?150:105)*(far?1.8:1);}
  if(cm==='menu'){camZ=1;camTarget.set(Math.sin(t*.1)*8,0,Math.cos(t*.1)*8);camera.position.copy(camTarget).addScaledVector(camOff,zoom);camera.lookAt(camTarget.x,0,camTarget.z-1);}
@@ -1014,26 +1019,26 @@ function padActions(){const locals=padLocals();
   if(ed('BK')&&MODE==='tr')act(pl,['all',1]);
   if(ed('Y')){pl.shop=true;pl.si=0;}}}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderPads(){for(const pl of[P,P2]){const el=$('pp'+pl.id);const loc=padLocals().includes(pl);const full=pl===P2&&two()&&loc&&NET.role!=='guest';
+function renderPads(){for(const pl of[P,P2]){const el=$('pp'+pl.id);const loc=padLocals().includes(pl);const full=two()&&loc&&NET.role!=='guest'&&!P2.remote;
  const show=state==='play'&&loc&&(pl.usePad||full);el.classList.toggle('hidden',!show);el.classList.toggle('wide',full);el.classList.toggle('mini',full&&!!pl.mini);if(!show)continue;
  const e=E(pl);const head=`<div class="t"><span>${two()?'Joueur '+pl.id:'Manette'}</span><span><span class="coin"></span> ${Math.floor(e.coins)}</span>${full?`<button data-x="mini">${pl.mini?'▼ Ouvrir':'▲ Réduire'}</button>`:''}</div>`;
  const L=padList(pl),it=L[pl.pi||0];const nm=it?(it.k==='res'?it.t.name+' (réserve)':it.t.name+' · '+it.t.cost):'Rien à envoyer';
  const aT=it?(it.k==='blk'?'poser devant toi':it.k==='res'?'à l’attaque':'envoyer'):'';
- const hint=`<div class="hint">${full?'Manette / pavé : « '+esc(nm)+' » · ':''}<kbd>A</kbd> ${aT}${MODE==='tr'?' · <kbd>B</kbd> en défense · <kbd>X</kbd> tous à l’attaque · <kbd>Back</kbd> tous en défense':MODE==='def'?' · <kbd>X</kbd> vague':''} · <kbd>Y</kbd> boutique${pl===P2&&!padOf(pl)&&NET.role!=='guest'?' · Pavé : 4/6 choisir, 5 utiliser, 2 défense, 7 tous à l’attaque, 1 tous en défense, 8 boutique':''}</div>`;
- let h='';
+ const hint0=`<div class="hint">${full?'Manette / pavé : « '+esc(nm)+' » · ':''}<kbd>A</kbd> ${aT}${MODE==='tr'?' · <kbd>B</kbd> en défense · <kbd>X</kbd> tous à l’attaque · <kbd>Back</kbd> tous en défense':MODE==='def'?' · <kbd>X</kbd> vague':''} · <kbd>Y</kbd> boutique${pl===P2&&!padOf(pl)&&NET.role!=='guest'?' · Pavé : 4/6 choisir, 5 utiliser, 2 défense, 7 tous à l’attaque, 1 tous en défense, 8 boutique':''}</div>`;
+ let h='';const hint=pl===P&&!padOf(P)?'':hint0;
  if(full&&pl.mini){el.innerHTML=head;continue;}
  if(pl.shop){const SL=shopList();const rows=SL.map((x,i)=>{const lv=x.u?e.lvl[x.u.id]:0,mx=x.u&&lv>=x.u.max,c=x.u?Math.round(x.u.base*x.u.grow**lv):x.a.cost;return `<div data-s="${i}" class="${i===pl.si?'on':''} ${mx||e.coins<c?'off':''}"><span>${esc(x.u?x.u.name+' '+lv+'/'+x.u.max:x.a.name)}</span><span>${mx?'Max':c}</span></div>`;}).join('');
   h=full?`<div class="col c1">${head}<div class="pbtn"><button data-x="shop">Fermer la boutique</button></div></div><div class="col cs"><div class="hint">Boutique du joueur 2 : clique pour acheter (ou ↑↓ et A)</div><div class="sl">${rows}</div></div>`
    :head+'<div class="hint">Boutique · ↑↓ ou LB/RB choisir · A acheter · B fermer</div><div class="sl">'+rows+'</div>';}
  else if(full){
-  let c1=head+'<div class="pbtn">'+(MODE==='tr'?'<button class="go" data-all="0">Tous à l’attaque</button><button data-all="1">Tous en défense</button>':'')+(MODE==='def'?'<button class="go" data-x="wave">Lancer la vague</button>':'')+'<button data-x="shop">Boutique J2</button></div>';
+  let c1=head+'<div class="pbtn">'+(MODE==='tr'?'<button class="go" data-all="0">Tous à l’attaque</button><button data-all="1">Tous en défense</button>':'')+(MODE==='def'?'<button class="go" data-x="wave">Lancer la vague</button>':'')+'<button data-x="shop">'+(pl===P2?'Boutique J2':'Boutique')+'</button></div>';
   let c2='';if(MODE==='tr'){const cap=6+2*e.lvl.gcap,pr=Math.max(0,Math.min(1,1-(pl.gt||0)/(6*.85**e.lvl.gspd)));
    c2=`<div class="sec"><span>Générateur niv. ${e.lvl.glvl+1} · ${e.reserve.length}/${cap}</span><button data-x="gen">${pl.showGen?'Cacher':'Voir'}</button></div><div class="bar sm"><i style="width:${pr*100}%"></i></div>`;
    if(pl.showGen){c2+='<div class="grid">'+(e.reserve.length?e.reserve.map((t,i)=>`<div class="mi${pl.selR===i?' on':''}" data-r="${i}" title="${esc(t.name)}"><i style="background:${t.col}"></i><small>${esc(t.name)}</small></div>`).join(''):'<small class="hint">Vide pour l’instant</small>')+'</div>';
     if(pl.selR>=0&&e.reserve[pl.selR])c2+=`<div class="pbtn"><button class="go" data-o="0">${esc(e.reserve[pl.selR].name)} à l’attaque</button><button data-o="1">En défense</button></div>`;}}
   const blk=MODE==='atk'?[]:ITEMS,un=MODE==='atk'?TROOPS.concat(vehOn()?VEH:[]):MODE==='def'&&vehOn()?VEH:[];let c3='';
-  if(blk.length)c3+='<div class="sec"><span>Blocs</span></div><div class="grid g9">'+blk.map((t,k)=>`<div class="mi${pl.msel===k?' on':''}${e.coins<t.cost?' off':''}" data-b="${k}" title="${esc(t.name)} : ${esc(t.desc)}"><i style="background:${t.col}"></i><small>${t.cost}</small></div>`).join('')+'</div>';
-  if(pl.msel>=0)c3+='<div class="hint">'+(T?'Touche':'Clique sur')+' le sol pour poser ce bloc'+(MODE==='tr'?' (de ton côté)':'')+(T?'. Retouche le bloc pour annuler.':'. Clic droit pour annuler.')+'</div>';
+  if(blk.length)c3+='<div class="sec"><span>Blocs</span></div><div class="grid g9">'+blk.map((t,k)=>`<div class="mi${(pl===P?sel:pl.msel)===k?' on':''}${e.coins<t.cost?' off':''}" data-b="${k}" title="${esc(t.name)} : ${esc(t.desc)}"><i style="background:${t.col}"></i><small>${t.cost}</small></div>`).join('')+'</div>';
+  if((pl===P?sel:pl.msel)>=0)c3+='<div class="hint">'+(T?'Touche':'Clique sur')+' le sol pour poser ce bloc'+(MODE==='tr'?' (de ton côté)':'')+(T?'. Retouche le bloc pour annuler.':'. Clic droit pour annuler.')+'</div>';
   if(un.length)c3+='<div class="sec"><span>'+(MODE==='atk'?'Unités':'Véhicules')+'</span></div><div class="grid g9">'+un.map(t=>`<div class="mi${e.coins<t.cost?' off':''}" data-d="${utype(t)}" title="${esc(t.name)}"><i style="background:${t.col}"></i><small>${t.cost}</small></div>`).join('')+'</div>';
   h=`<div class="col c1">${c1}</div>${c2?`<div class="col">${c2}</div>`:''}<div class="col">${c3}</div>${hint}`;}
  else h=head+`<div class="it"><span>◀ LB</span><b>${esc(nm)}</b><span>RB ▶</span></div>`+hint;
@@ -1042,7 +1047,7 @@ for(const id of['pp1','pp2'])$(id).addEventListener('pointerdown',ev=>{const t=e
  const pl=id==='pp1'?P:P2,d=t.dataset;
  if(d.r!==undefined){const i=+d.r;pl.selR=pl.selR===i?-1:i;}
  else if(d.o!==undefined){if(pl.selR>=0)act(pl,['send',pl.selR,+d.o]);pl.selR=-1;}
- else if(d.b!==undefined){const k=+d.b;pl.msel=pl.msel===k?-1:k;if(pl.msel>=0)select(-1);}
+ else if(d.b!==undefined){const k=+d.b;if(pl===P){P2.msel=-1;if(MODE==='tr')select(100+k);else select(sel===k?-1:k);}else{pl.msel=pl.msel===k?-1:k;if(pl.msel>=0)select(-1);}}
  else if(d.d!==undefined)act(pl,['dep',+d.d]);
  else if(d.all!==undefined)act(pl,['all',+d.all]);
  else if(d.s!==undefined){const L=shopList(),x=L[+d.s];pl.si=+d.s;if(x)act(pl,x.cmd);}
