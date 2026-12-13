@@ -23,6 +23,7 @@ Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicule
 - **2 joueurs sur le même écran** (menu « Joueurs ») : en équipe dans les 3 modes, ou en duel en Tranchée (le joueur 2 a sa propre armée en face). Chaque joueur a son argent, sa boutique, ses améliorations, ses blocs, ses unités et, en Tranchée, son générateur et sa réserve. Les pièces d’un ennemi vont à celui qui l’a tué (partagées si c’est un piège).
 - **Joueur 2 au clavier** : flèches pour bouger, Ctrl droit (ou 0 du pavé) pour tirer avec visée automatique ; pavé 4/6 choisir, 5 utiliser, 2 envoyer en défense, 7 vague / tous à l’attaque, 8 boutique.
 - **Manettes** (les deux joueurs) : stick gauche bouger, stick droit ou gâchette tirer, LB/RB choisir, A poser ou envoyer, B en défense, X vague / tous à l’attaque, Y boutique, Start pause. Une seule manette à 2 joueurs : elle va au joueur 2 ; deux manettes : une chacun.
+- **Caméra à 2 joueurs** (menu ou pause) : écran coupé en deux (une moitié par joueur), écran fixe sur tout le terrain, ou zoom automatique selon la distance entre les joueurs.
 - **En ligne entre deux appareils** (sur claude.ai, l’artifact doit être partagé avec l’autre joueur) : l’un clique « Créer une partie » et donne le code à 4 caractères, l’autre l’entre et clique « Rejoindre ». L’hôte choisit le mode et lance la partie. L’invité a sa propre barre, sa boutique et son argent.
 
 ## Commandes
