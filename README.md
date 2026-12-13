@@ -26,6 +26,10 @@ Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicule
 - **Caméra à 2 joueurs** (menu ou pause) : écran coupé en deux (une moitié par joueur), écran fixe sur tout le terrain, ou zoom automatique selon la distance entre les joueurs.
 - **En ligne entre deux appareils** (sur claude.ai, l’artifact doit être partagé avec l’autre joueur) : l’un clique « Créer une partie » et donne le code à 4 caractères, l’autre l’entre et clique « Rejoindre ». L’hôte choisit le mode et lance la partie. L’invité a sa propre barre, sa boutique et son argent.
 
+## Armes
+
+Achète-les à la boutique, puis change d’arme avec R (joueur 2 : 3 du pavé, manette : haut/bas de la croix, tactile : touche le nom de l’arme sous ta barre de vie) : fusil, fusil à pompe, mitrailleuse, fusil de précision (traverse 3 ennemis), lance-flammes (brûle) et lance-grenades (explosion de zone).
+
 ## Commandes
 
 - ZQSD / WASD ou flèches : se déplacer
