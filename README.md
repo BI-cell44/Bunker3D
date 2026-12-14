@@ -28,7 +28,7 @@ Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicule
 
 ## Armes
 
-Achète-les à la boutique, puis change d’arme avec R (joueur 2 : 3 du pavé, manette : haut/bas de la croix, tactile : touche le nom de l’arme sous ta barre de vie) : fusil, fusil à pompe, mitrailleuse, fusil de précision (traverse 3 ennemis), lance-flammes (brûle) et lance-grenades (explosion de zone).
+12 armes à acheter dans la boutique (onglet Armes, classées Commune, Rare, Épique, Légendaire) : fusil, arbalète, fusil à pompe, pistolet laser, mitrailleuse, canon à glace (ralentit), fusil de précision, lance-flammes, fusil éclair (saute sur 3 ennemis), lance-grenades, lance-roquettes et minigun. Change d’arme avec R (joueur 2 : 3 du pavé, manette : haut/bas de la croix, tactile : touche le nom de l’arme sous ta barre de vie).
 
 ## Commandes
 
