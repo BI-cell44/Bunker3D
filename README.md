@@ -38,3 +38,9 @@ Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicule
 - Maj + 1 à 9 : véhicules (ou blocs en mode Tranchée)
 - E : boutique · Entrée : vague suivante · Échap : pause · M : son
 - Jouable aussi au tactile (joysticks à l’écran)
+
+## Renforts, drone et cumul
+
+- En Assaut, les touches 7, 8 et 9 envoient l’Éclaireur, le Gardien et Nova. Avec les véhicules activés, Maj + 8 et Maj + 9 envoient le rover Pulsar et la navette de soin Aura en Assaut et en Défense. Ces renforts rejoignent aussi le tirage progressif en Tranchée.
+- Déplace le joystick central ou utilise I, J, K et L pour lancer et piloter le drone. Le deuxième joueur local utilise T, F, G et H. Le drone reste sur place quand tu relâches la commande. Il explose au contact d’une unité ennemie ou après 6 secondes, puis se recharge en 9 secondes.
+- Chaque arme achetée devient la principale. Les deux armes possédées suivantes dans l’ordre de la boutique tirent automatiquement avec elle à 40 % des dégâts directs. Après la dernière arme, la sélection reprend au début. Appuie sur R ou touche le nom de l’arme pour changer la combinaison.
