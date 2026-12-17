@@ -28,6 +28,7 @@ h1,h2,h3,.disp{font-family:"Russo One",Rubik,sans-serif;font-weight:400;margin:0
 #php>i{background:linear-gradient(90deg,#3fae5a,#7be08f)}
 #bl{position:fixed;left:12px;bottom:12px;width:220px;padding:8px 12px}
 #bl .p2{margin-top:6px;display:none}body.two #bl .p2{display:block}#p2hp>i{background:linear-gradient(90deg,#2f7fd6,#7cc0ff)}
+.dline{align-items:center}.dbox{flex:1;min-width:200px;max-width:340px}#dRange{width:100%;accent-color:var(--y);height:22px;cursor:pointer;touch-action:pan-x;background:transparent}#dRange::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#5fd36f,#f2b705 50%,#e5482b)}#dRange::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#5fd36f,#f2b705 50%,#e5482b)}#dRange::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--y);box-shadow:0 2px 6px rgba(0,0,0,.5)}.dtick{display:flex;justify-content:space-between;padding:0 9px;margin-top:-2px}.dtick i{width:2px;height:6px;background:rgba(255,255,255,.4)}.dtick i:nth-child(5n+1){height:10px;background:rgba(255,255,255,.8)}.dlab{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:2px}#dVal{min-width:150px;font-size:14px}
 .mpnote{font-size:12px;color:var(--dim);margin:2px 0 0}
 .wep{margin-top:5px;font-size:12px;display:flex;justify-content:space-between;gap:6px;align-items:center;cursor:pointer;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.07)}.wep b{color:var(--acc,#f5c518)}
 #splitline{position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:rgba(0,0,0,.65);box-shadow:0 0 0 1px rgba(242,183,5,.5);display:none;pointer-events:none;z-index:1}body.split #splitline{display:block}
@@ -118,7 +119,7 @@ body{touch-action:none;-webkit-touch-callout:none}.card,#shop{touch-action:pan-y
 .stick>i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(242,183,5,.75);box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none}
 .stick>span{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:12px;color:var(--dim);pointer-events:none}
 #sL{left:18px}#sR{right:18px}#sR>i{background:rgba(229,72,43,.8)}
-body.touch .stick{display:block}
+body.touch .stick{display:block}body.touch:not(.playing) .stick{display:none!important}
 body.touch #bl{top:auto;bottom:auto;left:12px;top:118px;width:170px}
 body.touch #hover,body.touch #bshop kbd,body.touch #bwave kbd{display:none}
 body.touch #tr button{padding:8px 12px}
@@ -164,13 +165,13 @@ body.touch #droneInfo{display:none}
 <div id="start" class="ov"><div class="card panel">
  <div class="stripe"></div>
  <h1>Dernier Bunker</h1>
- <p style="color:var(--acc)"><strong>Nouveautés · fusion d’armes, 15 nouvelles unités, drone pilotable et cumul de 3 armes</strong><br>Ouvre l’onglet Fusion de la boutique pour combiner 2 armes. Choisis Attaquer avec véhicules pour découvrir les nouvelles unités. Pilote le drone avec le joystick central ou les touches I J K L.</p>
+ <p style="color:var(--acc)"><strong>Nouveautés · fusion d’armes, 15 nouvelles unités, drone pilotable et difficulté graduée</strong><br>Une seule arme en main à la fois : ouvre l’onglet Fusion de la boutique pour combiner 2 armes. Règle la difficulté sur la droite graduée. Choisis Attaquer avec véhicules pour découvrir les nouvelles unités. Pilote le drone avec le joystick central ou les touches I J K L.</p>
  <p class="dk">La nuit tombe sur la zone morte. Des créatures arrivent par vagues pour détruire ton bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p><p class="jy">Le soleil brille sur la prairie, mais une bande de drôles de créatures veut s’en prendre à ton joli bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p>
  <p>Choisis ton mode, ta difficulté et ton ambiance, puis lance la partie. Chaque ennemi tué rapporte des pièces à dépenser à la boutique.</p>
  <div class="opts">
  <div class="theme"><span>Mode</span><button data-mo="def">Défendre</button><button data-mo="atk">Attaquer</button><button data-mo="tr">Tranchée</button></div>
  <p id="modeDesc" class="mdesc"></p>
- <div class="theme"><span>Difficulté</span><button data-df="facile">Facile</button><button data-df="moyen">Moyen</button><button data-df="difficile">Difficile</button></div>
+ <div class="theme dline"><span>Difficulté</span><div class="dbox"><input type="range" id="dRange" min="0" max="100" step="5" list="dTicks"><datalist id="dTicks"><option value="0"></option><option value="25"></option><option value="50"></option><option value="75"></option><option value="100"></option></datalist><div class="dtick"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlab"><span>Facile</span><span>Moyen</span><span>Difficile</span></div></div><b id="dVal"></b></div>
  <div class="theme"><span>Véhicules</span><button data-ve="1">Avec</button><button data-ve="0">Sans</button></div>
  <div class="theme"><span>Ambiance</span><button data-th="dark">Sombre</button><button data-th="joy">Joyeuse</button></div>
  <div class="theme"><span>Joueurs</span><button data-mp="solo">1 joueur</button><button data-mp="coop">2 · équipe</button><button data-mp="vs">2 · duel</button></div>
@@ -392,7 +393,9 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.5,.62,24),basic(0xf2b705,{tran
 /* ---------- état ---------- */
 const DIF={facile:{hp:1,dm:1,coin:1,gen:7,eup:75,bunk:1},moyen:{hp:1.4,dm:1.3,coin:.8,gen:5.5,eup:55,bunk:1.4},difficile:{hp:1.9,dm:1.7,coin:.65,gen:4.2,eup:40,bunk:1.9}};
 let OPT={mode:'def',diff:'facile',veh:true,mp:'solo',cam:'fixe'};try{Object.assign(OPT,JSON.parse(localStorage.getItem('dernier-bunker-opt')||'{}'));}catch(e){}
-const DF=()=>DIF[OPT.diff]||DIF.facile;
+if(typeof OPT.dv!=='number'||!isFinite(OPT.dv))OPT.dv={facile:0,moyen:50,difficile:100}[OPT.diff]??0;OPT.dv=Math.max(0,Math.min(100,OPT.dv));
+const DF=()=>{const t=OPT.dv/100,a=DIF.facile,b=DIF.difficile,o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*t;return o;};
+const dName=v=>v<=10?'Facile':v<35?'Assez facile':v<=60?'Moyen':v<90?'Assez difficile':'Difficile';
 let MP='solo',UID=0,CP=null,CRED=null;const NET={room:null,role:null,code:'',gpeer:null,hpeer:null,lastHost:0,lastGuest:0,sendT:0,inGame:false,gid:0,tp:0,tid:0,tq:null,lastPres:null,lastToast:0,gstr:'',bul:[],fire:false,ov:''};
 let MODE='def',curMode='def',aLvl=1,lives=3,sold=[],defT=0,levelStart=null,bestA=0;try{bestA=+localStorage.getItem('dernier-bunker-best-atk')||0;}catch(e){}
 let coins,wave,phase,bhp,bmax,mons,bullets,parts,toSpawn,spawnT,state='menu',paused=false,sel=-1,kills,seen,lvl,zoom=1,shake=0,muted=false,stompFx=[];
@@ -524,11 +527,7 @@ function fuseWep(pl,a,b){const id=fuseId(a,b);if(!id)return;pl.weps=pl.weps||['f
 const WM={laser:basic(0x5ff7ff),bolt:basic(0x8b5a2b),ice:basic(0xbfefff),elec:basic(0xffee55)};
 const WK=Object.keys(WEAP);
 // Les deux armes suivantes dans la boutique suivent la sélection principale.
-function arsenal(pl){
- const ids=WK.filter(k=>(pl.weps||['fusil']).includes(k));
- const i=Math.max(0,ids.indexOf(pl.wep));
- return ids.slice(i).concat(ids.slice(0,i)).slice(0,3);
-}
+function arsenal(pl){const w=pl.wep||'fusil';return (pl.weps||['fusil']).includes(w)?[w]:['fusil'];}
 function cycleWep(pl,dir=1){const own=WK.filter(k=>(pl.weps||['fusil']).includes(k));if(own.length<2){snd('no');return;}const i=own.indexOf(pl.wep||'fusil');act(pl,['wsel',own[(i+dir+own.length)%own.length]]);}
 function buyWep(pl,id){const w=WEAP[id];if(!w)return;pl.weps=pl.weps||['fusil'];if(pl.weps.includes(id)){pl.wep=id;snd('place');return;}if(w.fu)return;if(coins<w.cost){snd('no');return;}coins-=w.cost;pl.weps.push(id);pl.wep=id;snd('buy');}
 const UPG=[{id:'dmg',name:'Dégâts de l’arme',desc:'+25 % de dégâts',base:30,grow:1.55,max:10},{id:'rate',name:'Cadence de tir',desc:'+20 % de tirs par seconde',base:35,grow:1.6,max:8},
@@ -540,10 +539,10 @@ const ACT=[{id:'heal',name:'Réparer le bunker',desc:'+300 PV au bunker',cost:25
 const upCost=u=>Math.round(u.base*u.grow**lvl[u.id]);
 function wStats(W){return[['Dégâts',Math.min(1,W.dmg*W.pel/130)],['Cadence',Math.min(1,W.rate/20)],['Portée',Math.min(1,W.spd*W.life/100)]];}
 function renderShop(){$('scoins').textContent=coins;const me=NET.role==='guest'?P2:P;
- $('weps').innerHTML='<p>Cumul automatique · Les deux armes possédées après la principale dans la liste tirent aussi à 40 % des dégâts. La liste reprend au début.</p><div class="wgrid">'+WK.filter(k=>!WEAP[k].fu||(me.weps||[]).includes(k)).map(k=>{const W=WEAP[k],R_=RAR[W.r],own=(me.weps||['fusil']).includes(k),eq=me.wep===k;
+ $('weps').innerHTML='<p class="fhelp">Une seule arme à la fois : celle « En main ». Change avec R, ou fusionne 2 armes dans l’onglet Fusion.</p><div class="wgrid">'+WK.filter(k=>!WEAP[k].fu||(me.weps||[]).includes(k)).map(k=>{const W=WEAP[k],R_=RAR[W.r],own=(me.weps||['fusil']).includes(k),eq=me.wep===k;
   return `<div class="wcard${own?' own':''}${eq?' eq':''}${!own&&coins<W.cost?' poor':''}" style="--rc:${R_.c}"><div class="wi">${W.ic}</div><div class="rn">${R_.n}</div><b>${W.name}</b><small>${W.desc}</small>
    <div class="wst">${wStats(W).map(([n,v])=>`<span>${n}</span><i><u style="width:${Math.round(v*100)}%"></u></i>`).join('')}${W.boom?'<span>Explosion</span><i><u style="width:'+Math.round(W.boom/4.5*100)+'%"></u></i>':''}</div>
-   <button data-w="${k}" ${eq||(!own&&coins<W.cost)?'disabled':''}>${eq?'Principale':own?(arsenal(me).includes(k)?'Soutien → principale':'Prendre'):`<span class="coin"></span>${W.cost}`}</button></div>`;}).join('')+'</div>';
+   <button data-w="${k}" ${eq||(!own&&coins<W.cost)?'disabled':''}>${eq?'En main':own?'Prendre':`<span class="coin"></span>${W.cost}`}</button></div>`;}).join('')+'</div>';
  {const ow=(me.weps||['fusil']).filter(k=>BASEW.includes(k));if(!ow.includes(fz.a))fz.a=ow[0]||'';if(!ow.includes(fz.b)||fz.b===fz.a)fz.b=ow.find(k=>k!==fz.a)||'';
   const slot=(w,side)=>`<div class="fslot"><div class="fl">${side==='a'?'Arme 1':'Arme 2'}</div><div class="fpick">${ow.map(k=>`<button data-fz="${side}" data-k="${k}" class="${k===w?'on':''}" ${side==='b'&&k===fz.a||side==='a'&&k===fz.b?'disabled':''} title="${WEAP[k].name}">${WEAP[k].ic}</button>`).join('')}</div><b>${w?WEAP[w].name:'—'}</b></div>`;
   let h='<p class="fhelp">Choisis 2 armes que tu possèdes : elles disparaissent et deviennent une arme <b style="color:#ff4fd8">Fusion</b> qui garde les pouvoirs des deux, en plus fort. (Le fusil de base ne peut pas être fusionné.)</p>';
@@ -707,10 +706,10 @@ function begin(mode=curMode,L=1,keep){if(NET.role==='guest')return;MP=NET.role==
 const toMenu=()=>{if(NET.role==='guest'&&NET.inGame){netLeave();}reset();state='menu';setPause(false);$('over').classList.add('hidden');$('start').classList.remove('hidden');$('best').textContent=bestTxt();};
 $('play').onclick=()=>begin(OPT.mode,1);$('again').onclick=()=>MODE==='atk'?begin('atk',aLvl,'retry'):begin(MODE);
 const MDESC={def:'Tiens ton bunker face aux vagues de monstres. Pose des blocs et des pièges, achète des véhicules alliés.',atk:'Détruis un bunker gardé par des monstres, des pièges et des tourelles en envoyant des soldats. Les monstres tués lâchent des pièces.',tr:'Deux armées face à face. Ton générateur produit des unités : envoie-les attaquer ou défendre la tranchée.'};
-function renderOpts(){document.querySelectorAll('[data-mo]').forEach(b=>b.classList.toggle('on',b.dataset.mo===OPT.mode));document.querySelectorAll('[data-df]').forEach(b=>b.classList.toggle('on',b.dataset.df===OPT.diff));
+function renderOpts(){document.querySelectorAll('[data-mo]').forEach(b=>b.classList.toggle('on',b.dataset.mo===OPT.mode));$('dRange').value=OPT.dv;$('dVal').textContent=dName(OPT.dv)+' · '+OPT.dv+' %';$('dRange').style.setProperty('--p',OPT.dv+'%');
  document.querySelectorAll('[data-ve]').forEach(b=>b.classList.toggle('on',(b.dataset.ve==='1')===OPT.veh));document.querySelectorAll('[data-mp]').forEach(b=>b.classList.toggle('on',b.dataset.mp===OPT.mp));document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===OPT.cam));$('mpDesc').textContent=MPDESC[OPT.mp]+(OPT.mp==='vs'&&OPT.mode!=='tr'?' (Le duel se joue en Tranchée : dans les autres modes, vous jouez en équipe.)':'');$('modeDesc').textContent=MDESC[OPT.mode];try{localStorage.setItem('dernier-bunker-opt',JSON.stringify(OPT));}catch(e){}}
 document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{OPT.mode=b.dataset.mo;renderOpts();});
-document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{OPT.diff=b.dataset.df;renderOpts();});
+$('dRange').addEventListener('input',e=>{OPT.dv=+e.target.value;OPT.diff=OPT.dv<34?'facile':OPT.dv<67?'moyen':'difficile';renderOpts();});
 document.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{OPT.veh=b.dataset.ve==='1';renderOpts();});
 document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{OPT.mp=b.dataset.mp;renderOpts();});
 document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{OPT.cam=b.dataset.cam;renderOpts();});
@@ -1184,6 +1183,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  ring.visible=state==='play'&&sel<0&&!(two()&&P2.msel>=0)&&mouse.in;ring.position.x=aim.x;ring.position.z=aim.z;
  /* caméra */
  document.body.classList.toggle('two2',state==='play'&&two()&&!P2.remote&&NET.role!=='guest');
+ document.body.classList.toggle('playing',state==='play');
  const cm=camMode();SPLIT=cm==='split';document.body.classList.toggle('split',SPLIT);const far=cm==='fixe';
  {const br=far?1.75:1;hemi.intensity=(JOY?.62:.6)*br;sun.intensity=(JOY?.85:.95)*(far?1.3:1);scene.fog.near=(JOY?70:50)*(far?1.8:1);scene.fog.far=(JOY?150:105)*(far?1.8:1);}
  if(cm==='menu'){camZ=1;camTarget.set(Math.sin(t*.1)*8,0,Math.cos(t*.1)*8);camera.position.copy(camTarget).addScaledVector(camOff,zoom);camera.lookAt(camTarget.x,0,camTarget.z-1);}

@@ -48,8 +48,12 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - E : boutique · Entrée : vague suivante · Échap : pause · M : son
 - Jouable aussi au tactile (joysticks à l’écran)
 
-## Renforts, drone et cumul
+## Renforts et drone
 
 - En Assaut, les touches 7, 8 et 9 envoient l’Éclaireur, le Gardien et Nova. Avec les véhicules activés, Maj + 8 et Maj + 9 envoient le rover Pulsar et la navette de soin Aura en Assaut et en Défense. Ces renforts rejoignent aussi le tirage progressif en Tranchée.
 - Déplace le joystick central ou utilise I, J, K et L pour lancer et piloter le drone. Le deuxième joueur local utilise T, F, G et H. Le drone reste sur place quand tu relâches la commande. Il explose au contact d’une unité ennemie ou après 6 secondes, puis se recharge en 9 secondes.
-- Chaque arme achetée devient la principale. Les deux armes possédées suivantes dans l’ordre de la boutique tirent automatiquement avec elle à 40 % des dégâts directs. Après la dernière arme, la sélection reprend au début. Appuie sur R ou touche le nom de l’arme pour changer la combinaison.
+- Une seule arme tire à la fois : celle « En main ». Appuie sur R ou touche le nom de l’arme pour en changer. Pour combiner deux armes, utilise l’onglet Fusion de la boutique.
+
+## Difficulté
+
+- Dans le menu, la difficulté se règle sur une droite graduée de 0 % (Facile) à 100 % (l’ancien niveau Difficile), par pas de 5 %. Points de vie, vitesse, dégâts, nombre d’ennemis et pièces de départ évoluent progressivement.
