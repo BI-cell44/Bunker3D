@@ -30,6 +30,15 @@ Options du menu : difficulté (facile, moyen, difficile), avec ou sans véhicule
 
 12 armes à acheter dans la boutique (onglet Armes, classées Commune, Rare, Épique, Légendaire) : fusil, arbalète, fusil à pompe, pistolet laser, mitrailleuse, canon à glace (ralentit), fusil de précision, lance-flammes, fusil éclair (saute sur 3 ennemis), lance-grenades, lance-roquettes et minigun. Change d’arme avec R (joueur 2 : 3 du pavé, manette : haut/bas de la croix, tactile : touche le nom de l’arme sous ta barre de vie).
 
+## Fusion d’armes
+
+Onglet Fusion de la boutique : choisis 2 armes que tu possèdes (pas le fusil de base). Elles disparaissent et deviennent une arme Fusion qui garde les pouvoirs des deux, en plus fort (55 fusions possibles).
+
+## Unités
+
+Soldats : fantassin, sapeur, bélier, lance-flammes, médecin, mortier, tireur d’élite, grenadier, porte-bouclier, mitrailleur, commando.
+Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roquettes, ambulance, moto, drone, blindé de transport, artillerie, tank Mammouth.
+
 ## Commandes
 
 - ZQSD / WASD ou flèches : se déplacer
