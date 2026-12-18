@@ -57,3 +57,10 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 ## Difficulté
 
 - Dans le menu, la difficulté se règle sur une droite graduée de 0 % (Facile) à 100 % (l’ancien niveau Difficile), par pas de 5 %. Points de vie, vitesse, dégâts, nombre d’ennemis et pièces de départ évoluent progressivement.
+
+## Mode 4 bunkers
+
+- Quatre bunkers sont placés aux coins d’une tranchée en croix. Le tien, en bleu, est en haut à gauche. Les bunkers Rouge, Vert et Violet sont dirigés par l’ordinateur.
+- Les bunkers ordinateur s’attaquent entre eux et peuvent aussi t’attaquer. Ils changent de cible de temps en temps.
+- Quand tu touches « Tous à l’attaque » (ou « À l’attaque » sur une unité), une fenêtre te demande quel bunker attaquer. À la manette, X choisit le bunker suivant et lance l’attaque.
+- Chaque bunker ennemi détruit rapporte 80 pièces. Le dernier bunker debout gagne.
