@@ -63,4 +63,5 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - Quatre bunkers sont placés aux coins d’une tranchée en croix. Le tien, en bleu, est en haut à gauche. Les bunkers Rouge, Vert et Violet sont dirigés par l’ordinateur.
 - Les bunkers ordinateur s’attaquent entre eux et peuvent aussi t’attaquer. Ils changent de cible de temps en temps.
 - Quand tu touches « Tous à l’attaque » (ou « À l’attaque » sur une unité), une fenêtre te demande quel bunker attaquer. À la manette, X choisit le bunker suivant et lance l’attaque.
+- Chaque bunker ennemi a sa propre barre de vie, en haut de l’écran et au-dessus du bunker : Rouge 2500 PV, Vert 3200 PV et Violet 4000 PV (selon la difficulté).
 - Chaque bunker ennemi détruit rapporte 80 pièces. Le dernier bunker debout gagne.
