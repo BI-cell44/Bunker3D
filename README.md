@@ -66,3 +66,6 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - Chaque bunker ennemi a sa propre barre de vie, en haut de l’écran et au-dessus du bunker : Rouge 2500 PV, Vert 3200 PV et Violet 4000 PV (selon la difficulté).
 - Chaque bunker ennemi détruit rapporte 80 pièces. Le dernier bunker debout gagne.
 - Le bouton « Alliances » permet de s’allier à un bunker ordinateur. Le prix dépend de sa puissance (PV, unités et niveau du générateur) : plus l’allié est fort, plus l’alliance coûte cher. Un allié ne t’attaque plus, combat tes ennemis et vise de préférence ta cible. Dans la fenêtre Alliances, chaque allié a trois boutons : « Défends-moi » (ses unités viennent protéger ton bunker), « Attaque un bunker… » (tu choisis sa cible) et « Je te défends » (tes unités vont protéger son bunker). Tu peux rompre l’alliance à tout moment. Il doit toujours rester au moins un bunker ennemi.
+- Le prix des alliances dépend aussi de la difficulté : moins cher en Facile, plus cher en Difficile.
+- Quand un bunker ordinateur passe sous 40 % de ses PV, il demande de l’aide : soit il te propose une alliance à moitié prix (offre valable 20 secondes), soit il s’allie avec un autre bunker ordinateur pendant 2 minutes.
+- Les unités cachées dans un escalier de tranchée sont maintenant visibles, et une unité attaquée riposte toujours contre son agresseur.
