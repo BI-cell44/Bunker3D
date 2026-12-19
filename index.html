@@ -231,7 +231,7 @@ if(!window.THREE){$('loading').textContent='Le moteur 3D n’a pas pu se charger
 $('loading').remove();
 
 /* ---------- grille ---------- */
-const N=33,CS=2,HALF=N*CS/2,MID=(N-1)/2;let QUAD=false,HT=-1;const ALLY=[false,false,false,false],AORD=[0,1,2,3].map(()=>({m:'free',tgt:-1}));let QT=0,OFFER=null;const PACT=[0,1,2,3].map(()=>[0,0,0,0]);const inG=t=>t===0||ALLY[t],foe=(a,b)=>a!==b&&!(QUAD&&(a===0||b===0?inG(a)&&inG(b):PACT[a][b]>QT));const QP=[[-20,-20],[20,-20],[-20,20],[20,20]],QCOL=[0x3d9bff,0xff3d3d,0x3dd16a,0xb84dff],QNAME=['Toi','Rouge','Vert','Violet'],QCSS=['#3d9bff','#ff3d3d','#3dd16a','#b84dff'];
+const N=33,CS=2,HALF=N*CS/2,MID=(N-1)/2;let QUAD=false,HT=-1;const ALLY=[false,false,false,false],AORD=[0,1,2,3].map(()=>({m:'free',tgt:-1}));let QT=0,OFFER=null;const PACT=[0,1,2,3].map(()=>[0,0,0,0]);const inG=t=>t===0||ALLY[t],foe=(a,b)=>a!==b&&!(QUAD&&(inG(a)&&inG(b)||a>0&&b>0&&PACT[a][b]>QT));const QP=[[-20,-20],[20,-20],[-20,20],[20,20]],QCOL=[0x3d9bff,0xff3d3d,0x3dd16a,0xb84dff],QNAME=['Toi','Rouge','Vert','Violet'],QCSS=['#3d9bff','#ff3d3d','#3dd16a','#b84dff'];
 const cellX=i=>(i-MID)*CS, toCell=v=>Math.round(v/CS+MID), idx=(x,z)=>z*N+x;
 const inB=(x,z)=>x>=0&&z>=0&&x<N&&z<N;
 const isBunker=(x,z)=>MODE==='tr'&&QUAD?QP.some(q=>Math.abs(x-MID-q[0]/CS)<=1&&Math.abs(z-MID-q[1]/CS)<=1):MODE==='tr'?Math.abs(x-MID)<=1&&(Math.abs(z-(MID-12))<=1||Math.abs(z-(MID+12))<=1):Math.abs(x-MID)<=1&&Math.abs(z-MID)<=1;
