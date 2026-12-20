@@ -70,3 +70,10 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - Le prix des alliances dépend aussi de la difficulté : moins cher en Facile, plus cher en Difficile.
 - Quand un bunker ordinateur passe sous 40 % de ses PV, il demande de l’aide : soit il te propose une alliance à moitié prix (offre valable 20 secondes), soit il s’allie avec un autre bunker ordinateur pendant 2 minutes.
 - Les unités cachées dans un escalier de tranchée sont maintenant visibles, et une unité attaquée riposte toujours contre son agresseur.
+
+## Bombe atomique et combat aérien
+
+- ☢ **Bombe atomique** : ultra méga rare. Elle fait 100 fois les dégâts du Tank Mammouth (14 000) dans un grand rayon. Le générateur peut en donner une très rarement (Tranchée et 4 bunkers), et la boutique la vend 2 500 pièces dans tous les modes (onglet des actions). En Défense, elle tombe sur le plus gros groupe de monstres ; en Assaut, sur le bunker ennemi ; en Tranchée et 4 bunkers, elle arrive dans ta réserve et vole vers le bunker ennemi.
+- **Tank atomique** : très rare dans le générateur. Il lance de petites bombes atomiques à longue portée.
+- **Défense aérienne** : nouveau bloc (70 pièces) qui abat de loin les engins volants et les bombes atomiques.
+- **Bombardier** : nouveau véhicule d’attaque aérienne (120 pièces) qui survole tout et largue des bombes.

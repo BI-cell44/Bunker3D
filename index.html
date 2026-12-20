@@ -317,6 +317,7 @@ const ITEMS=[
  {id:'lave',name:'Lave',cost:25,kind:'trap',col:'#ff3d00',desc:'Brûle très fort.'},
  {id:'mine',name:'Mine',cost:12,kind:'trap',col:'#c0392b',desc:'Explose une fois, gros dégâts.'},
  {id:'tourelle',name:'Tourelle',cost:50,kind:'wall',hp:220,col:'#5b7a44',desc:'Tire toute seule.'},
+ {id:'dca',name:'Défense aérienne',cost:70,kind:'wall',hp:260,col:'#4a6a8a',desc:'Abat de loin les engins volants et les bombes atomiques.'},
 ];
 function itemMesh(it){const g=new THREE.Group();
  switch(it.id){
@@ -328,6 +329,7 @@ function itemMesh(it){const g=new THREE.Group();
   case'feu':{const b=mk(G.cyl,M.coal,0,.1,0,g);b.scale.set(.9,.2,.9);g.userData.fl=[];for(let k=0;k<5;k++){const a=k*1.26;const f=mk(G.cone,k%2?M.flame2:M.flame1,Math.cos(a)*.45,.6,Math.sin(a)*.45,g);f.castShadow=false;f.scale.set(.28,1,.28);g.userData.fl.push(f);}break;}
   case'lave':{const r=mk(G.box,M.coal,0,.03,0,g);r.scale.set(2,.06,2);const b=new THREE.Mesh(G.box,M.lava);b.position.y=.05;b.scale.set(1.8,.06,1.8);g.add(b);break;}
   case'mine':{const b=mk(G.cyl,M.gun,0,.12,0,g);b.scale.set(.5,.24,.5);const l=mk(G.sph,M.mineL,0,.28,0,g);l.scale.setScalar(.1);g.userData.light=l;break;}
+  case'dca':{const b=mk(G.cyl,M.stoneD,0,.45,0,g);b.scale.set(.9,.9,.9);const h=new THREE.Group();h.position.y=1.2;g.add(h);mk(G.box,std(0x4a6a8a),0,0,0,h).scale.set(1.1,.5,1.1);for(const x of[-.25,.25]){const br=mk(G.cyl,M.gun,x,.55,.35,h);br.scale.set(.09,1.4,.09);br.rotation.x=.6;}mk(G.box,basic(0x66ccff),0,.3,-.4,h).scale.set(.5,.25,.08);g.userData.head=h;break;}
   case'tourelle':{const b=mk(G.cyl,M.stoneD,0,.5,0,g);b.scale.set(.85,1,.85);const h=new THREE.Group();h.position.y=1.3;g.add(h);mk(G.box,M.olive,0,0,0,h).scale.set(1,.6,1);const br=mk(G.box,M.gun,0,.05,.8,h);br.scale.set(.18,.18,1.1);g.userData.head=h;break;}
  }return g;}
 
@@ -541,7 +543,7 @@ const UPG=[{id:'dmg',name:'Dégâts de l’arme',desc:'+25 % de dégâts',base:3
  {id:'tur',name:'Tourelles améliorées',desc:'+30 % de dégâts des tourelles',base:60,grow:1.7,max:6,m:'def'},{id:'bmax',name:'Blindage du bunker',desc:'+250 PV max du bunker',base:50,grow:1.5,max:8,m:'def'},
  {id:'gspd',name:'Générateur plus rapide',desc:'Produit les unités 15 % plus vite',base:40,grow:1.6,max:6,m:'tr'},{id:'glvl',name:'Générateur amélioré',desc:'Débloque des unités plus fortes',base:70,grow:1.9,max:3,m:'tr'},{id:'gcap',name:'Réserve plus grande',desc:'+2 places dans ta réserve',base:35,grow:1.7,max:3,m:'tr'},
  {id:'sdmg',name:'Armes des soldats et véhicules',desc:'+25 % de dégâts pour tes unités',base:40,grow:1.6,max:8},{id:'shp',name:'Blindage des unités',desc:'+25 % de PV pour les nouvelles unités',base:40,grow:1.6,max:8}];
-const ACT=[{id:'heal',name:'Réparer le bunker',desc:'+300 PV au bunker',cost:25,m:'def'},{id:'fix',name:'Réparer tous les murs',desc:'Remet tous tes murs et tourelles à neuf',cost:20,m:'def'},{id:'theal',name:'Réparer ton bunker',desc:'+500 PV à ton bunker',cost:40,m:'tr'}];
+const ACT=[{id:'heal',name:'Réparer le bunker',desc:'+300 PV au bunker',cost:25,m:'def'},{id:'fix',name:'Réparer tous les murs',desc:'Remet tous tes murs et tourelles à neuf',cost:20,m:'def'},{id:'theal',name:'Réparer ton bunker',desc:'+500 PV à ton bunker',cost:40,m:'tr'},{id:'nuke',name:'☢ Bombe atomique',desc:'Ultra méga rare : 100 fois les dégâts du Tank Mammouth. En Défense et en Assaut, elle est larguée tout de suite. En Tranchée et 4 bunkers, elle arrive dans ta réserve.',cost:2500,m:'*'}];
 const upCost=u=>Math.round(u.base*u.grow**lvl[u.id]);
 function wStats(W){return[['Dégâts',Math.min(1,W.dmg*W.pel/130)],['Cadence',Math.min(1,W.rate/20)],['Portée',Math.min(1,W.spd*W.life/100)]];}
 function renderShop(){$('scoins').textContent=coins;const me=NET.role==='guest'?P2:P;
@@ -560,14 +562,17 @@ function renderShop(){$('scoins').textContent=coins;const me=NET.role==='guest'?
    <button class="go" data-fuse="1" ${coins<W.cost?'disabled':''}>⚗️ Fusionner · <span class="coin"></span>${W.cost}</button></div>`;}
   $('fuse').innerHTML=h;}
  $('upg').innerHTML=UPG.filter(u=>!u.m||u.m===MODE).map(u=>{const lv=lvl[u.id],mx=lv>=u.max;return `<div class="ucard"><div><b>${u.name}</b><small>${u.desc}</small><div class="pips">${Array.from({length:u.max},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div></div><button data-u="${u.id}" ${mx||coins<upCost(u)?'disabled':''}>${mx?'Max':`<span class="coin"></span>${upCost(u)}`}</button></div>`;}).join('');
- const acts=ACT.filter(a=>a.m===MODE);$('acth').style.display=acts.length?'':'none';if(!acts.length&&shopTab==='act')setTab('weps');
+ const acts=ACT.filter(a=>a.m===MODE||a.m==='*');$('acth').style.display=acts.length?'':'none';if(!acts.length&&shopTab==='act')setTab('weps');
  $('act').innerHTML=acts.map(a=>`<div class="ucard"><div><b>${a.name}</b><small>${a.desc}</small></div><button data-a="${a.id}" ${coins<a.cost?'disabled':''}><span class="coin"></span>${a.cost}</button></div>`).join('');}
 let shopTab='weps';const fz={a:'',b:''};function setTab(t){shopTab=t;document.querySelectorAll('.stabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));for(const id of['weps','fuse','upg','act','beasts'])$(id).classList.toggle('hidden',id!==t);}
 document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function renderBeasts(){const l=[...seen].map(k=>MON[k]);$('beasts').innerHTML=l.length?l.map(d=>`<div class="beast"><i style="background:${d.col}"></i><div><b>${d.name}</b><br><small>${d.desc}</small></div></div>`).join(''):'<small style="color:var(--dim)">Les monstres rencontrés apparaîtront ici.</small>';}
 function buyUpg(id){const u=UPG.find(x=>x.id===id);if(!u||(u.m&&u.m!==MODE))return;const c=upCost(u);if(coins<c||lvl[u.id]>=u.max){snd('no');return;}coins-=c;lvl[u.id]++;
  if(u.id==='php'&&CP){CP.maxHp+=25;CP.hp+=25;}if(u.id==='bmax'){bmax+=250;bhp+=250;}snd('buy');}
-function buyAct(id){const a=ACT.find(x=>x.id===id);if(!a||a.m!==MODE)return;if(coins<a.cost){snd('no');return;}coins-=a.cost;if(a.id==='heal')bhp=Math.min(bmax,bhp+300);if(a.id==='theal'){const t=CP?CP.team:0;TB[t].hp=Math.min(TB[t].max,TB[t].hp+500);}
+function buyAct(id){const a=ACT.find(x=>x.id===id);if(!a||(a.m!==MODE&&a.m!=='*'))return;if(coins<a.cost){snd('no');return;}
+ if(a.id==='nuke'){if(MODE==='def'){const L=mons.filter(m=>!m.dead);if(!L.length){snd('no');toast('Aucun monstre en vue','Garde ta bombe pour une vague.',1.8);return;}let b=L[0],bn=-1;for(const m of L){let n=0;for(const o of L)if(m.root.position.distanceTo(o.root.position)<9)n++;if(n>bn){bn=n;b=m;}}coins-=a.cost;closeShop();dropNuke(b.root.position.x,b.root.position.z);return;}
+  if(MODE==='atk'){coins-=a.cost;closeShop();dropNuke(0,0);return;}
+  coins-=a.cost;reserve.push(RARE[0]);renderReserve();snd('buy');toast('☢ Bombe atomique dans ta réserve','Envoie-la à l’attaque !',2.4);return;}coins-=a.cost;if(a.id==='heal')bhp=Math.min(bmax,bhp+300);if(a.id==='theal'){const t=CP?CP.team:0;TB[t].hp=Math.min(TB[t].max,TB[t].hp+500);}
  if(a.id==='fix')for(const g of grid)if(g&&g.maxHp){g.hp=g.maxHp;if(g.bar)setBar(g.bar,1);}snd('buy');}
 $('shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.fz){fz[b.dataset.fz]=b.dataset.k;}
@@ -759,6 +764,12 @@ const VEH=[
  {id:'vtt',veh:1,name:'Blindé de transport',cost:85,hp:600,spd:3.2,range:0,dmg:0,rate:1,r:1.1,carry:8,col:'#4d5a3a',desc:'Très solide, dépose 8 fantassins près du combat.'},
  {id:'artil',veh:1,name:'Artillerie',cost:110,hp:260,spd:1.4,range:20,dmg:110,rate:3.5,splash:3.5,r:1.1,structure:true,col:'#5f5a48',desc:'Canon géant qui tire de très très loin, avec une grosse explosion.'},
  {id:'mamm',veh:1,name:'Tank Mammouth',cost:180,hp:1600,spd:1.2,range:13,dmg:140,rate:3,splash:3.5,r:1.5,col:'#3a4a22',desc:'Le tank le plus gros : double canon, énorme blindage.'},
+ {id:'bomb',veh:1,name:'Bombardier',cost:120,hp:300,spd:4.6,range:3.5,dmg:75,rate:1.6,splash:3.5,r:1.2,fly:true,col:'#5b6470',desc:'Attaque aérienne : survole tout et largue des bombes.'},
+];
+const NUKE_DMG=140*100;
+const RARE=[
+ {id:'nuke',veh:1,nuke:1,name:'Bombe atomique',cost:2500,hp:260,spd:5,range:1.5,dmg:NUKE_DMG,rate:1,r:.9,fly:true,ignore:true,w:.25,col:'#f2d21b',desc:'Ultra méga rare ! Vole droit sur le bunker ennemi et fait 100 fois les dégâts du Tank Mammouth. La défense aérienne peut l’abattre.'},
+ {id:'tankA',veh:1,name:'Tank atomique',cost:400,hp:2200,spd:1.1,range:15,dmg:1400,rate:9,splash:6,r:1.6,w:.5,col:'#2f5a2a',desc:'Très rare. Lance de petites bombes atomiques à longue portée.'},
 ];
 function vehMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.add(body);const u={wheels:[]};const col=new THREE.Color(tp.col),C=std(col.getHex()),D=std(col.clone().multiplyScalar(.62).getHex());
  const box=(m,x,y,z,sx,sy,sz,par=body)=>{const b=mk(G.box,m,x,y,z,par);b.scale.set(sx,sy,sz);return b;};
@@ -788,6 +799,9 @@ function vehMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.ad
   case'drone':{const b=mk(G.sph,C,0,0,0,body);b.scale.set(.5,.25,.5);for(const[x,z]of[[-.6,-.6],[.6,-.6],[-.6,.6],[.6,.6]]){box(M.gun,x/2,0,z/2,.08,.06,.85).rotation.y=Math.atan2(x,z);const r=new THREE.Group();r.position.set(x,.15,z);body.add(r);box(M.gun,0,0,0,.7,.03,.08,r);if(!u.rotor)u.rotor=r;}box(M.gun,0,-.25,.2,.08,.08,.4);break;}
   case'vtt':box(C,0,.95,0,1.8,1,2.8);box(D,0,1.6,-.2,1.5,.3,1.8);tracks(.4,2.9,1);box(M.gun,0,1.9,.3,.12,.12,.8);box(M.glass,0,1.2,1.41,1.2,.25,.04);break;
   case'artil':box(C,0,.7,0,1.7,.5,2.2);for(const x of[-.78,.78])for(const z of[.7,-.7])wh(x,z,.42);{const t=new THREE.Group();t.position.set(0,1.1,0);t.rotation.x=-.45;body.add(t);box(D,0,0,0,.9,.5,.9,t);const br=mk(G.cyl,M.gun,0,0,1.7,t);br.scale.set(.18,3,.18);br.rotation.x=Math.PI/2;}break;
+  case'nuke':{const b=mk(G.cyl,C,0,0,0,body);b.scale.set(.45,2.2,.45);b.rotation.x=Math.PI/2;const n=mk(G.sph,C,0,0,1.1,body);n.scale.set(.45,.45,.6);for(const z of[-.4,.3])box(M.gun,0,0,z,.94,.94,.18);box(M.gun,0,.47,0,.3,.04,.3);for(const a of[0,1,2,3]){const f=box(D,0,0,-1.05,.06,1.1,.5);f.rotation.z=a*Math.PI/4;}break;}
+  case'bomb':{const b=mk(G.cyl,C,0,0,0,body);b.scale.set(.42,3,.42);b.rotation.x=Math.PI/2;const n=mk(G.sph,M.glass,0,.15,1.2,body);n.scale.set(.35,.3,.5);box(D,0,0,.1,4.4,.1,1.1);box(D,0,.4,-1.35,.08,.8,.6);box(D,0,.05,-1.35,1.6,.08,.5);for(const x of[-1.2,1.2])box(M.gun,x,-.3,.3,.18,.25,.5);break;}
+  case'tankA':box(C,0,.95,0,2.8,.9,3.8);tracks(.7,4.1,1.55);{const t=new THREE.Group();t.position.y=1.75;body.add(t);box(D,0,0,0,1.9,.7,2,t);const br=mk(G.cyl,M.gun,0,.1,2.1,t);br.scale.set(.32,2.6,.32);br.rotation.x=Math.PI/2;const gl=mk(G.cyl,basic(0x7dff3a),0,.1,3.35,t);gl.scale.set(.22,.15,.22);gl.rotation.x=Math.PI/2;box(basic(0xf2d21b),0,.38,-.3,.7,.04,.7,t);u.turret=t;}break;
   case'mamm':box(C,0,.95,0,2.6,.8,3.6);tracks(.65,3.9,1.45);{const t=new THREE.Group();t.position.y=1.65;body.add(t);box(D,0,0,0,1.8,.65,1.9,t);for(const x of[-.3,.3]){const br=mk(G.cyl,M.gun,x,.05,1.9,t);br.scale.set(.15,2.3,.15);br.rotation.x=Math.PI/2;}u.turret=t;}break;
   case'ambu':box(std(0xf4f4f4),0,1.1,-.25,1.5,1.4,2);box(std(0xf4f4f4),0,.85,1.05,1.45,.9,.8);box(M.glass,0,1.05,1.46,1.2,.35,.04);
    for(const sd of[-1,1]){box(basic(0xd62020),sd*.76,1.2,-.25,.02,.16,.6);box(basic(0xd62020),sd*.76,1.2,-.25,.02,.6,.16);}
@@ -821,6 +835,7 @@ function deployUnit(tp,pl=P){if(!tp||state!=='play'||(paused&&pl===P&&!two()))re
  coins-=tp.cost;const pp=pl.mesh.position;let x=pp.x+(Math.random()-.5)*1.2,z=pp.z+(Math.random()-.5)*1.2;if(blockedFor(x,z,tp.fly)){x=pp.x;z=pp.z;}spawnUnit(tp,x,z,0,undefined,two()?pl:null);snd('place');}
 function spawnUnit(tp,x,z,team=0,order,own=null){const o=tp.veh?vehMesh(tp):soldierMesh(tp);o.root.position.set(x,0,z);scene.add(o.root);const hp=tp.hp*(own?1+.25*own.lvl.shp:team?DF().hp:1+.25*lvl.shp);
  if(MODE==='tr'){const rg=new THREE.Mesh(teamRing,QUAD?QRM[team]||M.ringE:team?M.ringE:M.ringA);rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar((tp.r||.45)*1.6);o.root.add(rg);if(team)o.bar.userData.fg.material=M.barFg;}
+ if(tp.nuke&&team!==0&&MODE==='tr'&&!(QUAD&&ALLY[team]))toast('☢ Bombe atomique ennemie !','Elle vole vers un bunker. Abats-la vite, la défense aérienne aide beaucoup !',3);
  const u={uid:++UID,own,def:tp,...o,hp,maxHp:hp,cd:.3,burn:0,lunge:0,anim:Math.random()*6,dead:false,px:x,pz:z,team,order};sold.push(u);burst(o.root.position.clone().setY(1),tp.col,8,3,4);return u;}
 function unload(s){const p=s.root.position;for(let k=0;k<s.def.carry;k++){const a=k/s.def.carry*Math.PI*2;let x=p.x+Math.cos(a)*1.3,z=p.z+Math.sin(a)*1.3;if(blockedFor(x,z,false)){x=p.x;z=p.z;}spawnUnit(TROOPS[0],x,z,s.team||0,s.order);}
  s.dead=true;scene.remove(s.root);burst(p.clone().setY(.6),'#b9a27a',14,5,3);snd('place');}
@@ -865,6 +880,8 @@ function updSoldier(s,dt){const d=s.def,p=s.root.position,atk=MODE==='atk';
  s.bar.quaternion.copy(camera.quaternion);setBar(s.bar,s.hp/s.maxHp);s.bar.visible=s.hp<s.maxHp;}
 function soldierHit(s,act){const d=s.def,p=s.root.position,dmg=d.dmg*(s.own?1+.25*s.own.lvl.sdmg:s.team!==0?1:1+.25*lvl.sdmg);s.cd=d.rate;s.lunge=.25;HT=s.team;
  const tp=act.pos,from=new THREE.Vector3(p.x,p.y+1.1,p.z),dir=new THREE.Vector3(tp.x-p.x,0,tp.z-p.z);const len=dir.length()||1;dir.divideScalar(len);
+ if(d.nuke){s.dead=true;scene.remove(s.root);nukeAt(p,s.team);return;}
+ if(d.id==='tankA'){const from=new THREE.Vector3(p.x,p.y+2.2,p.z),dir=new THREE.Vector3(act.pos.x-p.x,0,act.pos.z-p.z);const L=dir.length()||1;dir.divideScalar(L);const b=shoot(from,dir,0,WM.elec||M.gun,L/1.1,false,true,1.1);b.m.scale.setScalar(3);b.v.y=5.5;b.grav=true;snd('boom');const tp0=act.pos.clone(),tm=s.team,own=s.own;setTimeout(()=>{if(state!=='play')return;CRED=own||null;nukeAt(tp0,tm,d.dmg*(own?1+.25*own.lvl.sdmg:1),d.splash,false);CRED=null;},1100);return;}
  const hit=a=>{if(act.m)hurt(act.m,a);else if(act.u){act.u.lastBy=s;act.u.lastByT=performance.now();hurtSoldier(act.u,a);}else if(act.pl)hurtPlayer(a,false,act.pl);else if(act.tb!==undefined)hurtTB(act.tb,a*(d.wallMult?1.5:1));else if(act.w)damageBlock(act.w,a*(d.wallMult||1));else hurtBunker(a);};
  if(d.id==='sap'){const c=new THREE.Vector3(p.x,.8,p.z);hit(act.b||act.tb!==undefined?dmg*1.5:dmg);areaHit(s,c,3,60,act.u||act.m);
   burst(c,'#ffb020',24,9,7);burst(c,'#444',10,5,5);snd('boom');shake=Math.max(shake,.3);s.dead=true;scene.remove(s.root);return;}
@@ -1033,9 +1050,9 @@ $('qBtns').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
 $('qCancel').onclick=closePick;
 const resCap=()=>6+2*lvl.gcap,genInt=()=>6*.85**lvl.gspd;
 function pool(L){const P0=['fant','sap','mitr'],P1=['lourd','flam','med','gren','boucl','flash'],P2=['mort','snip','comm','nova','garde'],V2=['jeep','camion','bull','moto','drone','pulse'],V3=['tank','roquette','helico','ambu','vtt','artil','mamm','aura'];
- let ids=[...P0];if(L>=1)ids.push(...P1);if(L>=2)ids.push(...P2);if(vehOn()){if(L>=2)ids.push(...V2);if(L>=3)ids.push(...V3);}
- return ids.map(id=>TROOPS.find(t=>t.id===id)||VEH.find(t=>t.id===id));}
-function pick(L){const pl=pool(L);const w=pl.map(t=>t.veh?1.2:t.id==='fant'?3:2);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pl.length;i++){r-=w[i];if(r<=0)return pl[i];}return pl[0];}
+ let ids=[...P0];if(L>=1)ids.push(...P1);if(L>=2)ids.push(...P2);if(vehOn()){if(L>=2)ids.push(...V2);if(L>=3)ids.push(...V3,'bomb','tankA');}if(L>=2)ids.push('nuke');
+ return ids.map(id=>TROOPS.find(t=>t.id===id)||VEH.find(t=>t.id===id)||RARE.find(t=>t.id===id));}
+function pick(L){const pl=pool(L);const w=pl.map(t=>t.w!==undefined?t.w:t.veh?1.2:t.id==='fant'?3:2);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pl.length;i++){r-=w[i];if(r<=0)return pl[i];}return pl[0];}
 function setupTrench(){if(QUAD){for(let t=0;t<4;t++){TB[t].max=TB[t].hp=t?Math.round([0,2500,3200,4000][t]*DF().bunk):3000;QB[t].scale.y=1;Object.assign(EG[t],{t:3+t,lvl:0,time:0,ct:0});CT[t]=0;ALLY[t]=false;AORD[t]={m:'free',tgt:-1};PACT[t].fill(0);EG[t].sos=false;}QT=0;closeOffer();qRenderAlly();coins=Math.round(60*DF().coin);P.gt=2;P2.gt=2;reserve=[pick(0),pick(0)];P.tgt=P2.tgt=undefined;const q=qSpawn(0);P.mesh.position.set(q[0],0,q[1]);P2.mesh.position.set(q[0]+2,0,q[1]);for(let t=0;t<4;t++)for(let k=0;k<2;k++){const[x,z]=qSpawn(t);qDef(spawnUnit(TROOPS[0],x,z,t,'def'));}renderReserve();return;}
  TB[0].max=TB[0].hp=3000;TB[1].max=TB[1].hp=Math.round(3000*DF().bunk);coins=Math.round(60*DF().coin);P.gt=2;P2.gt=2;egen.t=3;egen.lvl=0;egen.time=0;reserve=[pick(0),pick(0)];
  P.mesh.position.set(0,0,17);if(MP==='vs'){P2.team=1;P2.mesh.position.set(0,0,-17);}else P2.mesh.position.set(2,0,17);for(let k=0;k<3;k++)spawnUnit(TROOPS[0],(k-1)*6,TRZ[1],1,'def');if(MP==='vs')for(let k=0;k<3;k++)spawnUnit(TROOPS[0],(k-1)*6,TRZ[0],0,'def');renderReserve();}
@@ -1044,7 +1061,7 @@ function renderReserve(){const cap=resCap();let h='';for(let i=0;i<cap;i++){cons
  $('hot').innerHTML=`<div class="hrow"><span class="hlab">Réserve</span>${h}<div class="gen">Générateur niv. ${lvl.glvl+1}<div class="bar"><i id="genb"></i></div></div></div><div class="hrow"><span class="hlab">Blocs</span>${bl}</div>`;slots=[...document.querySelectorAll('.slot')];}
 function openOrder(i){if(!reserve[i]){closeOrder();return;}selR=i;$('ordName').textContent=reserve[i].name;$('ordDesc').textContent=reserve[i].desc;$('order').classList.remove('hidden');renderReserve();}
 function closeOrder(){selR=-1;$('order').classList.add('hidden');if(MODE==='tr')renderReserve();}
-function sendRes(i,order){if(NET.role==='guest'){act(P2,['send',i,order==='def'?1:0]);return;}const tp=reserve[i];if(!tp)return;reserve.splice(i,1);if(QUAD){const tm=CP?CP.team:0,[sx,sz]=qSpawn(tm),u=spawnUnit(tp,sx,sz,tm,order,two()?CP:null);qDef(u);u.tgt=(CP||P).tgt;snd('place');return;}const x=(Math.random()*2-1)*3.5,tm=CP?CP.team:0;const u=spawnUnit(tp,x,tm?-19:19,tm,order,two()?CP:null);u.px=order==='def'?(Math.random()*2-1)*22:x;snd('place');}
+function sendRes(i,order){if(reserve[i]&&reserve[i].nuke)order='att';if(NET.role==='guest'){act(P2,['send',i,order==='def'?1:0]);return;}const tp=reserve[i];if(!tp)return;reserve.splice(i,1);if(QUAD){const tm=CP?CP.team:0,[sx,sz]=qSpawn(tm),u=spawnUnit(tp,sx,sz,tm,order,two()?CP:null);qDef(u);u.tgt=(CP||P).tgt;snd('place');return;}const x=(Math.random()*2-1)*3.5,tm=CP?CP.team:0;const u=spawnUnit(tp,x,tm?-19:19,tm,order,two()?CP:null);u.px=order==='def'?(Math.random()*2-1)*22:x;snd('place');}
 $('oAtt').onclick=()=>{if(QUAD&&selR>=0){const i=selR;openPick(()=>{if(reserve[i])sendRes(i,'att');closeOrder();});return;}if(selR>=0)sendRes(selR,'att');closeOrder();};$('oDef').onclick=()=>{if(selR>=0)sendRes(selR,'def');closeOrder();};
 function allOrder(o){if(MODE!=='tr'||state!=='play')return;if(NET.role==='guest'){act(P2,['all',o==='def'?1:0]);return;}while(reserve.length)sendRes(0,o);const tm=CP?CP.team:0;for(const u of sold)if(u.team===tm&&!u.def.heal&&(!two()||!u.own||u.own===CP)){u.order=o;if(o==='def'){u.px=(Math.random()*2-1)*22;if(QUAD)qDef(u);}else if(QUAD)u.tgt=(CP||P).tgt;}closeOrder();toast(o==='att'?(QUAD&&(CP||P).tgt>0?'À l’attaque du bunker '+QNAME[(CP||P).tgt]+' !':'Tous à l’attaque !'):'Tous en défense !','',1.4);}
 $('allAtt').onclick=()=>{if(QUAD)openPick(()=>allOrder('att'));else allOrder('att');};$('allDef').onclick=()=>allOrder('def');
@@ -1057,11 +1074,11 @@ function updTr(dt){for(const pl of PLS){if(pl.team===1&&MP!=='vs')continue;const
   for(let a=1;a<4;a++)for(let b=a+1;b<4;b++)if(PACT[a][b]>0&&(PACT[a][b]<=QT||!qAlive(a)||!qAlive(b))){if(qAlive(a)&&qAlive(b))toast('Fin de l’alliance '+QNAME[a]+' / '+QNAME[b],'Ils redeviennent ennemis.',2.4);PACT[a][b]=PACT[b][a]=0;}
   for(let t=1;t<4;t++){if(!qAlive(t))continue;const g=EG[t];if(!g.sos&&TB[t].hp<TB[t].max*.4){g.sos=true;qSOS(t);}g.time+=dt;g.lvl=Math.min(3,Math.floor(g.time/DF().eup));g.ct-=dt;const ao=AORD[t];if(ALLY[t]&&ao.m==='att'&&!(qAlive(ao.tgt)&&foe(ao.tgt,t))){AORD[t]={m:'free',tgt:-1};g.ct=0;}
   if(g.ct<=0||!foe(CT[t],t)||!qAlive(CT[t])){g.ct=18+Math.random()*14;CT[t]=cpuPick(t);}
-  g.t-=dt;if(g.t<=0){g.t=DF().gen*1.15*(.85+Math.random()*.4);const tp=pick(g.lvl);const nd=sold.filter(u=>u.team===t&&u.order==='def').length;const am=ALLY[t]?AORD[t].m:'free';const order=am==='def'?'def':tp.heal?'att':nd<(am==='att'?1:2+g.lvl)?'def':'att';const[sx,sz]=qSpawn(t);const u=spawnUnit(tp,sx,sz,t,order);if(am==='def'&&!tp.heal)qDefAt(u,0);else qDef(u);u.tgt=CT[t];}}}
+  g.t-=dt;if(g.t<=0){g.t=DF().gen*1.15*(.85+Math.random()*.4);const tp=pick(g.lvl);const nd=sold.filter(u=>u.team===t&&u.order==='def').length;const am=ALLY[t]?AORD[t].m:'free';const order=tp.nuke?'att':am==='def'?'def':tp.heal?'att':nd<(am==='att'?1:2+g.lvl)?'def':'att';const[sx,sz]=qSpawn(t);const u=spawnUnit(tp,sx,sz,t,order);if(am==='def'&&!tp.heal)qDefAt(u,0);else qDef(u);u.tgt=CT[t];}}}
  else if(MP!=='vs'){egen.time+=dt;egen.lvl=Math.min(3,Math.floor(egen.time/DF().eup));egen.t-=dt;
  if(egen.t<=0){egen.t=DF().gen*(.8+Math.random()*.4);const tp=pick(egen.lvl);const nd=sold.filter(u=>u.team===1&&u.order==='def').length;
-  const order=tp.heal?'att':nd<3+egen.lvl?'def':'att';const u=spawnUnit(tp,(Math.random()*2-1)*3.5,-19,1,order);u.px=order==='def'?(Math.random()*2-1)*22:u.root.position.x;}}
- TURS.length=0;for(const g of grid)if(g&&g.def.id==='tourelle')TURS.push(g);
+  const order=tp.heal||tp.nuke?'att':nd<3+egen.lvl?'def':'att';const u=spawnUnit(tp,(Math.random()*2-1)*3.5,-19,1,order);u.px=order==='def'?(Math.random()*2-1)*22:u.root.position.x;}}
+ TURS.length=0;for(const g of grid)if(g&&(g.def.id==='tourelle'||g.def.id==='dca'))TURS.push(g);
  for(const u of sold)if(!u.dead){CRED=u.own||null;HT=-1;updTrench(u,dt);}CRED=null;sold=sold.filter(u=>!u.dead);}
 function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?qTgt(s):1-s.team,ebz=BZ[et],tz0=TRZ[s.team],dx0=QUAD?s.qx:s.px,dz0=QUAD?s.qz:tz0,EB=BPOS(et);
  {const gx=toCell(p.x),gz=toCell(p.z),gb=inB(gx,gz)?grid[idx(gx,gz)]:null;s.slow=!d.fly&&(gb?foe(gb.team||0,s.team):!me&&!QUAD)?trapFx(p,dt,d.fireproof,a=>{HT=gb?(gb.team||0):-1;hurtSoldier(s,a);},s):1;}if(s.dead)return;s.cd-=dt;s.lunge=Math.max(0,s.lunge-dt);let tx,tz,act=null,face=null;s.inTr=lev(p.x,p.z)==='P';
@@ -1186,7 +1203,13 @@ function animMon(m,dt,moving){const d=m.def;
  if(u.head)u.head.scale.setScalar(.45+(m.lunge>0?.08:0));
  m.bar.quaternion.copy(camera.quaternion);setBar(m.bar,m.hp/m.maxHp);m.bar.visible=m.hp<m.maxHp||d.boss;}
 
-function updTurrets(dt){for(const b of grid){if(!b||b.def.id!=='tourelle')continue;const p=b.mesh.position;if(MODE==='atk'){turretAtk(b,dt);continue;}if(MODE==='tr'){turretTr(b,dt);continue;}let best=null,bd=14*14;
+function dcaFire(b,dt){const p=b.mesh.position,bt=b.team||0;b.cd=(b.cd||0)-dt;let best=null,bd=22;const h=b.mesh.userData.head;
+ if(MODE==='tr'){for(const s of sold){if(s.dead||!s.def.fly||!foe(s.team,bt))continue;const q=s.root.position,dd=Math.hypot(q.x-p.x,q.z-p.z)-(s.def.nuke?6:0);if(dd<bd){bd=dd;best=s;}}}
+ else for(const m of mons){if(m.dead||!m.def.fly)continue;const q=m.root.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<bd){bd=dd;best=m;}}
+ if(!best){if(h)h.rotation.y+=dt*.6;return;}const q=best.root.position;if(h)h.rotation.y=Math.atan2(q.x-p.x,q.z-p.z);
+ if(b.cd<=0){b.cd=.3;const from=new THREE.Vector3(p.x,2.2,p.z),dir=new THREE.Vector3(q.x-p.x,2.8-2.2,q.z-p.z);const L=dir.length()||1;dir.divideScalar(L);shoot(from,dir,0,M.tbul,45,false,true,L/45);snd('shoot');
+  const dmg=40*(1+.3*(b.own||P).lvl.tur);HT=bt;CRED=b.own||null;if(MODE==='tr'){hurtSoldier(best,dmg);if(best.dead&&best.def.nuke){toast('☢ Bombe atomique abattue !','',1.8);burst(q.clone().setY(2.8),'#f2d21b',30,8,6);}}else hurt(best,dmg);CRED=null;}}
+function updTurrets(dt){for(const b of grid){if(!b)continue;if(b.def.id==='dca'){dcaFire(b,dt);continue;}if(b.def.id!=='tourelle')continue;const p=b.mesh.position;if(MODE==='atk'){turretAtk(b,dt);continue;}if(MODE==='tr'){turretTr(b,dt);continue;}let best=null,bd=14*14;
   for(const m of mons){if(m.dead)continue;const dx=m.root.position.x-p.x,dz=m.root.position.z-p.z,dd=dx*dx+dz*dz;if(dd<bd){bd=dd;best=m;}}
   b.cd-=dt;if(best){const h=b.mesh.userData.head,ang=Math.atan2(best.root.position.x-p.x,best.root.position.z-p.z);h.rotation.y=ang;
    if(b.cd<=0){b.cd=.55;tmpD.set(Math.sin(ang),0,Math.cos(ang));tmpV.set(p.x+tmpD.x*1.2,1.35,p.z+tmpD.z*1.2);{const bb=shoot(tmpV,tmpD,14*(1+.3*(b.own||P).lvl.tur),M.tbul,30,false);bb.own=b.own;}}}}}
@@ -1218,7 +1241,23 @@ function updBullets(dt){for(const b of bullets){CRED=b.own||null;b.m.position.ad
   if(MODE==='atk'&&b.life>0){const cx=toCell(p.x),cz=toCell(p.z);const g=inB(cx,cz)&&grid[idx(cx,cz)];
    if(g&&g.def.kind==='wall'){damageBlock(g,b.dmg*.5);b.life=0;}else if(bunkerDist(p.x,p.z)<.05){hurtBunker(b.dmg*.5);burst(p,'#8c8a82',3,3,2);b.life=0;}}}
  CRED=null;bullets=bullets.filter(b=>{if(b.life<=0){if(b.boom&&!b.fx&&!b.enemy)boomAt(b);scene.remove(b.m);return false;}return true;});}
-function updParts(dt){for(const q of parts){q.v.y-=14*dt;q.m.position.addScaledVector(q.v,dt);if(q.m.position.y<.1){q.m.position.y=.1;q.v.multiplyScalar(.6);}q.life-=dt;q.m.scale.setScalar(Math.max(.01,q.life*1.6));}
+const NFX=[];
+function nukeFx(p,big){const R=big?10:5.5;const fl=new THREE.Mesh(G.sph,basic(0xfff3b0,{transparent:true,opacity:.95}));fl.position.set(p.x,1,p.z);scene.add(fl);NFX.push({m:fl,t:0,d:big?1.3:.7,k:'ball',R});
+ if(big){const st=new THREE.Mesh(G.cyl,basic(0x8a6a4a,{transparent:true,opacity:.85}));st.position.set(p.x,4,p.z);scene.add(st);NFX.push({m:st,t:0,d:3.2,k:'stem'});const cap=new THREE.Mesh(G.sph,basic(0xff8a2a,{transparent:true,opacity:.9}));cap.position.set(p.x,8,p.z);scene.add(cap);NFX.push({m:cap,t:0,d:3.2,k:'cap'});
+  const v=$('vig');v.style.background='rgba(255,250,220,.85)';setTimeout(()=>v.style.background='',160);}
+ for(let k=0;k<(big?4:2);k++){burst(new THREE.Vector3(p.x+(Math.random()-.5)*R,1,p.z+(Math.random()-.5)*R),'#ffb020',20,big?16:9,big?12:7);burst(new THREE.Vector3(p.x,1,p.z),'#555',12,big?12:6,big?10:6);}}
+function nukeAt(c,team,dmg=NUKE_DMG,R=10,big=true){const p=new THREE.Vector3(c.x,1,c.z);nukeFx(p,big);snd('boom');snd('boom');shake=Math.max(shake,big?1.6:.6);HT=team;const dd=q=>Math.hypot(q.x-p.x,q.z-p.z);
+ if(MODE==='tr'){for(const o of sold)if(!o.dead&&foe(o.team,team)&&dd(o.root.position)<R)hurtSoldier(o,dmg);for(const pl of PLS)if(pl.alive&&foe(pl.team,team)&&dd(pl.mesh.position)<R)hurtPlayer(dmg,false,pl);
+  for(let t=0;t<(QUAD?4:2);t++)if(foe(t,team)&&TB[t].hp>0&&tbDist(p.x,p.z,t)<R*.6)hurtTB(t,dmg);for(const g of grid)if(g&&g.maxHp&&foe(g.team||0,team)&&dd(g.mesh.position)<R)damageBlock(g,dmg);}
+ else{for(const m of mons)if(!m.dead&&dd(m.root.position)<R)hurt(m,dmg);if(MODE==='atk'){if(bunkerDist(p.x,p.z)<R*.6)hurtBunker(dmg);for(const g of grid)if(g&&g.maxHp&&dd(g.mesh.position)<R)damageBlock(g,dmg);}}}
+function dropNuke(x,z){const o=vehMesh(RARE[0]);o.bar.visible=false;o.root.position.set(x,32,z);o.body.rotation.x=Math.PI/2;scene.add(o.root);NFX.push({m:o.root,t:0,d:1.4,k:'drop',x,z});toast('☢ Bombe atomique larguée !','',2);}
+function updNfx(dt){for(const f of NFX){f.t+=dt;const r=Math.min(1,f.t/f.d);
+  if(f.k==='ball'){f.m.scale.setScalar(.5+f.R*Math.min(1,r*2.2));f.m.material.opacity=.95*(1-r);}
+  else if(f.k==='stem'){f.m.scale.set(1.3+r,8*Math.min(1,r*2.5),1.3+r);f.m.position.y=4*Math.min(1,r*2.5);f.m.material.opacity=.85*(1-r*r);}
+  else if(f.k==='cap'){const g=Math.min(1,r*2.5);f.m.scale.set(4.5*g+.5,2.6*g+.3,4.5*g+.5);f.m.position.y=1+9*g;f.m.material.opacity=.9*(1-r*r);f.m.material.color.setHex(r<.3?0xffd040:r<.6?0xff7a2a:0x6a5a50);}
+  else if(f.k==='drop'){f.m.position.y=32*(1-r*r);if(r>=1)nukeAt({x:f.x,z:f.z},0);}}
+ for(let i=NFX.length-1;i>=0;i--)if(NFX[i].t>=NFX[i].d){scene.remove(NFX[i].m);NFX.splice(i,1);}}
+function updParts(dt){updNfx(dt);for(const q of parts){q.v.y-=14*dt;q.m.position.addScaledVector(q.v,dt);if(q.m.position.y<.1){q.m.position.y=.1;q.v.multiplyScalar(.6);}q.life-=dt;q.m.scale.setScalar(Math.max(.01,q.life*1.6));}
  parts=parts.filter(q=>{if(q.life<=0){scene.remove(q.m);return false;}return true;});}
 function update(dt){
  if(!T){ray.setFromCamera(mouse,curCam());ray.ray.intersectPlane(gplane,aim);}
@@ -1365,7 +1404,7 @@ const e1=v=>B64[Math.max(0,Math.min(63,Math.round(v)||0))],e2=v=>{v=Math.max(0,M
 const d1=(s,i)=>D64[s[i]]||0,d2=(s,i)=>(D64[s[i]]||0)*64+(D64[s[i+1]]||0);
 const qp=x=>(x+40)*50,dp=v=>v/50-40,qa=a=>(((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*64,da=v=>v/64*2*Math.PI;
 const MONK=Object.keys(MON),BMAT=[M.bul,M.tbul,M.acid,M.flame1,M.flame2,M.gun,WM.laser,WM.bolt,WM.ice,WM.elec];
-const utype=tp=>{const i=TROOPS.indexOf(tp);return i>=0?i:20+VEH.indexOf(tp);},tpOf=i=>i>=20?VEH[i-20]:TROOPS[i];
+const utype=tp=>{const i=TROOPS.indexOf(tp);if(i>=0)return i;const r=RARE.indexOf(tp);return r>=0?40+r:20+VEH.indexOf(tp);},tpOf=i=>i>=40?RARE[i-40]:i>=20?VEH[i-20]:TROOPS[i];
 const fin=(v,d=0)=>typeof v==='number'&&isFinite(v)?v:d;
 function netMsg(html){$('netMsg').textContent='';const parts=String(html).split('**');parts.forEach((t,i)=>{if(i%2){const b=document.createElement('b');b.textContent=t;$('netMsg').appendChild(b);}else $('netMsg').appendChild(document.createTextNode(t));});}
 function netUI(){const on=!!NET.role;$('nQuit').style.display=on?'':'none';$('nHost').style.display=on?'none':'';$('nJoin').style.display=on?'none':'';$('nCode').style.display=on?'none':'';document.body.classList.toggle('netguest',NET.role==='guest');}
@@ -1453,7 +1492,7 @@ $('nQuit').onclick=()=>netLeave();
  let p=null;try{p=window.claude&&typeof window.claude.use==='function'?window.claude.use('room'):null;}catch(e){}
  if(!p)offline();else{const to=setTimeout(offline,20000);Promise.resolve(p).then(r=>{clearTimeout(to);if(r){NET.room=r;$('nHost').disabled=$('nJoin').disabled=false;netMsg('Crée une partie et donne le code à ton ami·e, ou entre son code pour la rejoindre.');}else offline();}).catch(()=>{clearTimeout(to);offline();});}}
 reset();renderHot();state='menu';requestAnimationFrame(frame);
-window.__dbg={get coins(){return coins},set coins(v){coins=v},startWave,get mons(){return mons},get wave(){return wave},get bhp(){return bhp},place:(x,z,i)=>place(idx(x,z),ITEMS[i]),begin,sim:n=>{for(let i=0;i<n;i++)update(.05);},get grid(){return grid},get sold(){return sold},get TB(){return TB},P,P2,keys,OPT,get PLS(){return PLS},get lives(){return lives},NET,get state(){return state},get MP(){return MP},snap,padActions,E,get reserve(){return reserve},get CP(){return CP},doAct,act,shootT:(x,z,dx,dz,pt)=>{const b=shoot(new THREE.Vector3(x,1.1,z),new THREE.Vector3(dx,0,dz),20,M.bul,38,false);b.pt=pt;},get QUAD(){return QUAD},PACT,get OFFER(){return OFFER},qSOS,foe,spawnUnit,TROOPS,cellX,CT,EG,ALLY,AORD,qOrder,qHelp,qAlly,qPrice,qPower,allOrder,groundY,levC,pathTo,hurtTB};
+window.__dbg={get coins(){return coins},set coins(v){coins=v},startWave,get mons(){return mons},get wave(){return wave},get bhp(){return bhp},place:(x,z,i)=>place(idx(x,z),ITEMS[i]),begin,sim:n=>{for(let i=0;i<n;i++)update(.05);},get grid(){return grid},get sold(){return sold},get TB(){return TB},P,P2,keys,OPT,get PLS(){return PLS},get lives(){return lives},NET,get state(){return state},get MP(){return MP},snap,padActions,E,get reserve(){return reserve},get CP(){return CP},doAct,act,shootT:(x,z,dx,dz,pt)=>{const b=shoot(new THREE.Vector3(x,1.1,z),new THREE.Vector3(dx,0,dz),20,M.bul,38,false);b.pt=pt;},get QUAD(){return QUAD},nukeAt,RARE,VEH,ITEMS,pick,buyAct,PACT,get OFFER(){return OFFER},qSOS,foe,spawnUnit,TROOPS,cellX,CT,EG,ALLY,AORD,qOrder,qHelp,qAlly,qPrice,qPower,allOrder,groundY,levC,pathTo,hurtTB};
 }
 </script>
 </body></html>
