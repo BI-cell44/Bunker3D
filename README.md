@@ -73,7 +73,7 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 
 ## Bombe atomique et combat aérien
 
-- ☢ **Bombe atomique** : ultra méga rare. Elle fait 100 fois les dégâts du Tank Mammouth (14 000) dans un grand rayon. Le générateur peut en donner une très rarement (Tranchée et 4 bunkers), et la boutique la vend 2 500 pièces dans tous les modes (onglet des actions). En Défense, elle tombe sur le plus gros groupe de monstres ; en Assaut, sur le bunker ennemi ; en Tranchée et 4 bunkers, elle arrive dans ta réserve et vole vers le bunker ennemi.
+- ☢ **Bombe atomique** : ultra méga rare. Elle fait 100 fois les dégâts du Tank Mammouth (14 000) dans un grand rayon. Le générateur peut en donner une très rarement (Tranchée et 4 bunkers), et la boutique la vend 2 500 pièces dans tous les modes (onglet des actions). Après l’achat (ou quand tu touches une bombe dans ta réserve), un grand cercle rouge suit ta souris : clique ou touche l’endroit où elle doit exploser. Échap ou « Annuler » garde la bombe pour plus tard, avec le bouton « ☢ Bombe atomique » pour viser de nouveau.
 - **Tank atomique** : très rare dans le générateur. Il lance de petites bombes atomiques à longue portée.
 - **Défense aérienne** : nouveau bloc (70 pièces) qui abat de loin les engins volants et les bombes atomiques.
 - **Bombardier** : nouveau véhicule d’attaque aérienne (120 pièces) qui survole tout et largue des bombes.
