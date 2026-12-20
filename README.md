@@ -77,3 +77,9 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - **Tank atomique** : très rare dans le générateur. Il lance de petites bombes atomiques à longue portée.
 - **Défense aérienne** : nouveau bloc (70 pièces) qui abat de loin les engins volants et les bombes atomiques.
 - **Bombardier** : nouveau véhicule d’attaque aérienne (120 pièces) qui survole tout et largue des bombes.
+
+## Entraînement et tableau des unités
+
+- **Mode Entraînement** : pièces infinies, générateur au niveau maximum et bunkers qui se reconstruisent au lieu de tomber. À droite, les boutons « Soldats ennemis » et « Véhicules ennemis » allument ou éteignent les générateurs ennemis, et « Effacer les ennemis » vide le terrain.
+- **Tableau des unités** : bouton dans le menu. Il montre le coût, les PV, les dégâts, la cadence, les dégâts par seconde, la portée, la vitesse et les capacités spéciales de chaque soldat, véhicule et monstre.
+- **Supprimer des blocs** : en 4 bunkers (et en Entraînement), ce bouton permet d’enlever tes propres blocs. La moitié du prix est remboursée.
