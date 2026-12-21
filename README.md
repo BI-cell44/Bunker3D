@@ -36,7 +36,7 @@ Onglet Fusion de la boutique : choisis 2 armes que tu possèdes (pas le fusil de
 
 ## Unités
 
-Soldats : fantassin, sapeur, bélier, lance-flammes, médecin, mortier, éclaireur, gardien, Voltigeur, tireur d’élite, grenadier, porte-bouclier, mitrailleur, commando (les derniers se choisissent dans la barre du bas).
+Soldats : fantassin, sapeur, bélier, lance-flammes, médecin, mortier, éclaireur, gardien, Nova, tireur d’élite, grenadier, porte-bouclier, mitrailleur, commando, chasseur, brancardier (les derniers se choisissent dans la barre du bas).
 Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roquettes, ambulance, patrouille, hélicoptère médical, moto, drone de combat, blindé de transport, artillerie, tank Mammouth.
 
 ## Commandes
@@ -52,7 +52,7 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 
 - En Assaut, B et N envoient le Chasseur et le Brancardier. Maj + B et Maj + N envoient le Fourgon et la Chenillette en Assaut et en Défense. Sur mobile, fais défiler la barre des unités horizontalement.
 
-- En Assaut, les touches 7, 8 et 9 envoient l’Éclaireur, le Gardien et Voltigeur. Avec les véhicules activés, Maj + 8 et Maj + 9 envoient le véhicule de patrouille et l’hélicoptère médical en Assaut et en Défense. Ces renforts rejoignent aussi le tirage progressif en Tranchée.
+- En Assaut, les touches 7, 8 et 9 envoient l’Éclaireur, le Gardien et Nova. Avec les véhicules activés, Maj + 8 et Maj + 9 envoient le véhicule de patrouille et l’hélicoptère médical en Assaut et en Défense. Ces renforts rejoignent aussi le tirage progressif en Tranchée.
 - Déplace le petit joystick à droite ou utilise I, J, K et L pour lancer et piloter le drone. Le deuxième joueur local utilise T, F, G et H. Le drone reste sur place quand tu relâches la commande. Il explose au contact d’une unité ennemie ou après 6 secondes, puis se recharge en 9 secondes.
 - Une seule arme tire à la fois : celle « En main ». Appuie sur R ou touche le nom de l’arme pour en changer. Pour combiner deux armes, utilise l’onglet Fusion de la boutique.
 

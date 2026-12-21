@@ -398,23 +398,11 @@ function monMesh(t){const root=new THREE.Group(),body=new THREE.Group();root.add
 
 /* ---------- joueur ---------- */
 const cloth=std(0x454931),leather=std(0x493c2b),canvasMat=std(0x91845d),boots=std(0x27271f);
-function uniform(g,fabric,scale=1){
- const part=(m,x,y,z,w,h,d)=>mk(G.box,m,x*scale,y*scale,z*scale,g).scale.set(w*scale,h*scale,d*scale);
- for(const side of [-1,1]){
-  part(cloth,side*.15,.38,0,.23,.54,.24);
-  part(boots,side*.15,.14,.045,.24,.27,.34);
-  part(fabric,side*.34,1,.04,.17,.48,.23);
-  part(canvasMat,side*.16,.79,.255,.19,.19,.09);
-  part(leather,side*.18,1.12,.21,.065,.42,.065);
- }
- part(leather,0,.74,0,.62,.11,.52);
- part(cloth,0,1.32,0,.42,.13,.4);
-}
 function mkPl(body,helm,id){const pl={id,isPlayer:true,team:0,mesh:new THREE.Group(),hp:100,maxHp:100,alive:true,respawn:0,cd:0,lastHit:0,face:0,burn:0};
 {const g=pl.mesh;mk(G.cyl,body,0,.85,0,g).scale.set(.38,1,.32);mk(G.sph,std(0xd9a77a),0,1.62,0,g).scale.setScalar(.25);
- const h=mk(G.sph,std(helm),0,1.7,0,g);h.scale.set(.29,.18,.29);uniform(g,body,1.1);mk(G.cyl,std(helm),0,1.68,0,g).scale.set(.32,.055,.32);
+ const h=mk(G.sph,std(helm),0,1.7,0,g);h.scale.set(.29,.18,.29);mk(G.box,std(0x2a2a2a),0,.3,0,g).scale.set(.5,.6,.3);
  const gun=mk(G.box,M.gun,.3,1.05,.45,g);gun.scale.set(.14,.16,.8);const pack=mk(G.box,std(0x5e4a30),0,1,-.3,g);pack.scale.set(.5,.6,.2);scene.add(g);}return pl;}
-const P=mkPl(M.olive,0x3e5530,1),P2=mkPl(std(0x8a744d),0x564c30,2);P2.mesh.visible=false;let PLS=[P];
+const P=mkPl(std(0x4f6b3a),0x3e5530,1),P2=mkPl(std(0x2f6fb8),0x1d3f73,2);P2.mesh.visible=false;let PLS=[P];
 const two=()=>PLS.length>1;
 function nearPl(x,z,notTeam){let b=null,bd=1e9;for(const pl of PLS){if(!pl.alive||pl.team===notTeam)continue;const q=pl.mesh.position,d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;b=pl;}}return[b,bd];}
 const plName=pl=>two()?'Joueur '+pl.id:'Tu';
@@ -772,18 +760,18 @@ $('best').textContent=bestTxt();
 /* ================= MODE ASSAUT ================= */
 const TROOPS=[
  {id:'fant',name:'Fantassin',cost:10,hp:70,spd:3.3,range:9,dmg:9,rate:.6,r:.45,col:'#5b7a44',desc:'Tire sur les monstres, les murs et le bunker.'},
- {id:'sap',name:'Sapeur',cost:15,hp:55,spd:4,range:.9,dmg:160,rate:.1,r:.45,col:'#795236',wallMult:2.5,ignore:true,desc:'Fonce sans s’arrêter et explose contre un mur ou le bunker.'},
+ {id:'sap',name:'Sapeur',cost:15,hp:55,spd:4,range:.9,dmg:160,rate:.1,r:.45,col:'#c0392b',wallMult:2.5,ignore:true,desc:'Fonce sans s’arrêter et explose contre un mur ou le bunker.'},
  {id:'lourd',name:'Bélier',cost:30,hp:380,spd:2.1,range:.9,dmg:38,rate:1,r:.6,col:'#7d7d78',desc:'Très résistant, frappe au corps à corps.'},
- {id:'flam',name:'Lance-flammes',cost:25,hp:120,spd:2.9,range:4.5,dmg:7,rate:.25,r:.45,col:'#926336',fireproof:true,desc:'Brûle tout autour de lui. Ne craint ni le feu ni la lave.'},
- {id:'med',name:'Médecin',cost:20,hp:70,spd:3.2,range:0,dmg:0,heal:14,r:.45,col:'#848467',desc:'Suit tes soldats et les soigne, toi aussi.'},
- {id:'mort',name:'Mortier',cost:45,hp:60,spd:2.2,range:16,dmg:75,rate:2.6,r:.5,col:'#505844',structure:true,desc:'Bombarde de très loin le bunker et les murs.'},
- {id:'flash',name:'Éclaireur',cost:18,hp:52,spd:6.4,range:6,dmg:8,rate:.38,r:.4,col:'#78834d',desc:'Éclaireur rapide et fragile.'},
- {id:'garde',name:'Gardien',cost:42,hp:520,spd:1.9,range:1.5,dmg:24,rate:.7,r:.55,col:'#464e38',fireproof:true,desc:'Résiste au feu et protège la première ligne.'},
- {id:'nova',name:'Voltigeur',cost:55,hp:85,spd:2.7,range:10,dmg:34,rate:1.3,splash:3.6,r:.45,col:'#78623c',desc:'Projette des éclats sur les groupes.'},
- {id:'snip',name:'Tireur d’élite',cost:35,hp:50,spd:3,range:18,dmg:60,rate:2.2,r:.45,col:'#3e472f',desc:'Tire de très loin, très fort, mais lentement.'},
- {id:'gren',name:'Grenadier',cost:30,hp:85,spd:3,range:10,dmg:30,rate:1.6,splash:2.5,r:.45,col:'#846939',desc:'Lance des grenades qui touchent une zone.'},
- {id:'boucl',name:'Porte-bouclier',cost:40,hp:650,spd:1.9,range:.9,dmg:16,rate:.9,r:.6,col:'#556040',desc:'Énorme bouclier : encaisse les coups devant tes troupes.'},
- {id:'mitr',name:'Mitrailleur',cost:30,hp:110,spd:2.6,range:10,dmg:6,rate:.12,r:.5,col:'#5f583f',desc:'Arrose les ennemis de balles sans s’arrêter.'},
+ {id:'flam',name:'Lance-flammes',cost:25,hp:120,spd:2.9,range:4.5,dmg:7,rate:.25,r:.45,col:'#e67e22',fireproof:true,desc:'Brûle tout autour de lui. Ne craint ni le feu ni la lave.'},
+ {id:'med',name:'Médecin',cost:20,hp:70,spd:3.2,range:0,dmg:0,heal:14,r:.45,col:'#eeeeee',desc:'Suit tes soldats et les soigne, toi aussi.'},
+ {id:'mort',name:'Mortier',cost:45,hp:60,spd:2.2,range:16,dmg:75,rate:2.6,r:.5,col:'#34495e',structure:true,desc:'Bombarde de très loin le bunker et les murs.'},
+ {id:'flash',name:'Éclaireur',cost:18,hp:52,spd:6.4,range:6,dmg:8,rate:.38,r:.4,col:'#23daca',desc:'Éclaireur rapide et fragile.'},
+ {id:'garde',name:'Gardien',cost:42,hp:520,spd:1.9,range:1.5,dmg:24,rate:.7,r:.55,col:'#508ee5',fireproof:true,desc:'Résiste au feu et protège la première ligne.'},
+ {id:'nova',name:'Nova',cost:55,hp:85,spd:2.7,range:10,dmg:34,rate:1.3,splash:3.6,r:.45,col:'#bc7bff',desc:'Projette des éclats sur les groupes.'},
+ {id:'snip',name:'Tireur d’élite',cost:35,hp:50,spd:3,range:18,dmg:60,rate:2.2,r:.45,col:'#3f5a3a',desc:'Tire de très loin, très fort, mais lentement.'},
+ {id:'gren',name:'Grenadier',cost:30,hp:85,spd:3,range:10,dmg:30,rate:1.6,splash:2.5,r:.45,col:'#7a6a3a',desc:'Lance des grenades qui touchent une zone.'},
+ {id:'boucl',name:'Porte-bouclier',cost:40,hp:650,spd:1.9,range:.9,dmg:16,rate:.9,r:.6,col:'#4a6fa5',desc:'Énorme bouclier : encaisse les coups devant tes troupes.'},
+ {id:'mitr',name:'Mitrailleur',cost:30,hp:110,spd:2.6,range:10,dmg:6,rate:.12,r:.5,col:'#6b4f3a',desc:'Arrose les ennemis de balles sans s’arrêter.'},
  {id:'comm',name:'Commando',cost:45,hp:160,spd:4.6,range:8,dmg:15,rate:.35,r:.45,col:'#1f2a1f',fireproof:true,desc:'Rapide et costaud, ne craint ni le feu ni la lave.'},
  {id:'chasseur',name:'Chasseur',cost:32,hp:95,spd:3.8,range:13,dmg:35,rate:1.55,r:.45,col:'#59613a',desc:'Soldat mobile qui reste à distance.'},
  {id:'secours',name:'Brancardier',cost:36,hp:130,spd:4.7,range:0,dmg:0,heal:23,healR:4,r:.45,col:'#998761',desc:'Rejoint rapidement ses camarades et soigne à courte portée.'},
@@ -862,7 +850,7 @@ function vehMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.ad
  const bar=makeBar(1.6,tp.fly?4.2:2.7,M.barG);root.add(bar);return{root,body,bar,u};}
 function soldierMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.add(body);const c=new THREE.Color(tp.col).getHex(),sc=tp.id==='lourd'?1.3:1;body.scale.setScalar(sc);
  mk(G.cyl,std(c),0,.8,0,body).scale.set(.3,.95,.26);mk(G.sph,std(0xd9a77a),0,1.48,0,body).scale.setScalar(.21);
- const h=mk(G.sph,tp.heal?canvasMat:cloth,0,1.56,0,body);h.scale.set(.26,.17,.26);uniform(body,std(c));mk(G.cyl,h.material,0,1.55,0,body).scale.set(.29,.05,.29);
+ const h=mk(G.sph,std(tp.id==='med'?0xffffff:0x2f3d26),0,1.56,0,body);h.scale.set(.25,.15,.25);
  switch(tp.id){
   case'chasseur':
    mk(G.cyl,cloth,0,1.56,0,body).scale.set(.39,.06,.39);
@@ -874,23 +862,22 @@ function soldierMesh(tp){const root=new THREE.Group(),body=new THREE.Group();roo
    mk(G.box,boots,0,1,.29,body).scale.set(.31,.09,.05);
    mk(G.box,boots,0,1,.29,body).scale.set(.09,.31,.05);break;
   case'flash':
-   mk(G.box,boots,0,1.49,.18,body).scale.set(.4,.1,.09);
-   mk(G.box,leather,0,1,-.29,body).scale.set(.48,.42,.19);break;
+   mk(G.box,M.tbul,0,1.5,.19,body).scale.set(.45,.12,.1);
+   for(const x of[-.3,.3])mk(G.box,M.gun,x,1,-.22,body).scale.set(.14,.6,.25);break;
   case'garde':
-   mk(G.box,cloth,0,.87,.42,body).scale.set(1,1.45,.14);
-   mk(G.box,boots,0,1.26,.5,body).scale.set(.72,.12,.02);break;
+   mk(G.box,std(c),0,.87,.42,body).scale.set(1,1.45,.14);
+   mk(G.box,M.tbul,0,1.26,.5,body).scale.set(.85,.12,.02);break;
   case'nova':
-   for(const x of[-.17,.17])mk(G.box,leather,x,1.05,.26,body).scale.set(.24,.25,.13);
-   mk(G.box,cloth,0,1,-.35,body).scale.set(.53,.63,.24);break;
+   for(const x of[-.4,.4])mk(G.sph,basic(c),x,1.15,.21,body).scale.setScalar(.2);break;
   case'fant':mk(G.box,M.gun,.24,1,.4,body).scale.set(.1,.12,.75);break;
-  case'sap':mk(G.box,leather,0,.95,-.3,body).scale.set(.45,.5,.25);mk(G.box,std(0x222222),0,1.22,-.3,body).scale.set(.47,.06,.27);mk(G.box,leather,.25,1,.35,body).scale.set(.18,.18,.3);break;
+  case'sap':mk(G.box,std(0xb02a1a),0,.95,-.3,body).scale.set(.45,.5,.25);mk(G.box,std(0x222222),0,1.22,-.3,body).scale.set(.47,.06,.27);mk(G.box,std(0xb02a1a),.25,1,.35,body).scale.set(.18,.18,.3);break;
   case'lourd':mk(G.box,M.steel,0,.95,.42,body).scale.set(.8,1.1,.12);mk(G.box,M.gun,.32,1.25,.1,body).scale.set(.14,.14,.5);break;
-  case'flam':{const t=mk(G.cyl,canvasMat,0,1,-.32,body);t.scale.set(.16,.6,.16);mk(G.box,M.gun,.22,.95,.45,body).scale.set(.1,.1,.6);break;}
+  case'flam':{const t=mk(G.cyl,std(0xd35400),0,1,-.32,body);t.scale.set(.16,.6,.16);mk(G.box,M.gun,.22,.95,.45,body).scale.set(.1,.1,.6);break;}
   case'med':mk(G.box,basic(0xd62020),0,1.05,.27,body).scale.set(.28,.08,.02);mk(G.box,basic(0xd62020),0,1.05,.27,body).scale.set(.08,.28,.02);mk(G.box,std(0xffffff),0,.95,-.3,body).scale.set(.35,.4,.2);break;
   case'mort':{const t=mk(G.cyl,M.gun,0,1.2,-.25,body);t.scale.set(.13,.9,.13);t.rotation.x=-.5;break;}
   case'snip':mk(G.box,M.gun,.24,1.05,.55,body).scale.set(.08,.1,1.2);mk(G.cyl,std(0x111111),.24,1.2,.35,body).scale.set(.06,.25,.06);break;
   case'gren':mk(G.cyl,M.gun,.24,1,.4,body).scale.set(.16,.5,.16);for(const x of[-.15,0,.15])mk(G.sph,std(0x3d4a2a),x,.75,.28,body).scale.setScalar(.09);break;
-  case'boucl':mk(G.box,cloth,0,1,.45,body).scale.set(.95,1.5,.1);mk(G.box,leather,0,1.15,.51,body).scale.set(.5,.12,.02);break;
+  case'boucl':mk(G.box,std(0x9fb3c0),0,1,.45,body).scale.set(.95,1.5,.1);mk(G.box,basic(0x4a6fa5),0,1.15,.51,body).scale.set(.5,.12,.02);break;
   case'mitr':mk(G.box,M.gun,.24,1,.5,body).scale.set(.18,.18,.95);mk(G.box,std(0xb08a2a),.24,.85,.2,body).scale.set(.2,.2,.25);break;
   case'comm':mk(G.box,M.gun,.24,1,.4,body).scale.set(.1,.12,.7);mk(G.box,basic(0xd62020),0,1.62,0,body).scale.set(.5,.05,.05);break;}
  const bar=makeBar(.9,2.2*sc,M.barG);root.add(bar);return{root,body,bar};}
