@@ -83,3 +83,14 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - **Mode Entraînement** : pièces infinies, générateur au niveau maximum et bunkers qui se reconstruisent au lieu de tomber. À droite, les boutons « Soldats ennemis » et « Véhicules ennemis » allument ou éteignent les générateurs ennemis, et « Effacer les ennemis » vide le terrain.
 - **Tableau des unités** : bouton dans le menu. Il montre le coût, les PV, les dégâts, la cadence, les dégâts par seconde, la portée, la vitesse et les capacités spéciales de chaque soldat, véhicule et monstre.
 - **Supprimer des blocs** : en 4 bunkers (et en Entraînement), ce bouton permet d’enlever tes propres blocs. La moitié du prix est remboursée.
+
+## Mode Îles
+
+- Ton bunker et le bunker ennemi sont sur deux îles séparées par l’eau. Les soldats et véhicules au sol ne peuvent pas nager : seuls les engins volants passent au-dessus.
+- Le générateur donne des **bateaux** dès le niveau 1. Touche un bateau de ta réserve pour le mettre à quai.
+- Pour embarquer : touche le bateau, puis tes soldats ou véhicules sur ton île. Ils montent à bord tout seuls. Un bateau a 5 places.
+- Un bateau chargé peut partir « À l’attaque » ou rester « En réserve ». « Tous à l’attaque » fait partir tous les bateaux chargés.
+- À l’arrivée, les unités débarquent et attaquent le bunker ennemi, puis le bateau revient au quai.
+- Si deux bateaux ennemis se croisent, ils s’arrêtent et les unités à bord se tirent dessus. Tes tirs peuvent aussi toucher et couler les bateaux ennemis.
+- Le bouton « Changer de rive » fait passer ton personnage d’une île à l’autre.
+- L’ordinateur a ses propres bateaux et débarque sur ton île.
