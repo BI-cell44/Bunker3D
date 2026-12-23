@@ -143,8 +143,24 @@ body.touch #order{bottom:250px}
 #bsell.on{background:var(--red);border-color:var(--red)}
 @media(max-width:600px){body.touch #top{left:12px;transform:none;top:118px;width:170px}body.touch #bl{top:176px}}
 @media(max-height:520px){.stick{bottom:70px;width:108px;height:108px}body.touch #bl{top:auto;bottom:12px;width:118px;padding:6px 10px}body.touch #top{width:34vw}body.touch #tr{gap:6px}body.touch #tr button{min-height:38px;padding:5px 10px;font-size:14px}}
-#sD{left:50%;transform:translateX(-50%);width:86px;height:86px;border-color:#64edff}
-#sD i{background:#54dcf0;width:38px;height:38px;margin:-19px}
+#sD{right:40px;bottom:280px;width:86px;height:86px;border-color:#c4c59c;background:#20251bd9}
+body.touch #sD i{background:#90975e;width:38px;height:38px;margin:-19px}
+@media(orientation:landscape),(max-height:620px){
+ #sD{right:165px;bottom:112px}
+}
+@media(max-height:520px){
+ #sD{right:140px;bottom:88px;width:76px;height:76px}
+}
+@media(max-width:540px){
+ #sD{right:36px;bottom:268px}
+}
+@media(max-width:540px) and (max-height:520px){
+ #sD{right:25px;bottom:202px;width:65px;height:65px}
+}
+body:not(.touch) #hot{max-width:98vw;overflow-x:auto;align-items:flex-start}
+body.touch #hot .slot .n{display:block;font-size:10px;height:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.touch #hot .slot{width:72px;padding:3px}
+body.touch #hot .slot .ic{width:18px;height:14px}
 #sD span{white-space:nowrap;color:white;text-shadow:0 1px 3px black}
 body.touch #droneInfo{display:none}
 @media(max-width:405px){body.touch .stick{width:26vw;height:26vw}body.touch #sD{width:21vw;height:21vw}}
@@ -172,7 +188,7 @@ body.touch #droneInfo{display:none}
 <div id="start" class="ov"><div class="card panel">
  <div class="stripe"></div>
  <h1>Dernier Bunker</h1>
- <p style="color:var(--y)"><strong>Nouveautés · fusion d’armes, 15 nouvelles unités, drone pilotable et difficulté graduée</strong><br>Une seule arme en main à la fois : ouvre l’onglet Fusion de la boutique pour combiner 2 armes. Règle la difficulté sur la droite graduée. Choisis Attaquer avec véhicules pour découvrir les nouvelles unités. Pilote le drone avec le joystick central ou les touches I J K L.</p>
+ <p style="color:var(--y)"><strong>Nouveautés · fusion d’armes, 19 nouvelles unités, drone pilotable et difficulté graduée</strong><br>Une seule arme en main à la fois : ouvre l’onglet Fusion de la boutique pour combiner 2 armes. Règle la difficulté sur la droite graduée. Choisis Attaquer avec véhicules pour découvrir les nouvelles unités. Pilote le drone avec le petit joystick à droite ou les touches I J K L.</p>
  <p class="dk">La nuit tombe sur la zone morte. Des créatures arrivent par vagues pour détruire ton bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p><p class="jy">Le soleil brille sur la prairie, mais une bande de drôles de créatures veut s’en prendre à ton joli bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p>
  <p>Choisis ton mode, ta difficulté et ton ambiance, puis lance la partie. Chaque ennemi tué rapporte des pièces à dépenser à la boutique.</p>
  <div class="opts">
@@ -191,7 +207,7 @@ body.touch #droneInfo{display:none}
  <details class="cmds"><summary>Commandes</summary>
  <div class="keys tonly">
   <span><b>Joystick gauche</b></span><span>Se déplacer</span>
-  <span><b>Joystick central</b></span><span>Drone · dirige-le vers un ennemi. Explosion au contact ou après 6 s, recharge en 9 s.</span>
+  <span><b>Petit joystick droit</b></span><span>Drone · dirige-le vers un ennemi. Explosion au contact ou après 6 s, recharge en 9 s.</span>
   <span><b>Joystick droit</b></span><span>Viser et tirer dans cette direction</span>
   <span><b>Barre du bas</b></span><span>Touche un bloc, puis touche le sol pour le poser. Retouche le bloc pour le ranger.</span>
   <span><b>Vendre</b></span><span>Active, puis touche un bloc posé pour le revendre (moitié du prix)</span>
@@ -309,7 +325,7 @@ const bunker=new THREE.Group();scene.add(bunker);
 const lavaTex=canvasTex(128,(g,s)=>{g.fillStyle='#b81d00';g.fillRect(0,0,s,s);for(let i=0;i<60;i++){const r=4+Math.random()*14;const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'#ffe066');gr.addColorStop(.5,'#ff7a00');gr.addColorStop(1,'rgba(255,60,0,0)');g.save();g.translate(Math.random()*s,Math.random()*s);g.fillStyle=gr;g.fillRect(-r,-r,r*2,r*2);g.restore();}});
 const M={ringA:basic(0x3d9bff,{transparent:true,opacity:.8}),ringE:basic(0xff3d3d,{transparent:true,opacity:.8}),tire:std(0x1b1b1b),glass:std(0x9fd3ff,{roughness:.2,metalness:.3}),lava:basic(0xffffff,{map:lavaTex}),flame1:basic(0xff6a00,{transparent:true,opacity:.9}),flame2:basic(0xffd23a,{transparent:true,opacity:.85}),ice:std(0xa8e6ff,{transparent:true,opacity:.75,roughness:.15,metalness:.1,emissive:0x2a6a88,emissiveIntensity:.4}),
  steel:std(0x9fb3c0,{metalness:.7,roughness:.35}),spike:std(0xb0b0b0,{metalness:.6,roughness:.4}),coal:std(0x2a1a12),wood:std(0x8b5a2b),woodD:std(0x5e3b1b),stone:std(0x7d7d78),stoneD:std(0x5f5f5a),
- olive:std(0x4f6b3a),gun:std(0x2b2b2b,{metalness:.5,roughness:.5}),bul:basic(0xfff1a0),tbul:basic(0x8fe8ff),acid:basic(0x7dff3a),barBg:basic(0x1a1a1a,{depthTest:false}),barFg:basic(0xe5482b,{depthTest:false}),barB:basic(0xf2b705,{depthTest:false}),barG:basic(0x5fd36f,{depthTest:false}),mineL:basic(0xff2020),ghost:std(0x000000,{transparent:true,opacity:.3})};
+ olive:std(0x556037),gun:std(0x2b2b2b,{metalness:.5,roughness:.5}),bul:basic(0xfff1a0),tbul:basic(0x8fe8ff),acid:basic(0x7dff3a),barBg:basic(0x1a1a1a,{depthTest:false}),barFg:basic(0xe5482b,{depthTest:false}),barB:basic(0xf2b705,{depthTest:false}),barG:basic(0x5fd36f,{depthTest:false}),mineL:basic(0xff2020),ghost:std(0x000000,{transparent:true,opacity:.3})};
 const ITEMS=[
  {id:'bois',name:'Mur en bois',cost:5,kind:'wall',hp:120,col:'#8b5a2b',desc:'Bloc pas cher, vite cassé.'},
  {id:'pierre',name:'Mur en pierre',cost:15,kind:'wall',hp:400,col:'#8a8a84',desc:'Solide.'},
@@ -318,7 +334,7 @@ const ITEMS=[
  {id:'glace',name:'Glace',cost:8,kind:'trap',col:'#a8e6ff',desc:'Ralentit beaucoup.'},
  {id:'feu',name:'Feu',cost:15,kind:'trap',col:'#ff8a1a',desc:'Enflamme les monstres.'},
  {id:'lave',name:'Lave',cost:25,kind:'trap',col:'#ff3d00',desc:'Brûle très fort.'},
- {id:'mine',name:'Mine',cost:12,kind:'trap',col:'#c0392b',desc:'Explose une fois, gros dégâts.'},
+ {id:'mine',name:'Mine',cost:12,kind:'trap',col:'#795236',desc:'Explose une fois, gros dégâts.'},
  {id:'tourelle',name:'Tourelle',cost:50,kind:'wall',hp:220,col:'#5b7a44',desc:'Tire toute seule.'},
  {id:'dca',name:'Défense aérienne',cost:70,kind:'wall',hp:260,col:'#4a6a8a',desc:'Abat de loin les engins volants et les bombes atomiques.'},
 ];
@@ -348,7 +364,7 @@ const MON={
  cogneur:{name:'Cogneur',hp:240,spd:1.4,dmg:28,coins:10,r:1,col:'#8a7b6e',from:3,w:1.4,wallMult:3,desc:'Lent et costaud, il casse les murs trois fois plus vite.'},
  cracheur:{name:'Cracheur',hp:60,spd:2,dmg:10,coins:6,r:.6,col:'#9b59b6',from:4,w:2,ranged:12,desc:'Crache de l’acide de loin. Les murs bloquent ses tirs.'},
  spectre:{name:'Spectre',hp:55,spd:2.6,dmg:12,coins:7,r:.6,col:'#dfe9ff',from:6,w:1.5,fly:true,desc:'Vole au-dessus des murs et des pièges. Seuls les tirs et les mines le touchent.'},
- salamandre:{name:'Salamandre',hp:110,spd:3.2,dmg:12,coins:6,r:.6,col:'#e67e22',from:7,w:2,fireproof:true,desc:'Insensible au feu et à la lave. Utilise piques et tourelles.'},
+ salamandre:{name:'Salamandre',hp:110,spd:3.2,dmg:12,coins:6,r:.6,col:'#926336',from:7,w:2,fireproof:true,desc:'Insensible au feu et à la lave. Utilise piques et tourelles.'},
  titan:{name:'Titan',hp:1400,spd:1.1,dmg:45,coins:80,r:1.8,col:'#7a1f1f',wallMult:4,boss:true,desc:'Le boss, toutes les 5 vagues. Il écrase le sol autour de lui.'},
 };
 function monMesh(t){const root=new THREE.Group(),body=new THREE.Group();root.add(body);const u={};const d=MON[t];
@@ -382,11 +398,12 @@ function monMesh(t){const root=new THREE.Group(),body=new THREE.Group();root.add
  return{root,body,bar,u};}
 
 /* ---------- joueur ---------- */
+const cloth=std(0x454931),leather=std(0x493c2b),canvasMat=std(0x91845d),boots=std(0x27271f);
 function mkPl(body,helm,id){const pl={id,isPlayer:true,team:0,mesh:new THREE.Group(),hp:100,maxHp:100,alive:true,respawn:0,cd:0,lastHit:0,face:0,burn:0};
 {const g=pl.mesh;mk(G.cyl,body,0,.85,0,g).scale.set(.38,1,.32);mk(G.sph,std(0xd9a77a),0,1.62,0,g).scale.setScalar(.25);
  const h=mk(G.sph,std(helm),0,1.7,0,g);h.scale.set(.29,.18,.29);mk(G.box,std(0x2a2a2a),0,.3,0,g).scale.set(.5,.6,.3);
  const gun=mk(G.box,M.gun,.3,1.05,.45,g);gun.scale.set(.14,.16,.8);const pack=mk(G.box,std(0x5e4a30),0,1,-.3,g);pack.scale.set(.5,.6,.2);scene.add(g);}return pl;}
-const P=mkPl(M.olive,0x3e5530,1),P2=mkPl(std(0x2f6fb8),0x1d3f73,2);P2.mesh.visible=false;let PLS=[P];
+const P=mkPl(std(0x4f6b3a),0x3e5530,1),P2=mkPl(std(0x2f6fb8),0x1d3f73,2);P2.mesh.visible=false;let PLS=[P];
 const two=()=>PLS.length>1;
 function nearPl(x,z,notTeam){let b=null,bd=1e9;for(const pl of PLS){if(!pl.alive||pl.team===notTeam)continue;const q=pl.mesh.position,d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;b=pl;}}return[b,bd];}
 const plName=pl=>two()?'Joueur '+pl.id:'Tu';
@@ -591,12 +608,16 @@ $('bshop').onclick=()=>shopOpen()?closeShop():openShop();$('cshop').onclick=clos
 /* barre d'objets */
 const vehOn=()=>OPT.veh;const curList=()=>MODE==='tr'?reserve:(MODE==='atk'?TROOPS:ITEMS).concat(vehOn()?VEH:[]);let slots=[];
 function renderHot(){if(MODE==='tr'){renderReserve();return;}const base=MODE==='atk'?TROOPS:ITEMS,sl=(it,i,k)=>`<div class="slot" data-i="${i}" title="${it.name} : ${it.desc}"><span class="k">${k}</span><div class="ic" style="background:${it.col}"></div><div class="n">${it.name}</div><div class="c">${it.cost}</div></div>`;
- $('hot').innerHTML=`<div class="hrow"><span class="hlab">${MODE==='atk'?'Soldats':'Blocs'}</span>${base.map((it,i)=>sl(it,i,i+1)).join('')}</div>`+(vehOn()?`<div class="hrow"><span class="hlab">Véhicules</span>${VEH.map((it,i)=>sl(it,base.length+i,'⇧'+(i+1))).join('')}</div>`:'');slots=[...document.querySelectorAll('.slot')];}
+ $('hot').innerHTML=`<div class="hrow"><span class="hlab">${MODE==='atk'?'Soldats':'Blocs'}</span>${base.map((it,i)=>sl(it,i,i<9?i+1:i>=14?['B','N'][i-14]:'')).join('')}</div>`+(vehOn()?`<div class="hrow"><span class="hlab">Véhicules</span>${VEH.map((it,i)=>sl(it,base.length+i,i<9?'⇧'+(i+1):i>=15?['⇧B','⇧N'][i-15]:'')).join('')}</div>`:'');slots=[...document.querySelectorAll('.slot')];}
 $('hot').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s)select(+s.dataset.i===sel?-1:+s.dataset.i);});
 function select(i){if(MODE==='tr'){if(i>=100){const k=i-100;sel=sel===k?-1:k;closeOrder();return;}if(i<0){sel=-1;renderReserve();return;}sel=-1;openOrder(i);return;}const base=MODE==='atk'?TROOPS:ITEMS;if(i>=base.length){if(vehOn())deployUnit(VEH[i-base.length]);return;}if(MODE==='atk'){sel=-1;if(i>=0)deployUnit(TROOPS[i]);return;}sel=i;if(i>=0&&sellMode)setSell(false);slots.forEach((s,k)=>s.classList.toggle('sel',k===sel));}
 
 /* ---------- entrées ---------- */
 addEventListener('keydown',e=>{keys[e.code]=true;if(state!=='play')return;
+ if((e.code==='KeyB'||e.code==='KeyN')&&!e.repeat&&!paused&&!shopOpen()&&MODE!=='tr'){
+  const i=e.code==='KeyB'?0:1;
+  if(e.shiftKey&&vehOn())deployUnit(VEH[15+i]);else if(!e.shiftKey&&MODE==='atk')deployUnit(TROOPS[14+i]);
+ }
  const dg=e.code.match(two()?/^Digit([1-9])$/:/^(?:Digit|Numpad)([1-9])$/);if(dg){if(e.shiftKey){if(MODE==='tr')select(100+(+dg[1]-1));else if(vehOn())deployUnit(VEH[+dg[1]-1]);}else select(+dg[1]-1===sel?-1:+dg[1]-1);}
  if(e.code==='Digit0'||(e.code==='Numpad0'&&!two()))select(-1);
  if(e.code==='KeyE'){shopOpen()?closeShop():openShop();}
@@ -624,11 +645,14 @@ cv.addEventListener('pointerdown',e=>{if(state!=='play'||paused)return;
  if(sellMode){sellAt(hoverCell());return;}if(sel<0&&boatClick(aim.x,aim.z))return;if(sel>=0){tryPlace();}else mouse.down=true;});
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)mouse.down=false;});
 function sellAt(c){if(NET.role==='guest'){if(c>=0)act(P2,['sell',c]);return;}if(MODE==='tr'&&c>=0&&grid[c]&&(grid[c].team||0)!==(CP?CP.team:0)){snd('no');return;}if(c>=0&&grid[c]){const b=grid[c],r=Math.floor(b.def.cost/2*(b.maxHp?b.hp/b.maxHp:1));coins+=r;floatText(b.mesh.position,'+'+r,'#ffd23a');removeBlock(b);snd('coin');}else snd('no');}
+const cancelSticks=[];
 function stick(el,cb){const knob=el.querySelector('i');let id=null,cx,cy,R;
  const mv=e=>{let dx=(e.clientX-cx)/R,dy=(e.clientY-cy)/R;const L=Math.hypot(dx,dy);if(L>1){dx/=L;dy/=L;}knob.style.transform=`translate(${dx*R*.62}px,${dy*R*.62}px)`;cb(dx,dy,true);};
  el.addEventListener('pointerdown',e=>{e.preventDefault();setTouch(true);id=e.pointerId;try{el.setPointerCapture(id);}catch(_){}const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;R=r.width/2;mv(e);});
  el.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e);});
- const end=e=>{if(e.pointerId!==id)return;id=null;knob.style.transform='';cb(0,0,false);};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+ const clear=()=>{id=null;knob.style.transform='';cb(0,0,false);};
+ cancelSticks.push(clear);
+ const end=e=>{if(e.pointerId===id)clear();};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
 const droneAxis={x:0,z:0};
 stick($('sD'),(x,z)=>{droneAxis.x=x;droneAxis.z=z;});
 function droneInput(second=false){
@@ -641,11 +665,11 @@ function hideDrone(pl){
 }
 function showDrone(pl,x,z){
  if(!pl.orb){
-  const g=pl.orb=new THREE.Group(),light=pl===P?M.tbul:M.bul;
-  mk(G.sph,light,0,0,0,g).scale.set(.42,.3,.42);
+  const g=pl.orb=new THREE.Group(),light=pl===P?M.olive:M.steel;
+  mk(G.box,light,0,0,0,g).scale.set(.72,.38,.84);mk(G.box,M.bul,0,.1,.43,g).scale.set(.22,.09,.04);
   for(const a of[-1,1])for(const b of[-1,1]){
    mk(G.cyl,M.gun,a*.45,0,b*.45,g).scale.set(.29,.12,.29);
-   mk(G.cyl,light,a*.45,.09,b*.45,g).scale.set(.21,.04,.21);
+   mk(G.box,M.steel,a*.45,.09,b*.45,g).scale.set(.58,.04,.09);
   }
   scene.add(g);
  }
@@ -752,23 +776,27 @@ const TROOPS=[
  {id:'boucl',name:'Porte-bouclier',cost:40,hp:650,spd:1.9,range:.9,dmg:16,rate:.9,r:.6,col:'#4a6fa5',desc:'Énorme bouclier : encaisse les coups devant tes troupes.'},
  {id:'mitr',name:'Mitrailleur',cost:30,hp:110,spd:2.6,range:10,dmg:6,rate:.12,r:.5,col:'#6b4f3a',desc:'Arrose les ennemis de balles sans s’arrêter.'},
  {id:'comm',name:'Commando',cost:45,hp:160,spd:4.6,range:8,dmg:15,rate:.35,r:.45,col:'#1f2a1f',fireproof:true,desc:'Rapide et costaud, ne craint ni le feu ni la lave.'},
+ {id:'chasseur',name:'Chasseur',cost:32,hp:95,spd:3.8,range:13,dmg:35,rate:1.55,r:.45,col:'#59613a',desc:'Soldat mobile qui reste à distance.'},
+ {id:'secours',name:'Brancardier',cost:36,hp:130,spd:4.7,range:0,dmg:0,heal:23,healR:4,r:.45,col:'#998761',desc:'Rejoint rapidement ses camarades et soigne à courte portée.'},
 ];
 const VEH=[
  {id:'jeep',veh:1,name:'Jeep',cost:35,hp:180,spd:6,range:9,dmg:7,rate:.22,r:.9,col:'#6b7f3a',desc:'Rapide, avec une mitrailleuse.'},
  {id:'camion',veh:1,name:'Camion de soldats',cost:60,hp:320,spd:3.6,range:0,dmg:0,rate:1,r:1,carry:5,col:'#556b2f',desc:'Transporte 5 fantassins et les dépose près du combat.'},
  {id:'tank',veh:1,name:'Tank',cost:90,hp:750,spd:1.8,range:12,dmg:90,rate:2.2,splash:3,r:1.2,col:'#4b5d2a',desc:'Très blindé. Son canon fait des dégâts de zone.'},
  {id:'helico',veh:1,name:'Hélicoptère',cost:80,hp:230,spd:5,range:8,dmg:11,rate:.25,r:.9,fly:true,col:'#3e4f2a',desc:'Vole au-dessus des murs et des pièges. Les monstres au corps à corps ne l’atteignent pas.'},
- {id:'bull',veh:1,name:'Bulldozer',cost:55,hp:650,spd:2.3,range:.9,dmg:55,rate:.8,wallMult:4,ignore:true,r:1.1,col:'#f2b705',desc:'Écrase les murs en Assaut. En Défense, il repousse les monstres.'},
+ {id:'bull',veh:1,name:'Bulldozer',cost:55,hp:650,spd:2.3,range:.9,dmg:55,rate:.8,wallMult:4,ignore:true,r:1.1,col:'#83754a',desc:'Écrase les murs en Assaut. En Défense, il repousse les monstres.'},
  {id:'roquette',veh:1,name:'Lance-roquettes',cost:75,hp:340,spd:2.5,range:14,dmg:45,rate:1.4,splash:2.5,r:1.1,col:'#5d6650',desc:'Tire des roquettes de très loin.'},
- {id:'ambu',veh:1,name:'Ambulance',cost:40,hp:220,spd:4,range:0,heal:25,healR:7,r:1,col:'#f4f4f4',desc:'Soigne toutes tes unités autour d’elle, et toi aussi.'},
- {id:'pulse',veh:1,name:'Pulsar',cost:65,hp:260,spd:5.4,range:7,dmg:24,rate:.8,splash:2,r:.8,col:'#ff7042',desc:'Petit rover rapide à impulsions de zone.'},
- {id:'aura',veh:1,name:'Aura',cost:70,hp:155,spd:5,range:0,dmg:0,heal:19,healR:10,fly:true,r:.8,col:'#38ebba',desc:'Navette de soin à grande portée.'},
- {id:'moto',veh:1,name:'Moto',cost:25,hp:110,spd:8,range:7,dmg:6,rate:.2,r:.6,col:'#a83232',desc:'Très rapide, petite mitraillette.'},
- {id:'drone',veh:1,name:'Drone de combat',cost:45,hp:90,spd:7,range:7,dmg:9,rate:.3,r:.6,fly:true,col:'#5a5f66',desc:'Petit engin volant, passe au-dessus de tout.'},
+ {id:'ambu',veh:1,name:'Ambulance',cost:40,hp:220,spd:4,range:0,heal:25,healR:7,r:1,col:'#979477',desc:'Soigne toutes tes unités autour d’elle, et toi aussi.'},
+ {id:'pulse',veh:1,name:'Patrouille',cost:65,hp:260,spd:5.4,range:7,dmg:24,rate:.8,splash:2,r:.8,col:'#746d48',desc:'Véhicule de patrouille rapide avec dégâts de zone.'},
+ {id:'aura',veh:1,name:'Hélico médical',cost:70,hp:155,spd:5,range:0,dmg:0,heal:19,healR:10,fly:true,r:.8,col:'#66744c',desc:'Hélicoptère de secours qui soigne les unités proches.'},
+ {id:'moto',veh:1,name:'Moto',cost:25,hp:110,spd:8,range:7,dmg:6,rate:.2,r:.6,col:'#756044',desc:'Très rapide, petite mitraillette.'},
+ {id:'drone',veh:1,name:'Drone de combat',cost:45,hp:90,spd:7,range:7,dmg:9,rate:.3,r:.6,fly:true,col:'#454a36',desc:'Petit engin volant, passe au-dessus de tout.'},
  {id:'vtt',veh:1,name:'Blindé de transport',cost:85,hp:600,spd:3.2,range:0,dmg:0,rate:1,r:1.1,carry:8,col:'#4d5a3a',desc:'Très solide, dépose 8 fantassins près du combat.'},
  {id:'artil',veh:1,name:'Artillerie',cost:110,hp:260,spd:1.4,range:20,dmg:110,rate:3.5,splash:3.5,r:1.1,structure:true,col:'#5f5a48',desc:'Canon géant qui tire de très très loin, avec une grosse explosion.'},
  {id:'mamm',veh:1,name:'Tank Mammouth',cost:180,hp:1600,spd:1.2,range:13,dmg:140,rate:3,splash:3.5,r:1.5,col:'#3a4a22',desc:'Le tank le plus gros : double canon, énorme blindage.'},
  {id:'bomb',veh:1,name:'Bombardier',cost:120,hp:300,spd:4.6,range:3.5,dmg:75,rate:1.6,splash:3.5,r:1.2,fly:true,col:'#5b6470',desc:'Attaque aérienne : survole tout et largue des bombes.'},
+ {id:'fourgon',veh:1,name:'Fourgon',cost:39,hp:185,spd:5.6,range:0,dmg:0,rate:1,r:.95,carry:3,col:'#6c6745',desc:'Transporte trois fantassins à vive allure.'},
+ {id:'chenille',veh:1,name:'Chenillette',cost:58,hp:445,spd:3.1,range:8,dmg:19,rate:.55,r:.95,col:'#454f35',desc:'Blindé compact et résistant à chenilles.'},
 ];
 const NUKE_DMG=140*100;
 const BOAT={id:'bateau',boat:1,veh:1,name:'Bateau',cost:30,hp:350,spd:4,range:0,dmg:0,rate:1,r:1.4,col:'#7a5532',w:1.2,desc:'Mode Îles : 5 places pour des soldats ou des véhicules. Il traverse l’eau jusqu’à l’île ennemie.'};
@@ -781,18 +809,30 @@ function vehMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.ad
  const wh=(x,z,r=.38)=>{const w=mk(G.cyl,M.tire,x,r,z,body);w.scale.set(r,.3,r);w.rotation.z=Math.PI/2;u.wheels.push(w);};
  const tracks=(w,l,x)=>{for(const sd of[-1,1])box(M.tire,sd*x,.4,0,w,.75,l);};
  switch(tp.id){
+  case'fourgon':
+   box(D,0,.62,0,1.53,.39,2.85);box(C,0,1.04,.94,1.48,.93,.91);
+   box(M.glass,0,1.26,1.41,1.22,.37,.04);box(canvasMat,0,1.27,-.51,1.5,1.16,1.96);
+   for(const z of[-1.28,-.48,.29])box(leather,0,1.28,z,1.55,1.2,.07);
+   for(const x of[-.76,.76])for(const z of[-.92,.94])wh(x,z);break;
+  case'chenille':
+   tracks(.42,2.32,.81);box(C,0,.79,0,1.42,.66,2.08);box(D,0,1.25,-.16,1.15,.42,1.24);
+   box(M.glass,0,1.28,.47,.86,.12,.04);box(leather,0,1.13,-.91,1.29,.34,.33);
+   for(const x of[-.5,.5])box(canvasMat,x,.85,1.06,.22,.17,.05);break;
   case'pulse':
-   box(C,0,.62,0,1.15,.52,1.8);box(M.glass,0,1,-.15,.85,.45,.95);
-   for(const x of[-.67,.67]){for(const z of[-.55,.55])wh(x,z);box(M.bul,x,1,.42,.18,.18,.82);}break;
-  case'aura':
-   mk(G.sph,C,0,0,0,body).scale.set(.8,.45,1.2);
-   for(const x of[-1,1]){box(D,x,0,0,.55,.3,1.5);box(M.tbul,x,.15,0,.18,.08,1.2);}
-   box(M.bul,0,.46,0,.85,.08,.23);box(M.bul,0,.46,0,.23,.08,.85);break;
+   box(C,0,.62,0,1.36,.52,2.14);box(D,0,1.08,-.2,1.24,.56,1.25);
+   box(M.glass,0,1.14,.44,1.06,.25,.05);box(canvasMat,0,1.42,-.2,1.33,.14,1.39);
+   for(const x of[-.72,.72])for(const z of[-.7,.7])wh(x,z);
+   {const spare=mk(G.cyl,M.tire,0,.93,-1.12,body);spare.rotation.x=Math.PI/2;spare.scale.set(.35,.18,.35);}break;
   case'jeep':box(C,0,.7,0,1.35,.45,2.1);box(D,0,.95,.75,1.3,.18,.6);box(M.glass,0,1.2,.35,1.15,.38,.06);box(M.gun,0,1.25,-.15,1.2,.07,.07);box(M.gun,-.55,1.05,-.15,.07,.5,.07);box(M.gun,.55,1.05,-.15,.07,.5,.07);
    box(M.gun,0,1.15,-.6,.12,.5,.12);box(M.gun,0,1.42,-.4,.1,.1,.7);for(const x of[-.72,.72])for(const z of[-.7,.7])wh(x,z);break;
   case'camion':box(C,0,1.05,1.15,1.5,1.1,.95);box(M.glass,0,1.3,1.63,1.25,.4,.04);box(D,0,.7,-.35,1.55,.3,2.3);box(std(0x6b7a3a),0,1.35,-.35,1.6,1,2.3);
    for(const x of[-.75,.75])for(const z of[1.1,-.2,-1.1])wh(x,z,.4);break;
   case'tank':box(C,0,.75,0,1.8,.6,2.7);tracks(.5,3,1.05);{const t=new THREE.Group();t.position.y=1.3;body.add(t);box(D,0,0,0,1.2,.5,1.3,t);const br=mk(G.cyl,M.gun,0,.05,1.4,t);br.scale.set(.12,1.8,.12);br.rotation.x=Math.PI/2;u.turret=t;}break;
+  case'aura':
+   for(const x of[-.73,.73]){
+    box(canvasMat,x,0,0,.12,.72,.84);
+    box(leather,x*1.1,0,0,.04,.49,.15);box(leather,x*1.1,0,0,.04,.15,.49);
+   }
   case'helico':{const b=mk(G.sph,C,0,0,0,body);b.scale.set(.75,.7,1.35);const g=mk(G.sph,M.glass,0,.1,.75,body);g.scale.set(.55,.45,.6);box(D,0,.1,-1.7,.22,.22,2);box(D,0,.5,-2.6,.08,.7,.4);
    for(const x of[-.55,.55])box(M.gun,x,-.85,0,.08,.08,1.8);box(M.gun,0,-.55,0,1.1,.06,.06);
    const r=new THREE.Group();r.position.y=.85;body.add(r);box(M.gun,0,0,0,4.2,.05,.25,r);box(M.gun,0,0,0,.25,.05,4.2,r);u.rotor=r;
@@ -808,7 +848,7 @@ function vehMesh(tp){const root=new THREE.Group(),body=new THREE.Group();root.ad
   case'bomb':{const b=mk(G.cyl,C,0,0,0,body);b.scale.set(.42,3,.42);b.rotation.x=Math.PI/2;const n=mk(G.sph,M.glass,0,.15,1.2,body);n.scale.set(.35,.3,.5);box(D,0,0,.1,4.4,.1,1.1);box(D,0,.4,-1.35,.08,.8,.6);box(D,0,.05,-1.35,1.6,.08,.5);for(const x of[-1.2,1.2])box(M.gun,x,-.3,.3,.18,.25,.5);break;}
   case'tankA':box(C,0,.95,0,2.8,.9,3.8);tracks(.7,4.1,1.55);{const t=new THREE.Group();t.position.y=1.75;body.add(t);box(D,0,0,0,1.9,.7,2,t);const br=mk(G.cyl,M.gun,0,.1,2.1,t);br.scale.set(.32,2.6,.32);br.rotation.x=Math.PI/2;const gl=mk(G.cyl,basic(0x7dff3a),0,.1,3.35,t);gl.scale.set(.22,.15,.22);gl.rotation.x=Math.PI/2;box(basic(0xf2d21b),0,.38,-.3,.7,.04,.7,t);u.turret=t;}break;
   case'mamm':box(C,0,.95,0,2.6,.8,3.6);tracks(.65,3.9,1.45);{const t=new THREE.Group();t.position.y=1.65;body.add(t);box(D,0,0,0,1.8,.65,1.9,t);for(const x of[-.3,.3]){const br=mk(G.cyl,M.gun,x,.05,1.9,t);br.scale.set(.15,2.3,.15);br.rotation.x=Math.PI/2;}u.turret=t;}break;
-  case'ambu':box(std(0xf4f4f4),0,1.1,-.25,1.5,1.4,2);box(std(0xf4f4f4),0,.85,1.05,1.45,.9,.8);box(M.glass,0,1.05,1.46,1.2,.35,.04);
+  case'ambu':box(C,0,1.1,-.25,1.5,1.4,2);box(C,0,.85,1.05,1.45,.9,.8);box(M.glass,0,1.05,1.46,1.2,.35,.04);
    for(const sd of[-1,1]){box(basic(0xd62020),sd*.76,1.2,-.25,.02,.16,.6);box(basic(0xd62020),sd*.76,1.2,-.25,.02,.6,.16);}
    box(basic(0x3d7bff),-.3,1.85,.2,.4,.12,.2);box(basic(0xff3030),.3,1.85,.2,.4,.12,.2);for(const x of[-.72,.72])for(const z of[.85,-.8])wh(x,z);break;}
  const bar=makeBar(1.6,tp.fly?4.2:2.7,M.barG);root.add(bar);return{root,body,bar,u};}
@@ -816,6 +856,15 @@ function soldierMesh(tp){const root=new THREE.Group(),body=new THREE.Group();roo
  mk(G.cyl,std(c),0,.8,0,body).scale.set(.3,.95,.26);mk(G.sph,std(0xd9a77a),0,1.48,0,body).scale.setScalar(.21);
  const h=mk(G.sph,std(tp.id==='med'?0xffffff:0x2f3d26),0,1.56,0,body);h.scale.set(.25,.15,.25);
  switch(tp.id){
+  case'chasseur':
+   mk(G.cyl,cloth,0,1.56,0,body).scale.set(.39,.06,.39);
+   mk(G.box,canvasMat,0,1,-.31,body).scale.set(.5,.57,.23);
+   for(const x of[-.1,.1])mk(G.cyl,boots,x,1.08,.31,body).scale.set(.08,.24,.08);break;
+  case'secours':
+   for(const x of[-.28,.28])mk(G.box,leather,x,.99,-.35,body).scale.set(.06,1.55,.06);
+   mk(G.box,canvasMat,0,1,-.34,body).scale.set(.51,1.03,.22);
+   mk(G.box,boots,0,1,.29,body).scale.set(.31,.09,.05);
+   mk(G.box,boots,0,1,.29,body).scale.set(.09,.31,.05);break;
   case'flash':
    mk(G.box,M.tbul,0,1.5,.19,body).scale.set(.45,.12,.1);
    for(const x of[-.3,.3])mk(G.box,M.gun,x,1,-.22,body).scale.set(.14,.6,.25);break;
@@ -1065,7 +1114,7 @@ $('qAllyX').onclick=closeAlly;$('ballies').onclick=()=>$('qAlly').classList.cont
 $('qBtns').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const t=+b.dataset.q,cb=pickCb;const me=NET.role==='guest'?P2:P;if(pickMine){if(NET.role==='guest')act(P2,['tgt',t]);else me.tgt=t;}closePick();if(cb)cb(t);});
 $('qCancel').onclick=closePick;
 const resCap=()=>6+2*lvl.gcap,genInt=()=>6*.85**lvl.gspd;
-function pool(L){const P0=['fant','sap','mitr'],P1=['lourd','flam','med','gren','boucl','flash'],P2=['mort','snip','comm','nova','garde'],V2=['jeep','camion','bull','moto','drone','pulse'],V3=['tank','roquette','helico','ambu','vtt','artil','mamm','aura'];
+function pool(L){const P0=['fant','sap','mitr'],P1=['lourd','flam','med','gren','boucl','flash','secours'],P2=['mort','snip','comm','nova','garde','chasseur'],V2=['jeep','camion','bull','moto','drone','pulse','fourgon','chenille'],V3=['tank','roquette','helico','ambu','vtt','artil','mamm','aura'];
  let ids=[...P0];if(L>=1)ids.push(...P1);if(L>=2)ids.push(...P2);if(vehOn()){if(L>=2)ids.push(...V2);if(L>=3)ids.push(...V3,'bomb','tankA');}if(L>=2)ids.push('nuke');
  const r=ids.map(id=>TROOPS.find(t=>t.id===id)||VEH.find(t=>t.id===id)||RARE.find(t=>t.id===id));if(ISLE&&MODE==='tr')r.push(BOAT);return r;}
 function pick(L){const pl=pool(L);const w=pl.map(t=>t.w!==undefined?t.w:t.veh?1.2:t.id==='fant'?3:2);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pl.length;i++){r-=w[i];if(r<=0)return pl[i];}return pl[0];}
@@ -1372,6 +1421,11 @@ const camOff=new THREE.Vector3(0,24,15);let camZ=1;const cam2T=new THREE.Vector3
 function camMode(){if(state!=='play')return'menu';if(!two())return'follow';const c=['split','fixe','zoom'].includes(OPT.cam)?OPT.cam:'fixe';const online=NET.role==='guest'||(NET.role==='host'&&P2.remote);if(online)return c==='split'?'self':c;return c;}const camTarget=new THREE.Vector3(0,0,4);
 let last=performance.now(),hudT=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ const controls=state==='play'&&!paused&&!shopOpen()&&['order','uTab','qAlly','qPick','qOffer'].every(id=>$(id).classList.contains('hidden'))&&!PLS.some(pl=>!pl.remote&&pl.shop);
+ if(!controls&&document.body.classList.contains('playing')){
+  cancelSticks.forEach(clear=>clear());if(T)mouse.down=false;
+ }
+ document.body.classList.toggle('playing',controls);
  const live=state==='play'&&!paused&&!(shopOpen()&&(phase==='wave'||MODE!=='def'));
  if(NET.role==='guest'&&NET.inGame)guestUpdate(dt);else if(live)update(dt);else if(state==='play'&&!T){ray.setFromCamera(mouse,curCam());ray.ray.intersectPlane(gplane,aim);}
  padActions();netTick(dt);
@@ -1385,7 +1439,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  ring.visible=state==='play'&&sel<0&&!(two()&&P2.msel>=0)&&mouse.in;ring.position.x=aim.x;ring.position.z=aim.z;
  /* caméra */
  document.body.classList.toggle('two2',state==='play'&&two()&&!P2.remote&&NET.role!=='guest');
- document.body.classList.toggle('playing',state==='play');
+
  const cm=camMode();SPLIT=cm==='split';document.body.classList.toggle('split',SPLIT);const far=cm==='fixe';
  {const br=far?1.75:1;hemi.intensity=(JOY?.62:.6)*br;sun.intensity=(JOY?.85:.95)*(far?1.3:1);scene.fog.near=(JOY?70:50)*(far?1.8:1);scene.fog.far=(JOY?150:105)*(far?1.8:1);}
  if(cm==='menu'){camZ=1;camTarget.set(Math.sin(t*.1)*8,0,Math.cos(t*.1)*8);camera.position.copy(camTarget).addScaledVector(camOff,zoom);camera.lookAt(camTarget.x,0,camTarget.z-1);}
