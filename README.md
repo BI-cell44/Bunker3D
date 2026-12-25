@@ -96,3 +96,9 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 - Si deux bateaux ennemis se croisent, ils s’arrêtent et les unités à bord se tirent dessus. Tes tirs peuvent aussi toucher et couler les bateaux ennemis.
 - Le bouton « Changer de rive » fait passer ton personnage d’une île à l’autre.
 - L’ordinateur a ses propres bateaux et débarque sur ton île.
+
+## Mode Bunker
+
+Traverse huit salles reliées par des sas. Les 48 adversaires ordinaires et les deux Titans rejoignent ton équipe une fois vaincus. Les anneaux bleus indiquent tes alliés et les rouges les ennemis. Les Titans apparaissent dans la cour grillagée puis au poste de commandement, jamais ensemble.
+
+Neuf recrues peuvent combattre à la fois. Les suivantes prennent le relais depuis la réserve. Les blessés reviennent à la salle suivante. Tu disposes de trois vies pour le parcours. La boutique reste accessible avec E. Une fois la salle libérée, franchis le sas vert au nord.
