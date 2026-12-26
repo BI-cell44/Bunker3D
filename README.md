@@ -99,6 +99,8 @@ Véhicules : jeep, camion de soldats, tank, hélicoptère, bulldozer, lance-roqu
 
 ## Mode Bunker
 
-Traverse huit salles reliées par des sas. Les 48 adversaires ordinaires et les deux Titans rejoignent ton équipe une fois vaincus. Les anneaux bleus indiquent tes alliés et les rouges les ennemis. Les Titans apparaissent dans la cour grillagée puis au poste de commandement, jamais ensemble.
+Traverse 12 salles et 28 secteurs. Franchis chaque grille verte pour accéder au secteur suivant. Selon la salle, tu emprunteras des escaliers, des couloirs ou des passages latéraux. Les monstres camouflés laissent une ombre au sol et réapparaissent au premier dégât ou quand un membre de ton groupe approche.
 
-Neuf recrues peuvent combattre à la fois. Les suivantes prennent le relais depuis la réserve. Les blessés reviennent à la salle suivante. Tu disposes de trois vies pour le parcours. La boutique reste accessible avec E. Une fois la salle libérée, franchis le sas vert au nord.
+Les 130 adversaires rejoignent ton équipe une fois vaincus. Les anneaux bleus indiquent tes alliés et les rouges les ennemis. Les deux Titans apparaissent séparément, dans les salles 4 et 12.
+
+Neuf recrues peuvent combattre à la fois. Seuls les survivants peuvent prendre le relais depuis la réserve. Ils conservent leurs blessures et les morts ne reviennent plus pendant la partie. Tu disposes de trois vies et tu réapparais au début du secteur en cours. La boutique reste accessible avec E.
