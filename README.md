@@ -107,8 +107,12 @@ Neuf recrues peuvent combattre à la fois. Seuls les survivants peuvent prendre 
 
 ## Villages
 
-En Tranchée, Îles et 4 bunkers, chaque camp dispose de cinq maisons derrière son bunker. Chaque maison commence avec un villageois. Les familles doublent toutes les dix secondes de jeu. Un villageois a un seul point de vie. Pour les grandes familles, le jeu affiche jusqu’à quatre représentants par maison et conserve le nombre exact d’habitants.
+En Tranchée, Îles et 4 bunkers, chaque camp dispose de cinq maisons derrière son bunker. Chaque maison commence avec un villageois. Les familles doublent toutes les dix secondes de jeu. Un villageois a un seul point de vie. Les villageois ont 32 apparences, marchent et entrent dans les maisons ou en sortent.
 
-Les enfants devenus adultes arrivent comme fantassins en plus du générateur habituel. Le rythme de recrutement augmente avec la population. Les deux premiers gardent le village, les suivants rejoignent l’assaut. Si le village est désert, son recrutement s’arrête. La victoire dépend toujours des bunkers adverses.
+« Population » montre une figurine par habitant, même pour les personnes à l’intérieur. Touche une zone pour l’agrandir. Avec 30 000 habitants, les 30 000 figurines tiennent sur une seule page. Au-delà de 65 536 habitants, utilise les flèches pour changer de page. La carte 3D simule jusqu’à 65 536 personnages par village. Le compteur conserve le total.
+
+Le bouton « −1 hab. » ou « Retirer 1 villageois » enlève une personne de ton village à chaque pression.
+
+Les enfants devenus adultes arrivent comme fantassins en plus du générateur habituel. Le rythme de recrutement augmente avec la population. Dans ton camp, les deux premiers gardent le village et les suivants rejoignent l’assaut. Les ordinateurs affectent trois gardes au village quand ils le peuvent et mobilisent jusqu’à sept défenseurs en fonction du nombre d’ennemis proches. Si le village est désert, son recrutement s’arrête. La victoire dépend toujours des bunkers adverses.
 
 Sélectionne un soldat dans la réserve puis « Protéger le village ». Touche le compteur de population pour rappeler le soldat disponible le plus proche. À la manette, appuie sur le stick gauche (L3) pour un soldat en réserve. Les villages alliés et contrôlés par ordinateur suivent les mêmes règles.
