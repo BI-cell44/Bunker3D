@@ -104,3 +104,11 @@ Traverse 12 salles et 28 secteurs. Franchis chaque grille verte pour accéder au
 Les 130 adversaires rejoignent ton équipe une fois vaincus. Les anneaux bleus indiquent tes alliés et les rouges les ennemis. Les deux Titans apparaissent séparément, dans les salles 4 et 12.
 
 Neuf recrues peuvent combattre à la fois. Seuls les survivants peuvent prendre le relais depuis la réserve. Ils conservent leurs blessures et les morts ne reviennent plus pendant la partie. Tu disposes de trois vies et tu réapparais au début du secteur en cours. La boutique reste accessible avec E.
+
+## Villages
+
+En Tranchée, Îles et 4 bunkers, chaque camp dispose de cinq maisons derrière son bunker. Chaque maison commence avec un villageois. Les familles doublent toutes les dix secondes de jeu. Un villageois a un seul point de vie. Pour les grandes familles, le jeu affiche jusqu’à quatre représentants par maison et conserve le nombre exact d’habitants.
+
+Les enfants devenus adultes arrivent comme fantassins en plus du générateur habituel. Le rythme de recrutement augmente avec la population. Les deux premiers gardent le village, les suivants rejoignent l’assaut. Si le village est désert, son recrutement s’arrête. La victoire dépend toujours des bunkers adverses.
+
+Sélectionne un soldat dans la réserve puis « Protéger le village ». Touche le compteur de population pour rappeler le soldat disponible le plus proche. À la manette, appuie sur le stick gauche (L3) pour un soldat en réserve. Les villages alliés et contrôlés par ordinateur suivent les mêmes règles.
