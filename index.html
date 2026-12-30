@@ -219,6 +219,20 @@ body.hasVillage #vActions{display:flex;gap:4px}
 @media(max-height:520px){#vGrid{height:56vh}.vCard{padding:7px}body.hasVillage #tl{top:4px}body.hasVillage #villageInfo{padding:2px}body.hasVillage #vActions button{min-height:21px;padding:2px}}
 @media(max-width:600px){.vCard button{font-size:12px;padding:6px}.vCard footer{gap:4px}body.hasVillage #villageInfo::after{display:none}}
 @media(min-height:521px) and (min-width:601px){body.hasVillage.touch #bl{top:222px}}
+
+#menuTabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#menuTabs button{flex:1}
+#rulesPanel h3{color:var(--y);margin:14px 0 3px}
+#rulesPanel p{margin:0 0 10px}
+#lasso{position:fixed;inset:0;z-index:100;background:#08141230;touch-action:none}
+#paper{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#lasso header,#groupMenu{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;padding:8px;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#lasso header{display:flex;top:6px;pointer-events:none}
+#cancelGroup{pointer-events:auto}
+#groupMenu:not([hidden]){display:flex;bottom:5vh}
+#lasso [hidden],#start [hidden]{display:none!important}
+#tr{max-height:92vh;overflow-y:auto}
+@media(max-height:520px){body.touch #tr button{min-height:29px;font-size:12px;padding:4px 7px}}
 </style></head><body>
 <div id="vRoster" class="hidden">
  <div class="vCard panel">
@@ -227,12 +241,17 @@ body.hasVillage #vActions{display:flex;gap:4px}
   <footer><button id="vPrev">‹</button><span id="vPage"></span><button id="vNext">›</button><button id="vZoom">Zoom +</button><button id="vMinus">Retirer 1 villageois</button></footer>
  </div>
 </div>
+<div id="lasso" class="hidden">
+ <svg id="paper"><polygon id="outline" stroke="#ffd368" stroke-width="3" fill="#ffcc442f" stroke-linejoin="round"/></svg>
+ <header class="panel"><b id="hint" aria-live="polite"></b><button id="cancelGroup">Annuler</button></header>
+ <div class="panel" id="groupMenu" hidden><button class="go" id="groupAtt"></button><button id="groupDef"></button><button id="groupVillage">Protéger le village</button><button id="retryGroup">Retracer</button></div>
+</div>
 <div id="view"></div>
 <div id="vig"></div><div id="splitline"></div>
 <div id="tl" class="panel"><small id="droneInfo"></small><div class="disp" id="wv">Préparation</div><div class="coins"><span class="coin"></span><span id="coins">0</span></div><div id="left" style="font-size:13px;color:var(--dim)"></div><button hidden id="villageInfo"></button><div id="vActions"><button id="vShow">Population</button><button id="vRemove" aria-label="Retirer un villageois">−1 hab.</button></div></div>
 <div id="top" class="panel"><div class="lbl"><span id="blbl">Bunker</span><span id="bhpt"></span></div><div class="bar" id="bhp"><i></i></div><div id="qbars"><div class="qb"><div class="lbl"><span><i style="background:#ff3d3d"></i>Bunker Rouge</span><span id="qbt1"></span></div><div class="bar"><i id="qbi1" style="background:#ff3d3d"></i></div></div><div class="qb"><div class="lbl"><span><i style="background:#3dd16a"></i>Bunker Vert</span><span id="qbt2"></span></div><div class="bar"><i id="qbi2" style="background:#3dd16a"></i></div></div><div class="qb"><div class="lbl"><span><i style="background:#b84dff"></i>Bunker Violet</span><span id="qbt3"></span></div><div class="bar"><i id="qbi3" style="background:#b84dff"></i></div></div></div><div class="tronly" style="margin-top:6px"><div class="lbl"><span>Ton bunker</span><span id="bhpt2"></span></div><div class="bar" id="bhp2"><i></i></div></div></div>
 <div id="bl" class="panel"><div class="lbl"><span id="p1lbl">Toi</span><span id="phpt"></span></div><div class="bar" id="php"><i></i></div><div class="wep" id="wep1" data-p="1"></div><div class="p2"><div class="lbl"><span id="p2lbl">Joueur 2</span><span id="p2hpt"></span></div><div class="bar" id="p2hp"><i></i></div><div class="wep" id="wep2" data-p="2"></div></div></div>
-<div id="tr"><button id="bshop">Boutique <kbd>E</kbd></button><button id="bwave" class="go">Lancer la vague 1 <kbd>Entrée</kbd></button><button id="allAtt" class="tronly go">Tous à l’attaque</button><button id="allDef" class="tronly">Tous en défense</button><button id="bRive" class="isleonly">Changer de rive</button><button id="nkBtn" class="go" style="display:none">☢ Bombe atomique</button><button id="ballies" class="qonly">Alliances</button><button id="tgS" class="trainonly">Soldats ennemis : arrêt</button><button id="tgV" class="trainonly">Véhicules ennemis : arrêt</button><button id="tgClr" class="trainonly">Effacer les ennemis</button><button id="bsell" class="tonly">Vendre</button><button id="bzoom" class="tonly">Zoom</button><button id="bpause" class="tonly">Pause</button></div>
+<div id="tr"><button id="bshop">Boutique <kbd>E</kbd></button><button id="bwave" class="go">Lancer la vague 1 <kbd>Entrée</kbd></button><button id="encircle">◯ Encadrer</button><button id="allAtt" class="tronly go">Tous à l’attaque</button><button id="allDef" class="tronly">Tous en défense</button><button id="bRive" class="isleonly">Changer de rive</button><button id="nkBtn" class="go" style="display:none">☢ Bombe atomique</button><button id="ballies" class="qonly">Alliances</button><button id="tgS" class="trainonly">Soldats ennemis : arrêt</button><button id="tgV" class="trainonly">Véhicules ennemis : arrêt</button><button id="tgClr" class="trainonly">Effacer les ennemis</button><button id="bsell" class="tonly">Vendre</button><button id="bzoom" class="tonly">Zoom</button><button id="bpause" class="tonly">Pause</button></div>
 <div class="stick" id="sL"><span>Bouger</span><i></i></div><div class="stick" id="sR"><span>Viser et tirer</span><i></i></div>
 <div class="stick" id="sD"><span>Drone prêt</span><i></i></div>
 <div id="hot" class="panel"></div>
@@ -250,21 +269,31 @@ body.hasVillage #vActions{display:flex;gap:4px}
 <div id="start" class="ov"><div class="card panel">
  <div class="stripe"></div>
  <h1>Dernier Bunker</h1>
- <p style="color:var(--y)"><strong>Villages · Tranchée, Îles et 4 bunkers</strong><br>Protège tes cinq maisons. La population double toutes les 10 secondes et fournit des fantassins. Touche le compteur du village pour rappeler un soldat. Choisis Attaquer avec véhicules pour découvrir les nouvelles unités. Pilote le drone avec le petit joystick à droite ou les touches I J K L.</p>
- <p class="dk">La nuit tombe sur la zone morte. Des créatures arrivent par vagues pour détruire ton bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p><p class="jy">Le soleil brille sur la prairie, mais une bande de drôles de créatures veut s’en prendre à ton joli bunker. Tire, construis des défenses et tiens le plus longtemps possible.</p>
- <p>Choisis ton mode, ta difficulté et ton ambiance, puis lance la partie. Chaque ennemi tué rapporte des pièces à dépenser à la boutique.</p>
- <div class="opts">
+ <nav id="menuTabs"><button data-pane="modes" class="go">Modes</button><button data-pane="options">Options</button><button data-pane="rules">Règles</button></nav>
+ <section id="modesPanel">
  <div class="theme"><span>Mode</span><button data-mo="bkr">Bunker</button><button data-mo="def">Défendre</button><button data-mo="atk">Attaquer</button><button data-mo="tr">Tranchée</button><button data-mo="qd">4 bunkers</button><button data-mo="ile">Îles</button><button data-mo="ent">Entraînement</button></div>
  <p id="modeDesc" class="mdesc"></p>
+ </section>
+ <section id="rulesPanel" hidden>
+ <p><strong>On ne s’y attend absolument pas, mais ce sont bien les règles du jeu.</strong></p>
+ <p>Élimine les ennemis pour gagner des pièces et améliorer ton équipement à la boutique. Si tu défends un bunker, empêche ses points de vie de tomber à zéro.</p>
+ <h3>Donner des ordres</h3>
+ <p>Appuie sur Encadrer. Entoure tes soldats sur le terrain avec le doigt, la souris ou un stylet. Relâche et choisis un ordre. Les autres unités gardent leur mission.</p>
+ <h3>Villages facultatifs</h3>
+ <p>En Tranchée, Îles et 4 bunkers, chaque camp commence avec cinq habitants. La population double toutes les 10 secondes et accélère le recrutement. Un seul coup tue un habitant. Protège les maisons et détruis les bunkers ennemis pour gagner.</p>
+ <div id="modeRules"></div></section>
+ <section id="optionsPanel" class="opts" hidden>
  <div class="theme dline"><span>Difficulté</span><div class="dbox"><input type="range" id="dRange" min="0" max="100" step="5" list="dTicks"><datalist id="dTicks"><option value="0"></option><option value="25"></option><option value="50"></option><option value="75"></option><option value="100"></option></datalist><div class="dtick"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlab"><span>Facile</span><span>Moyen</span><span>Difficile</span></div></div><b id="dVal"></b></div>
  <div class="theme"><span>Véhicules</span><button data-ve="1">Avec</button><button data-ve="0">Sans</button></div>
+ <div class="theme"><span>Villageois</span><button data-vill="1">Avec</button><button data-vill="0">Sans</button></div>
+ <p class="mdesc">Tranchée, Îles et 4 bunkers · Pour tous les camps</p>
  <div class="theme"><span>Ambiance</span><button data-th="dark">Sombre</button><button data-th="joy">Joyeuse</button></div>
  <div class="theme"><span>Joueurs</span><button data-mp="solo">1 joueur</button><button data-mp="coop">2 · équipe</button><button data-mp="vs">2 · duel</button></div>
  <p id="mpDesc" class="mdesc"></p>
  <div class="theme"><span>Caméra à 2</span><button data-cam="split">Écran coupé</button><button data-cam="fixe">Écran fixe</button><button data-cam="zoom">Zoom auto</button></div>
  <div class="theme"><span>En ligne</span><button id="nHost">Créer une partie</button><input id="nCode" maxlength="6" placeholder="CODE" autocomplete="off"><button id="nJoin">Rejoindre</button><button id="nQuit" style="display:none">Quitter</button></div>
  <p id="netMsg" class="mdesc">Recherche du jeu en ligne…</p>
- </div>
+ </section>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="go" id="play" style="font-size:22px;padding:12px 40px">Jouer</button><button id="bTable">Tableau des unités</button><span id="best" style="color:var(--dim)"></span></div>
  <details class="cmds"><summary>Commandes</summary>
  <div class="keys tonly">
@@ -483,7 +512,7 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.5,.62,24),basic(0xf2b705,{tran
 
 /* ---------- état ---------- */
 const DIF={facile:{hp:1,dm:1,coin:1,gen:7,eup:75,bunk:1},moyen:{hp:1.4,dm:1.3,coin:.8,gen:5.5,eup:55,bunk:1.4},difficile:{hp:1.9,dm:1.7,coin:.65,gen:4.2,eup:40,bunk:1.9}};
-let OPT={mode:'def',diff:'facile',veh:true,mp:'solo',cam:'fixe'};try{Object.assign(OPT,JSON.parse(localStorage.getItem('dernier-bunker-opt')||'{}'));}catch(e){}
+let OPT={mode:'def',diff:'facile',veh:true,vill:true,mp:'solo',cam:'fixe'};try{Object.assign(OPT,JSON.parse(localStorage.getItem('dernier-bunker-opt')||'{}'));}catch(e){}
 if(typeof OPT.dv!=='number'||!isFinite(OPT.dv))OPT.dv={facile:0,moyen:50,difficile:100}[OPT.diff]??0;OPT.dv=Math.max(0,Math.min(100,OPT.dv));
 const DF=()=>{const t=OPT.dv/100,a=DIF.facile,b=DIF.difficile,o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*t;return o;};
 const dName=v=>v<=10?'Facile':v<35?'Assez facile':v<=60?'Moyen':v<90?'Assez difficile':'Difficile';
@@ -679,7 +708,7 @@ $('hot').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s)sel
 function select(i){if(MODE==='bkr'){sel=-1;return;}if(MODE==='tr'){if(i>=100){const k=i-100;sel=sel===k?-1:k;closeOrder();return;}if(i<0){sel=-1;renderReserve();return;}sel=-1;openOrder(i);return;}const base=MODE==='atk'?TROOPS:ITEMS;if(i>=base.length){if(vehOn())deployUnit(VEH[i-base.length]);return;}if(MODE==='atk'){sel=-1;if(i>=0)deployUnit(TROOPS[i]);return;}sel=i;if(i>=0&&sellMode)setSell(false);slots.forEach((s,k)=>s.classList.toggle('sel',k===sel));}
 
 /* ---------- entrées ---------- */
-addEventListener('keydown',e=>{if(viewingVillage()){if(e.code==='Escape')closeRoster();return;}keys[e.code]=true;if(state!=='play')return;
+addEventListener('keydown',e=>{if(selecting()){if(e.code==='Escape')stopSelection();return;}if(viewingVillage()){if(e.code==='Escape')closeRoster();return;}keys[e.code]=true;if(state!=='play')return;
  if((e.code==='KeyB'||e.code==='KeyN')&&!e.repeat&&!paused&&!shopOpen()&&MODE!=='tr'){
   const i=e.code==='KeyB'?0:1;
   if(e.shiftKey&&vehOn())deployUnit(VEH[15+i]);else if(!e.shiftKey&&MODE==='atk')deployUnit(TROOPS[14+i]);
@@ -796,6 +825,7 @@ function mapSize(){
  for(const tex of [groundTex,joyTex])tex.repeat.set(N/33,ISLE?SEA.limit/33:1);
 }
 function reset(){
+ stopSelection();
  clearVillages();
  clearWing();
  droneAxis.x=droneAxis.z=0;
@@ -824,8 +854,28 @@ function begin(mode=curMode,L=1,keep){if(NET.role==='guest')return;QUAD=mode==='
 const toMenu=()=>{if(NET.role==='guest'&&NET.inGame){netLeave();}reset();state='menu';setPause(false);$('over').classList.add('hidden');$('start').classList.remove('hidden');$('best').textContent=bestTxt();};
 $('play').onclick=()=>begin(OPT.mode,1);$('again').onclick=()=>MODE==='atk'?begin('atk',aLvl,'retry'):begin(curMode);
 const MDESC={bkr:'Traverse 12 salles en deux ou trois parties. Surveille les monstres camouflés. Les alliés tués ne reviennent pas. Chaque adversaire vaincu rejoint ton équipe. Neuf alliés combattent à la fois, les autres prennent le relais. Deux Titans, trois vies. Passe le sas vert au fond de chaque salle.',def:'Tiens ton bunker face aux vagues de monstres. Pose des blocs et des pièges, achète des véhicules alliés.',atk:'Détruis un bunker gardé par des monstres, des pièges et des tourelles en envoyant des soldats. Les monstres tués lâchent des pièces.',ile:'Deux îles séparées par l’eau. Ton générateur donne aussi des bateaux : clique un bateau puis tes soldats pour les embarquer (5 places), puis envoie-le à l’attaque ou garde-le en réserve.',ent:'Entraînement : pièces infinies et bunkers qui ne tombent jamais. Allume ou éteins quand tu veux les générateurs de soldats et de véhicules ennemis pour tester tes unités, tes blocs et tes armes.',qd:'4 bunkers autour d’une tranchée en croix : le tien en haut à gauche et 3 bunkers ordinateur qui s’attaquent entre eux et t’attaquent aussi. Choisis quel bunker attaquer. Le dernier debout gagne.',tr:'Deux armées face à face. Ton générateur produit des unités : envoie-les attaquer ou défendre la tranchée.'};
-function renderOpts(){document.querySelectorAll('[data-mo]').forEach(b=>b.classList.toggle('on',b.dataset.mo===OPT.mode));$('dRange').value=OPT.dv;$('dVal').textContent=dName(OPT.dv)+' · '+OPT.dv+' %';$('dRange').style.setProperty('--p',OPT.dv+'%');
- document.querySelectorAll('[data-ve]').forEach(b=>b.classList.toggle('on',(b.dataset.ve==='1')===OPT.veh));document.querySelectorAll('[data-mp]').forEach(b=>b.classList.toggle('on',b.dataset.mp===OPT.mp));document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===OPT.cam));$('mpDesc').textContent=MPDESC[OPT.mp]+(OPT.mp==='vs'&&OPT.mode!=='tr'?' (Le duel se joue en Tranchée : dans les autres modes, vous jouez en équipe.)':'');$('modeDesc').textContent=MDESC[OPT.mode]+(['tr','qd','ile'].includes(OPT.mode)?' Les villages envoient des renforts. Chaque villageois a 1 PV. Sélectionne un soldat puis « Protéger le village ».':'');try{localStorage.setItem('dernier-bunker-opt',JSON.stringify(OPT));}catch(e){}}
+for(const button of document.querySelectorAll('[data-pane]')){
+ button.onclick=()=>{
+  for(const tab of document.querySelectorAll('[data-pane]')){
+   tab.classList.toggle('go',tab===button);
+   $(tab.dataset.pane+'Panel').hidden=tab!==button;
+  }
+ };
+}
+for(const button of document.querySelectorAll('[data-mo]')){
+ const title=document.createElement('h3'),desc=document.createElement('p');
+ title.textContent=button.textContent;desc.textContent=MDESC[button.dataset.mo];
+ $('modeRules').append(title,desc);
+}
+for(const button of document.querySelectorAll('[data-vill]')){
+ button.onclick=()=>{OPT.vill=button.dataset.vill==='1';renderOpts();};
+}
+function renderOpts(){
+ for(const button of document.querySelectorAll('[data-vill]')){
+  button.classList.toggle('on',(button.dataset.vill==='1')===OPT.vill);
+ }
+document.querySelectorAll('[data-mo]').forEach(b=>b.classList.toggle('on',b.dataset.mo===OPT.mode));$('dRange').value=OPT.dv;$('dVal').textContent=dName(OPT.dv)+' · '+OPT.dv+' %';$('dRange').style.setProperty('--p',OPT.dv+'%');
+ document.querySelectorAll('[data-ve]').forEach(b=>b.classList.toggle('on',(b.dataset.ve==='1')===OPT.veh));document.querySelectorAll('[data-mp]').forEach(b=>b.classList.toggle('on',b.dataset.mp===OPT.mp));document.querySelectorAll('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===OPT.cam));$('mpDesc').textContent=MPDESC[OPT.mp]+(OPT.mp==='vs'&&OPT.mode!=='tr'?' (Le duel se joue en Tranchée : dans les autres modes, vous jouez en équipe.)':'');$('modeDesc').textContent=MDESC[OPT.mode]+(OPT.vill&&['tr','qd','ile'].includes(OPT.mode)?' Les villages envoient des renforts. Chaque villageois a 1 PV. Sélectionne un soldat puis « Protéger le village ».':'');try{localStorage.setItem('dernier-bunker-opt',JSON.stringify(OPT));}catch(e){}}
 document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{OPT.mode=b.dataset.mo;renderOpts();});
 $('dRange').addEventListener('input',e=>{OPT.dv=+e.target.value;OPT.diff=OPT.dv<34?'facile':OPT.dv<67?'moyen':'difficile';renderOpts();});
 document.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{OPT.veh=b.dataset.ve==='1';renderOpts();});
@@ -1001,7 +1051,7 @@ function updSoldier(s,dt){const d=s.def,p=s.root.position,atk=MODE==='atk';
     else if(d.fly){tx=0;tz=0;}
     else{const cx=toCell(p.x),cz=toCell(p.z),j=nextCell(cx,cz);if(j<0){tx=0;tz=0;}else{tx=cellX(j%N);tz=cellX((j/N)|0);const gj=grid[j];
      const reachW=CS/2+(d.range>2?Math.min(d.range,d.structure?8:5):.75+(d.veh?.4:0));if(gj&&gj.def.kind==='wall'&&Math.hypot(tx-p.x,tz-p.z)<reachW)act={w:gj,pos:gj.mesh.position};}}}}}
- const moving=!act&&tx!==undefined;
+ const moving=!s.hold&&!act&&tx!==undefined;
  if(act){face=Math.atan2(act.pos.x-p.x,act.pos.z-p.z);if(s.cd<=0)soldierHit(s,act);}
  else if(moving){if(!d.fly&&!atk&&!lineClear(p,tx,tz)){const w=pathTo(p,tx,tz);if(w)[tx,tz]=w;}const[dx,dz]=steer(p,tx,tz,d.r,sold,s);face=Math.atan2(dx,dz);moveBy(p,dx,dz,d.spd*slow*dt,d.fly);}
  if(face!==null)turnTo(s.body,face,dt*(d.veh?.45:1));
@@ -1564,15 +1614,16 @@ const camOff=new THREE.Vector3(0,24,15);let camZ=1;const cam2T=new THREE.Vector3
 function camMode(){if(state!=='play')return'menu';if(!two())return'follow';const c=['split','fixe','zoom'].includes(OPT.cam)?OPT.cam:'fixe';const online=NET.role==='guest'||(NET.role==='host'&&P2.remote);if(online)return c==='split'?'self':c;return c;}const camTarget=new THREE.Vector3(0,0,4);
 let last=performance.now(),hudT=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
- const controls=state==='play'&&!paused&&!viewingVillage()&&!shopOpen()&&['order','uTab','qAlly','qPick','qOffer'].every(id=>$(id).classList.contains('hidden'))&&!PLS.some(pl=>!pl.remote&&pl.shop);
+ if(selecting()&&(state!=='play'||paused||shopOpen()))stopSelection();
+ const controls=!selecting()&&state==='play'&&!paused&&!viewingVillage()&&!shopOpen()&&['order','uTab','qAlly','qPick','qOffer'].every(id=>$(id).classList.contains('hidden'))&&!PLS.some(pl=>!pl.remote&&pl.shop);
  if(!controls&&document.body.classList.contains('playing')){
   cancelSticks.forEach(clear=>clear());if(T)mouse.down=false;
  }
  document.body.classList.toggle('playing',controls);
  if(viewingVillage()){if(state!=='play')closeRoster();else drawRoster();}
- const live=state==='play'&&!paused&&(!viewingVillage()||NET.role==='host')&&!(shopOpen()&&(phase==='wave'||MODE!=='def'));
+ const live=(!selecting()||NET.role==='host')&&state==='play'&&!paused&&(!viewingVillage()||NET.role==='host')&&!(shopOpen()&&(phase==='wave'||MODE!=='def'));
  if(NET.role==='guest'&&NET.inGame)guestUpdate(dt);else if(live)update(dt);else if(state==='play'&&!T){ray.setFromCamera(mouse,curCam());ray.ray.intersectPlane(gplane,aim);}
- if(!viewingVillage())padActions();netTick(dt);
+ if(!selecting()&&!viewingVillage())padActions();netTick(dt);
  /* décor animé */
  lavaTex.offset.set(Math.sin(t*.3)*.1,t*.05);M.flame1.opacity=.75+Math.sin(t*20)*.15;
  for(const b of grid){if(!b)continue;if(b.mesh.userData.fl)b.mesh.userData.fl.forEach((f,i)=>{f.scale.y=.8+Math.sin(t*14+i*2)*.35;f.position.y=.5+f.scale.y*.4;});if(b.mesh.userData.light)b.mesh.userData.light.visible=Math.sin(t*8)>0;}
@@ -1603,10 +1654,94 @@ document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>applyTheme(b.dat
 {let th='dark';try{th=localStorage.getItem('dernier-bunker-theme')||'dark';}catch(e){}applyTheme(th==='joy');}
 
 /* ---------- actions des joueurs (souris, manette, en ligne) ---------- */
+// Le tracé est exprimé en pixels CSS, comme les événements de pointeur.
+const lasso=$('lasso'),ink=$('outline'),groupMenu=$('groupMenu');
+let stroke=[],drawing=null,chosen=[],commander=null;
+function selecting(){return !lasso.classList.contains('hidden');}
+function stopSelection(){
+ lasso.classList.add('hidden');drawing=null;chosen=[];stroke=[];
+ ink.setAttribute('points','');groupMenu.hidden=true;
+}
+function drawAgain(){
+ stopSelection();lasso.classList.remove('hidden');
+ $('hint').textContent='Entoure tes soldats puis relâche';
+}
+$('encircle').onclick=()=>{
+ if(state!=='play'||paused||shopOpen())return;
+ closeOrder();mouse.down=false;cancelSticks.forEach(fn=>fn());drawAgain();
+};
+$('cancelGroup').onclick=stopSelection;
+$('retryGroup').onclick=drawAgain;
+function trace(e){
+ const last=stroke[stroke.length-1];
+ if(last&&Math.hypot(last[0]-e.clientX,last[1]-e.clientY)<2)return;
+ stroke.push([e.clientX,e.clientY]);ink.setAttribute('points',stroke.join(' '));
+}
+function enclosed(x,y){
+ let inside=false;
+ for(let i=0,j=stroke.length-1;i<stroke.length;j=i++){
+  const [a,b]=stroke[i],[c,d]=stroke[j];
+  if((b>y)!==(d>y)&&x<a+(c-a)*(y-b)/(d-b))inside=!inside;
+ }
+ return inside;
+}
+function eligible(o,pl){
+ return !o.dead&&!o.board&&!o.def.veh&&o.team===pl.team&&(!o.own||o.own===pl);
+}
+const paper=$('paper');
+paper.onpointerdown=e=>{
+ if(drawing!==null||e.button!==0)return;
+ drawAgain();drawing=e.pointerId;paper.setPointerCapture(drawing);trace(e);
+ commander=NET.role==='guest'||(SPLIT&&e.clientX>innerWidth/2)?P2:P;
+};
+paper.onpointermove=e=>{if(e.pointerId===drawing)trace(e);};
+paper.onpointercancel=e=>{if(e.pointerId===drawing)drawAgain();};
+paper.onpointerup=e=>{
+ if(e.pointerId!==drawing)return;
+ trace(e);drawing=null;
+ const right=SPLIT&&commander===P2,cam=right?cam2:camera;
+ const width=innerWidth/(SPLIT?2:1);
+ chosen=sold.filter(o=>{
+  if(!eligible(o,commander)||!o.root.visible)return false;
+  const p=o.root.position.clone();p.y+=.8;p.project(cam);
+  return Math.abs(p.z)<=1&&Math.abs(p.x)<=1&&enclosed((right?width:0)+(p.x+1)*width/2,(1-p.y)*innerHeight/2);
+ }).map(o=>o.uid);
+ if(!chosen.length){$('hint').textContent='Aucun soldat sélectionné · Trace un nouveau cercle';return;}
+ $('hint').textContent=chosen.length===1?'1 soldat sélectionné':chosen.length+' soldats sélectionnés';
+ $('groupVillage').hidden=!villages[commander.team]?.alive;
+ $('groupDef').textContent=MODE==='tr'?'Défendre':'Tenir la position';
+ $('groupAtt').textContent=MODE==='def'?'Reprendre la patrouille':'Attaquer';
+ groupMenu.hidden=false;
+};
+function issueGroup(order){
+ const ids=chosen,pl=commander;stopSelection();
+ const send=target=>act(pl,['group',order,{ids,target}]);
+ if(QUAD&&order==='att')openPick(send,'Quelle cible pour ce groupe ?');else send();
+}
+$('groupAtt').onclick=()=>issueGroup('att');
+$('groupDef').onclick=()=>issueGroup('def');
+$('groupVillage').onclick=()=>issueGroup('village');
+function commandGroup(pl,order,data){
+ const ids=data?.ids,target=data?.target;
+ if(QUAD&&order==='att'&&(![1,2,3].includes(target)||!qAlive(target)||!foe(target,pl.team)))return;
+ if(!Array.isArray(ids)||!['def','att','village'].includes(order))return;
+ if(order==='village'&&!villages[pl.team]?.alive)return;
+ const set=new Set(pl.remote?ids.slice(0,70):ids);
+ for(const o of sold){
+  if(!eligible(o,pl)||!set.has(pl.remote?o.uid&4095:o.uid))continue;
+  if(order==='village'){guardVillage(o);continue;}
+  if(MODE!=='tr'){o.hold=order==='def';continue;}
+  o.order=order;o.raid=false;
+  if(order==='def'){o.px=Math.max(-22,Math.min(22,o.root.position.x));if(QUAD)qDef(o);}
+  else if(QUAD)o.tgt=target;
+ }
+}
+
 function act(pl,c){if(NET.role==='guest'){NET.cs=(NET.cs||0)+1;NET.cq=(NET.cq||[]).concat([[NET.cs,...c]]).slice(-8);return;}doAct(pl,c);}
 function doAct(pl,c){if(state!=='play'||!Array.isArray(c)||!PLS.includes(pl))return;if(c[0]==='wsel'&&NET.role!=='guest'){const id=String(c[1]);if((pl.weps||['fusil']).includes(id)){pl.wep=id;snd('place');}return;}const prev=CP||P;ctx(pl);
  try{const k=c[0],a=c[1],b=c[2];
-  if(k==='place'){const it=ITEMS[b|0],i=a|0;if(it&&Number.isInteger(+a)&&i>=0&&i<N*N){if(canPlace(i,it)&&coins>=it.cost)place(i,it);else snd('no');}}
+  if(k==='group')commandGroup(pl,a,b);
+  else if(k==='place'){const it=ITEMS[b|0],i=a|0;if(it&&Number.isInteger(+a)&&i>=0&&i<N*N){if(canPlace(i,it)&&coins>=it.cost)place(i,it);else snd('no');}}
   else if(k==='dep'){const tp=tpOf(a|0);if(tp&&MODE!=='tr'&&(MODE==='atk'||tp.veh)&&(!tp.veh||vehOn()))deployUnit(tp,pl);}
   else if(k==='send'){if(MODE==='tr'&&reserve[a|0])sendRes(a|0,b===2?'village':b?'def':'att');}
   else if(k==='minusOne'&&villages.length)removeOne(pl);
@@ -1724,9 +1859,10 @@ function mkNetUnit(tp,team){const o=tp.veh?vehMesh(tp):soldierMesh(tp);scene.add
  if(MODE==='tr'){const rg=new THREE.Mesh(teamRing,QUAD?QRM[team]||M.ringE:team?M.ringE:M.ringA);rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar((tp.r||.45)*1.6);o.root.add(rg);if(team)o.bar.userData.fg.material=M.barFg;}
  return{def:tp,...o,team,hp:1,maxHp:1,anim:Math.random()*6,tx:0,tz:0,tr:0,net:1};}
 function syncList(arr,str,sz,mk,key){const map=NET[key]||(NET[key]=new Map()),seen=new Set();
- for(let i=0;i+sz<=str.length;i+=sz){const id=d2(str,i);seen.add(id);let o=map.get(id);const ob=mk(str,i,o);if(!ob)continue;if(!o){map.set(id,ob);arr.push(ob);o=ob;o.root.position.set(o.tx,0,o.tz);o.body.rotation.y=o.tr;}}
+ for(let i=0;i+sz<=str.length;i+=sz){const id=d2(str,i);seen.add(id);let o=map.get(id);const ob=mk(str,i,o);if(!ob)continue;if(!o){ob.uid=id;map.set(id,ob);arr.push(ob);o=ob;o.root.position.set(o.tx,0,o.tz);o.body.rotation.y=o.tr;}}
  for(const[id,o]of map)if(!seen.has(id)){map.delete(id);scene.remove(o.root);burst(o.root.position.clone().setY(1),o.def.col,o.def.veh?18:10,5,5);const k=arr.indexOf(o);if(k>=0)arr.splice(k,1);}}
 function applySnap(S){if(!S||typeof S!=='object'||!Array.isArray(S.h))return;const h=S.h.map(v=>fin(v));
+ if(!!villages.length!==Array.isArray(S.vill))setupVillages(Array.isArray(S.vill));
  villageSync(S.vill);wave=h[0];phase=h[1]?'wave':'build';coins=h[2];bhp=h[3];bmax=h[4]||1;lives=h[5];kills=h[6];TB[0].hp=h[7];TB[0].max=h[8]||1;TB[1].hp=h[9];TB[1].max=h[10]||1;aLvl=h[11];
  P.tx=dp(h[12]);P.tz=dp(h[13]);P.face=da(h[14]);P.alive=!!h[15];P.hp=h[16];P.maxHp=h[17]||100;P.respawn=h[18];P.mesh.visible=P.alive;
  const wasHp=P2.hp;P2.hp=h[19];P2.maxHp=h[20]||100;P2.alive=!!h[21];P2.respawn=h[22];P2.mesh.visible=P2.alive;if(P2.hp<wasHp-1){$('vig').style.boxShadow='inset 0 0 160px rgba(229,72,43,.75)';setTimeout(()=>$('vig').style.boxShadow='',180);}
@@ -2108,6 +2244,7 @@ function wingAI(u,dt){
   const q=(target.mesh||target.root).position;
   const range=d.boss?3.5:(d.ranged||d.range>2)?Math.min(10,d.ranged||d.range):1.6+d.r*.55;
   if(dist>range||!lineClear(p,q.x,q.z)){
+   if(u.hold)return;
    const [x,z]=lineClear(p,q.x,q.z)?[q.x,q.z]:pathTo(p,q.x,q.z)||[q.x,q.z];
    const [dx,dz]=steer(p,x,z,d.r,ally?sold:mons,u);
    const v=Math.max(1.8,Math.min(5,d.spd))*(u.frz>0?.5:1);
@@ -2131,7 +2268,7 @@ function wingAI(u,dt){
    }
   }
  }
- if(ally&&!target&&PLS.some(pl=>pl.alive)){
+ if(ally&&!u.hold&&!target&&PLS.some(pl=>pl.alive)){
   const q=PLS.find(pl=>pl.alive).mesh.position;
   if(p.distanceTo(q)>4){
    const [x,z]=pathTo(p,q.x,q.z)||[q.x,q.z];
@@ -2510,9 +2647,9 @@ function protectVillage(v,dt){
   for(const s of guards.slice(3)){s.order='def';s.px=v.x;if(QUAD)qDef(s);}
  }
 }
-function setupVillages(){
+function setupVillages(enabled=OPT.vill){
  clearVillages();
- if(MODE!=='tr'||TRAIN)return;
+ if(!enabled||MODE!=='tr'||TRAIN)return;
  document.body.classList.add('hasVillage');
  $('villageInfo').hidden=false;$('oVillage').hidden=false;
  for(let team=0;team<(QUAD?4:2);team++){

@@ -116,3 +116,9 @@ Le bouton « −1 hab. » ou « Retirer 1 villageois » enlève une personne de 
 Les enfants devenus adultes arrivent comme fantassins en plus du générateur habituel. Le rythme de recrutement augmente avec la population. Dans ton camp, les deux premiers gardent le village et les suivants rejoignent l’assaut. Les ordinateurs affectent trois gardes au village quand ils le peuvent et mobilisent jusqu’à sept défenseurs en fonction du nombre d’ennemis proches. Si le village est désert, son recrutement s’arrête. La victoire dépend toujours des bunkers adverses.
 
 Sélectionne un soldat dans la réserve puis « Protéger le village ». Touche le compteur de population pour rappeler le soldat disponible le plus proche. À la manette, appuie sur le stick gauche (L3) pour un soldat en réserve. Les villages alliés et contrôlés par ordinateur suivent les mêmes règles.
+
+## Menu et ordres de groupe
+
+Dans **Options**, règle la difficulté, les véhicules, l’ambiance, les joueurs, la caméra et le jeu en ligne. Le choix **Villageois · Avec / Sans** s’applique à tous les camps dès la prochaine partie. Sans villageois, il reste le générateur classique. **Règles** présente les objectifs des sept modes.
+
+En partie, appuie sur **Encadrer** et entoure tes soldats au doigt, au stylet ou à la souris. Relâche pour fermer le tracé. Vérifie le nombre de soldats et choisis un ordre ou **Retracer**. En solo, le jeu attend ta décision. Les véhicules et les unités embarquées sont exclus. En 4 bunkers, le choix de cible vaut pour le groupe. Hors des modes à tranchées, les soldats peuvent tenir leur position ou reprendre leur comportement habituel.
