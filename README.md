@@ -107,9 +107,9 @@ Neuf recrues peuvent combattre à la fois. Seuls les survivants peuvent prendre 
 
 ## Villages
 
-En Tranchée, Îles et 4 bunkers, chaque camp dispose de cinq maisons derrière son bunker. Chaque maison commence avec un villageois. Les familles doublent toutes les dix secondes de jeu. Un villageois a un seul point de vie. Les villageois ont 32 apparences, marchent et entrent dans les maisons ou en sortent.
+En Tranchée, Îles et 4 bunkers, chaque camp dispose de cinq maisons derrière son bunker. Chaque maison commence avec un villageois. Les familles doublent toutes les dix secondes de jeu. Un villageois a un seul point de vie. Sur le terrain, les villageois sont en 3D avec 32 apparences. Ils se tournent en marchant et entrent dans les maisons ou en sortent. Les modèles se simplifient au-delà de 300 habitants par village. Au-delà de 3 000, ils se déplacent sans animation des membres.
 
-« Population » montre une figurine par habitant, même pour les personnes à l’intérieur. Touche une zone pour l’agrandir. Avec 30 000 habitants, les 30 000 figurines tiennent sur une seule page. Au-delà de 65 536 habitants, utilise les flèches pour changer de page. La carte 3D simule jusqu’à 65 536 personnages par village. Le compteur conserve le total.
+« Population » montre un portrait 2D par habitant, même pour les personnes à l’intérieur. Touche une zone pour l’agrandir. Avec 30 000 habitants, les 30 000 figurines tiennent sur une seule page. Au-delà de 65 536 habitants, utilise les flèches pour changer de page. La carte 3D simule jusqu’à 65 536 personnages par village. Le compteur conserve le total.
 
 Le bouton « −1 hab. » ou « Retirer 1 villageois » enlève une personne de ton village à chaque pression.
 
