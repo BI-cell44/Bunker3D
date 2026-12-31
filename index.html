@@ -279,6 +279,8 @@ body.hasVillage #vActions{display:flex;gap:4px}
  <p>Élimine les ennemis pour gagner des pièces et améliorer ton équipement à la boutique. Si tu défends un bunker, empêche ses points de vie de tomber à zéro.</p>
  <h3>Donner des ordres</h3>
  <p>Appuie sur Encadrer. Entoure tes soldats sur le terrain avec le doigt, la souris ou un stylet. Relâche et choisis un ordre. Les autres unités gardent leur mission.</p>
+ <h3>Réflexes et alliances</h3>
+ <p>Les soldats tentent d’éviter les obus. À 20 % de vie, ils se replient sauf si leur bunker est menacé. Un médecin peut les remettre sur pied. Dans 4 bunkers, un allié chargé de te protéger rentre chez lui en cas d’alerte et revient après cinq secondes de calme.</p>
  <h3>Villages facultatifs</h3>
  <p>En Tranchée, Îles et 4 bunkers, chaque camp commence avec cinq habitants. La population double toutes les 10 secondes et accélère le recrutement. Un seul coup tue un habitant. Protège les maisons et détruis les bunkers ennemis pour gagner.</p>
  <div id="modeRules"></div></section>
@@ -1019,7 +1021,12 @@ function spawnUnit(tp,x,z,team=0,order,own=null){const o=tp.veh?vehMesh(tp):sold
  if(MODE==='tr'){const rg=new THREE.Mesh(teamRing,QUAD?QRM[team]||M.ringE:team?M.ringE:M.ringA);rg.rotation.x=-Math.PI/2;rg.position.y=.06;rg.scale.setScalar((tp.r||.45)*1.6);o.root.add(rg);if(team)o.bar.userData.fg.material=M.barFg;}
  if(tp.nuke&&team!==0&&MODE==='tr'&&!(QUAD&&ALLY[team]))toast('☢ Bombe atomique ennemie !','Elle vole vers un bunker. Abats-la vite, la défense aérienne aide beaucoup !',3);
  const u={uid:++UID,own,def:tp,...o,hp,maxHp:hp,cd:.3,burn:0,lunge:0,anim:Math.random()*6,dead:false,px:x,pz:z,team,order};sold.push(u);burst(o.root.position.clone().setY(1),tp.col,8,3,4);return u;}
-function unload(s){const p=s.root.position;for(let k=0;k<s.def.carry;k++){const a=k/s.def.carry*Math.PI*2;let x=p.x+Math.cos(a)*1.3,z=p.z+Math.sin(a)*1.3;if(blockedFor(x,z,false)){x=p.x;z=p.z;}spawnUnit(TROOPS[0],x,z,s.team||0,s.order);}
+function unload(s){const p=s.root.position;for(let k=0;k<s.def.carry;k++){const a=k/s.def.carry*Math.PI*2;let x=p.x+Math.cos(a)*1.3,z=p.z+Math.sin(a)*1.3;if(blockedFor(x,z,false)){x=p.x;z=p.z;}const infantry=spawnUnit(TROOPS[0],x,z,s.team||0,s.order,s.own);
+ if(QUAD&&s.order==='def'){
+  if(ALLY[s.team]&&AORD[s.team].m==='def')qDefAt(infantry,alarms[s.team]?s.team:0);
+  else qDef(infantry);
+ }
+}
  s.dead=true;scene.remove(s.root);burst(p.clone().setY(.6),'#b9a27a',14,5,3);snd('place');}
 function hurtSoldier(s,a){if(s.dead||state!=='play')return;if(s.village){if(a>0)loseResident(s);return;}if(s.team===0&&MP!=='vs')a*=DF().dm;if(s.inTr)a*=.5;s.hp-=a;if(s.hp<=0){if(MODE==='tr'&&(QUAD?s.team!==0&&HT===0:(s.team===1||MP==='vs'))){const c=Math.max(2,Math.round(s.def.cost/3*(MP==='vs'?1:DF().coin)+1));reward(c,QUAD?0:1-s.team);kills++;floatText(s.root.position,'+'+c,'#ffd23a');snd('coin');}if(s.def.carry){unload(s);return;}if(MODE==='bkr')wing.losses++;s.dead=true;scene.remove(s.root);burst(s.root.position.clone().setY(1),s.def.col,s.def.veh?24:12,s.def.veh?8:5,5);if(s.def.veh){burst(s.root.position.clone().setY(1),'#ffb020',16,6,6);snd('boom');}}}
 function trapFx(p,dt,fire,hurtFn,ent){const cx=toCell(p.x),cz=toCell(p.z);const g=inB(cx,cz)?grid[idx(cx,cz)]:null;let slow=1;
@@ -1029,6 +1036,89 @@ function steer(p,tx,tz,r,list,self){let dx=tx-p.x,dz=tz-p.z;const L=Math.hypot(d
  for(const o of list){if(o===self||o.dead)continue;const q=o.root.position,ox=p.x-q.x,oz=p.z-q.z,dd=ox*ox+oz*oz,rr=(r+o.def.r)*.85;if(dd<rr*rr&&dd>1e-4){const k=Math.sqrt(dd),f=(rr-k)/rr*1.6;dx+=ox/k*f;dz+=oz/k*f;}}return[dx,dz];}
 function moveBy(p,dx,dz,sp,fly){const nx=p.x+dx*sp,nz=p.z+dz*sp;if(!blockedFor(nx,p.z,fly)&&(fly||terrOK(p.x,p.z,nx,p.z)))p.x=nx;if(!blockedFor(p.x,nz,fly)&&(fly||terrOK(p.x,p.z,p.x,nz)))p.z=nz;}
 function turnTo(body,face,dt){let df=face-body.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));body.rotation.y+=df*Math.min(1,dt*10);}
+// Les alertes suivent le temps de simulation et survivent à une brève perte de vue.
+const alarms=[0,0,0,0];
+function scanBunkers(dt){
+ for(let t=0;t<(QUAD?4:2);t++){
+  alarms[t]=Math.max(0,alarms[t]-dt);
+  if(!qAlive(t))continue;
+  const near=o=>{
+   if(o.dead||o.alive===false||!foe(t,o.team))return false;
+   const p=(o.root||o.mesh).position;
+   return tbDist(p.x,p.z,t)<9;
+  };
+  if(sold.some(near)||PLS.some(near))alarms[t]=5;
+  if(!QUAD||!ALLY[t]||AORD[t].m!=='def')continue;
+  const dest=alarms[t]>0?t:0,ord=AORD[t];
+  if(ord.tgt===dest)continue;
+  if(ord.tgt!==-1||dest===t)toast(QNAME[t]+(dest?' rentre défendre son bunker':' revient te protéger'),' ',2);
+  ord.tgt=dest;
+  for(const u of sold)if(u.team===t&&!u.dead&&u.order!=='village'){
+   u.order='def';qDefAt(u,dest);
+  }
+  qRenderAlly();
+ }
+}
+// Un seul jet de perception par projectile et par soldat, sans invulnérabilité.
+function warnBlast(b,team,end,radius){
+ if(MODE!=='tr')return;
+ for(let t=0;t<(QUAD?4:2);t++){
+  if(foe(team,t)&&tbDist(end.x,end.z,t)<.5)alarms[t]=5;
+ }
+ for(const u of sold){
+  if(u.dead||u.def.veh||u.board||!foe(u.team,team))continue;
+  const p=u.root.position,x=p.x-end.x,z=p.z-end.z;
+  if(Math.hypot(x,z)>radius+.6||Math.random()>.77)continue;
+  if(u.dodge?.shot.life>0&&u.dodge.shot.life<=b.life)continue;
+  const angle=Math.hypot(x,z)>.2?Math.atan2(x,z):Math.atan2(b.v.x,b.v.z)+(Math.random()<.5?-1:1)*Math.PI/2;
+  for(const offset of [0,.8,-.8,1.57,-1.57,Math.PI]){
+   const dx=Math.sin(angle+offset),dz=Math.cos(angle+offset);
+   if(blockedFor(p.x+dx,p.z+dz,false)||!terrOK(p.x,p.z,p.x+dx,p.z+dz))continue;
+   u.dodge={shot:b,end,radius,dx,dz,fast:b.life<.55,delay:.07+Math.random()*.2};break;
+  }
+ }
+}
+function evade(u,dt){
+ const a=u.dodge,p=u.root.position;
+ if(!a)return null;
+ if(a.shot.life<=0){
+  u.dodge=null;return null;
+ }
+ // Attendre hors du rayon au lieu de revenir sous l’obus.
+ a.safe=Math.hypot(p.x-a.end.x,p.z-a.end.z)>a.radius+.35;
+ a.delay-=dt;
+ return a.delay<=0?a:null;
+}
+function wounded(u){
+ if(u.def.veh||u.board||u.maxHp<=0)return false;
+ u.flee=u.hp<=u.maxHp*(u.flee ? .35 : .2);
+ return u.flee;
+}
+function shelter(u){
+ const t=u.team,base=BPOS(t),side=Math.sign(base.z),x=(u.uid%5-2)*1.5;
+ if(ISLE&&Math.sign(u.root.position.z)!==side)return [x,-side*(SEA.shore+2)];
+ return [base.x+x,base.z-side*6];
+}
+function fleeMonsters(u){
+ if(!wounded(u))return null;
+ const p=u.root.position;
+ let threat,dist=10;
+ for(const m of mons){
+  if(m.dead||m.hidden)continue;
+  const q=m.root.position;
+  if(MODE==='def'&&bunkerDist(q.x,q.z)<9)return null;
+  const d=p.distanceTo(q);
+  if(d<dist){dist=d;threat=q;}
+ }
+ if(!threat)return null;
+ const angle=Math.atan2(p.x-threat.x,p.z-threat.z);
+ for(const a of [angle,angle+1,angle-1]){
+  const x=p.x+Math.sin(a)*3,z=p.z+Math.cos(a)*3;
+  if(lineClear(p,x,z))return [x,z];
+ }
+ return null;
+}
+
 function updSoldier(s,dt){const d=s.def,p=s.root.position,atk=MODE==='atk';
  const slow=atk&&!d.fly?trapFx(p,dt,d.fireproof,a=>hurtSoldier(s,a),s):1;if(s.dead)return;
  s.cd-=dt;s.lunge=Math.max(0,s.lunge-dt);let tx,tz,act=null,face=null;
@@ -1051,7 +1141,9 @@ function updSoldier(s,dt){const d=s.def,p=s.root.position,atk=MODE==='atk';
     else if(d.fly){tx=0;tz=0;}
     else{const cx=toCell(p.x),cz=toCell(p.z),j=nextCell(cx,cz);if(j<0){tx=0;tz=0;}else{tx=cellX(j%N);tz=cellX((j/N)|0);const gj=grid[j];
      const reachW=CS/2+(d.range>2?Math.min(d.range,d.structure?8:5):.75+(d.veh?.4:0));if(gj&&gj.def.kind==='wall'&&Math.hypot(tx-p.x,tz-p.z)<reachW)act={w:gj,pos:gj.mesh.position};}}}}}
- const moving=!s.hold&&!act&&tx!==undefined;
+ const escape=fleeMonsters(s);
+ if(escape){act=null;[tx,tz]=escape;}
+ const moving=(!s.hold||escape)&&!act&&tx!==undefined;
  if(act){face=Math.atan2(act.pos.x-p.x,act.pos.z-p.z);if(s.cd<=0)soldierHit(s,act);}
  else if(moving){if(!d.fly&&!atk&&!lineClear(p,tx,tz)){const w=pathTo(p,tx,tz);if(w)[tx,tz]=w;}const[dx,dz]=steer(p,tx,tz,d.r,sold,s);face=Math.atan2(dx,dz);moveBy(p,dx,dz,d.spd*slow*dt,d.fly);}
  if(face!==null)turnTo(s.body,face,dt*(d.veh?.45:1));
@@ -1063,7 +1155,7 @@ function updSoldier(s,dt){const d=s.def,p=s.root.position,atk=MODE==='atk';
 function soldierHit(s,act){const d=s.def,p=s.root.position,dmg=d.dmg*(s.own?1+.25*s.own.lvl.sdmg:s.team!==0?1:1+.25*lvl.sdmg);s.cd=d.rate;s.lunge=.25;HT=s.team;
  const tp=act.pos.clone(),from=new THREE.Vector3(p.x,p.y+1.1,p.z),dir=new THREE.Vector3(tp.x-p.x,0,tp.z-p.z);const len=dir.length()||1;dir.divideScalar(len);
  if(d.nuke){s.dead=true;scene.remove(s.root);nukeAt(p,s.team);return;}
- if(d.id==='tankA'){const from=new THREE.Vector3(p.x,p.y+2.2,p.z),dir=new THREE.Vector3(act.pos.x-p.x,0,act.pos.z-p.z);const L=dir.length()||1;dir.divideScalar(L);const b=shoot(from,dir,0,WM.elec||M.gun,L/1.1,false,true,1.1);b.m.scale.setScalar(3);b.v.y=5.5;b.grav=true;snd('boom');const tp0=act.pos.clone(),tm=s.team,own=s.own;b.impact=()=>{CRED=own||null;nukeAt(tp0,tm,d.dmg*(own?1+.25*own.lvl.sdmg:1),d.splash,false);CRED=null;};return;}
+ if(d.id==='tankA'){const from=new THREE.Vector3(p.x,p.y+2.2,p.z),dir=new THREE.Vector3(act.pos.x-p.x,0,act.pos.z-p.z);const L=dir.length()||1;dir.divideScalar(L);const b=shoot(from,dir,0,WM.elec||M.gun,L/1.1,false,true,1.1);b.m.scale.setScalar(3);b.v.y=5.5;b.grav=true;snd('boom');const tp0=act.pos.clone(),tm=s.team,own=s.own;warnBlast(b,tm,tp0,d.splash);b.impact=()=>{CRED=own||null;nukeAt(tp0,tm,d.dmg*(own?1+.25*own.lvl.sdmg:1),d.splash,false);CRED=null;};return;}
  const hit=a=>{if(act.m)hurt(act.m,a);else if(act.u){act.u.lastBy=s;act.u.lastByT=performance.now();hurtSoldier(act.u,a);}else if(act.pl)hurtPlayer(a,false,act.pl);else if(act.tb!==undefined)hurtTB(act.tb,a*(d.wallMult?1.5:1));else if(act.w)damageBlock(act.w,a*(d.wallMult||1));else hurtBunker(a);};
  if(d.id==='sap'){const c=new THREE.Vector3(p.x,.8,p.z);hit(act.b||act.tb!==undefined?dmg*1.5:dmg);areaHit(s,c,3,60,act.u||act.m);
   burst(c,'#ffb020',24,9,7);burst(c,'#444',10,5,5);snd('boom');shake=Math.max(shake,.3);s.dead=true;scene.remove(s.root);return;}
@@ -1080,6 +1172,7 @@ function soldierHit(s,act){const d=s.def,p=s.root.position,dmg=d.dmg*(s.own?1+.2
   b.m.scale.setScalar(mortar?1.8:big?2:1.3);
   if(mortar){b.v.y+=5*duration;b.grav=true;}
   else snd(big?'boom':'shoot');
+  warnBlast(b,s.team,end,d.splash||3);
   b.impact=()=>{
    HT=s.team;CRED=s.own||null;
    const target=act.u||act.m;
@@ -1220,14 +1313,18 @@ function closePick(){pickCb=null;$('qPick').classList.add('hidden');}
 function qPower(t){let u=0;for(const o of sold)if(o.team===t&&!o.dead)u+=o.def.cost||10;return Math.round(Math.max(0,TB[t].hp)/10+u+EG[t].lvl*40);}
 const qDiffK=()=>.45+(OPT.dv===undefined?50:OPT.dv)*.006;function qPrice(t){return Math.max(20,Math.round(qPower(t)*.2*qDiffK()/5)*5);}
 function qAlly(t,on,px){if(!QUAD||state!=='play'||t<1||t>3||!qAlive(t))return;if(NET.role==='guest'){act(P2,['ally',t,on?1:0]);return;}
- if(!on){if(!ALLY[t])return;ALLY[t]=false;AORD[t]={m:'free',tgt:-1};EG[t].ct=0;toast('Alliance rompue','Le bunker '+QNAME[t]+' redevient ton ennemi.',2.5);snd('no');qRenderAlly();return;}
+ if(!on){if(!ALLY[t])return;if(AORD[t].m==='def')for(const u of sold)if(u.team===t&&!u.dead)qDef(u);ALLY[t]=false;AORD[t]={m:'free',tgt:-1};EG[t].ct=0;toast('Alliance rompue','Le bunker '+QNAME[t]+' redevient ton ennemi.',2.5);snd('no');qRenderAlly();return;}
  if(ALLY[t])return;const foes=[1,2,3].filter(o=>qAlive(o)&&foe(o,0)&&o!==t);if(!foes.length){toast('Impossible','Il doit rester au moins un bunker ennemi.',2);snd('no');return;}
  const c=px||qPrice(t);if(coins<c){snd('no');toast('Pas assez de pièces','Cette alliance coûte '+c+' pièces.',1.8);return;}coins-=c;ALLY[t]=true;if(OFFER&&OFFER.t===t)closeOffer();AORD[t]={m:'free',tgt:-1};
  for(const pl of PLS)if(pl.tgt===t)pl.tgt=undefined;CT[t]=cpuPick(t);EG[t].ct=20;for(const o of sold)if(o.team===t&&o.order==='att')o.tgt=CT[t];
  snd('buy');toast('Alliance avec '+QNAME[t]+' !','Ses unités ne t’attaquent plus et combattent tes ennemis.',3);qRenderAlly();}
-function qDefAt(u,t){u.qx=QP[t][0]*.55+(Math.random()-.5)*10;u.qz=QP[t][1]*.55+(Math.random()-.5)*10;}
+function qDefAt(u,t){
+ // Le bunker est un obstacle solide. Les gardes couvrent son entrée et ses flancs.
+ const [x,z]=QP[t],a=Math.atan2(-x,-z)+(u.uid%9-4)*.36;
+ u.qx=x+6.6*Math.sin(a);u.qz=z+6.6*Math.cos(a);
+}
 function qOrder(t,m,tg){if(!QUAD||state!=='play'||!ALLY[t]||!qAlive(t))return;if(NET.role==='guest'){act(P2,['aord',t,m==='def'?1:0,tg|0]);return;}
- if(m==='def'){AORD[t]={m:'def',tgt:-1};for(const u of sold)if(u.team===t&&!u.dead&&!u.def.heal){u.order='def';qDefAt(u,0);}toast(QNAME[t]+' vient te défendre !','Ses unités se placent devant ton bunker.',2.5);}
+ if(m==='def'){const dest=alarms[t]?t:0;AORD[t]={m:'def',tgt:dest};for(const u of sold)if(u.team===t&&!u.dead){u.order='def';qDefAt(u,dest);}toast(QNAME[t]+(dest?' doit défendre son bunker':' vient te défendre !'),dest?'Renforts dès la fin de l’alerte.':'Ses unités se placent devant ton bunker.',2.5);}
  else{if(!qAlive(tg)||!foe(tg,0))return;AORD[t]={m:'att',tgt:tg};CT[t]=tg;EG[t].ct=1e9;for(const u of sold)if(u.team===t&&!u.dead){u.order='att';u.tgt=tg;}toast(QNAME[t]+' attaque le bunker '+QNAME[tg]+' !','',2.5);}
  snd('place');qRenderAlly();}
 function qHelp(t){if(!QUAD||state!=='play'||!ALLY[t]||!qAlive(t))return;if(NET.role==='guest'){act(P2,['help',t]);return;}const tm=CP?CP.team:0;
@@ -1256,7 +1353,7 @@ $('qOfNo').onclick=()=>{if(OFFER)toast('Offre refusée','',1.2);closeOffer();};
 function qRenderAlly(){const el=$('qAllyL');if(!el)return;if(!QUAD){el.innerHTML='';return;}const me=NET.role==='guest'?P2:P;
  el.innerHTML=[1,2,3].map(t=>{const al=qAlive(t),pw=qPower(t),pr=qPrice(t),last=![1,2,3].some(o=>o!==t&&qAlive(o)&&foe(o,0));
   const st=!al?'<em>Détruit</em>':ALLY[t]?`<button data-al="${t}" data-on="0">Rompre</button>`:last?'<em>Dernier ennemi</em>':`<button class="go" data-al="${t}" data-on="1"${coins<pr?' disabled':''}>S’allier · ${pr}</button>`;
-  const ord=AORD[t].m==='def'?'te défend':AORD[t].m==='att'&&qAlive(AORD[t].tgt)?'attaque '+QNAME[AORD[t].tgt]:'libre';const ob=ALLY[t]&&al?`<div class="qao"><button data-ao="${t}" data-m="def"${AORD[t].m==='def'?' class="on"':''}>Défends-moi</button><button data-ao="${t}" data-m="att"${AORD[t].m==='att'?' class="on"':''}>Attaque un bunker…</button><button class="go" data-hp="${t}">Je te défends</button></div>`:'';
+  const ord=AORD[t].m==='def'?(AORD[t].tgt===t?'défend son bunker':'te défend'):AORD[t].m==='att'&&qAlive(AORD[t].tgt)?'attaque '+QNAME[AORD[t].tgt]:'libre';const ob=ALLY[t]&&al?`<div class="qao"><button data-ao="${t}" data-m="def"${AORD[t].m==='def'?' class="on"':''}>Défends-moi</button><button data-ao="${t}" data-m="att"${AORD[t].m==='att'?' class="on"':''}>Attaque un bunker…</button><button class="go" data-hp="${t}">Je te défends</button></div>`:'';
   return `<div class="qal${ALLY[t]?' on':''}${al?'':' dead'}"><div class="qr"><i style="background:${QCSS[t]}"></i><div><b>${QNAME[t]}${ALLY[t]?' · allié':''}</b><small>${al?Math.ceil(TB[t].hp)+' PV · '+sold.filter(o=>o.team===t&&!o.dead).length+' unités · puissance '+pw+(ALLY[t]?' · ordre : '+ord:'')+[1,2,3].filter(o=>PACT[t][o]>QT).map(o=>' · allié de '+QNAME[o]).join(''):'—'}</small></div>${st}</div>${ob}</div>`;}).join('');}
 function openAlly(){if(!QUAD||state!=='play')return;qRenderAlly();$('qAlly').classList.remove('hidden');}
 function closeAlly(){$('qAlly').classList.add('hidden');}
@@ -1269,7 +1366,7 @@ function pool(L){const P0=['fant','sap','mitr'],P1=['lourd','flam','med','gren',
  let ids=[...P0];if(L>=1)ids.push(...P1);if(L>=2)ids.push(...P2);if(vehOn()){if(L>=2)ids.push(...V2);if(L>=3)ids.push(...V3,'bomb','tankA');}if(L>=2)ids.push('nuke');
  const r=ids.map(id=>TROOPS.find(t=>t.id===id)||VEH.find(t=>t.id===id)||RARE.find(t=>t.id===id));if(ISLE&&MODE==='tr')r.push(BOAT);return r;}
 function pick(L,allowBoat=true){const pl=pool(L).filter(t=>allowBoat||!t.boat);const w=pl.map(t=>t.w!==undefined?t.w:t.veh?1.2:t.id==='fant'?3:2);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pl.length;i++){r-=w[i];if(r<=0)return pl[i];}return pl[0];}
-function setupTrench(){setupVillages();if(QUAD){for(let t=0;t<4;t++){TB[t].max=TB[t].hp=t?Math.round([0,2500,3200,4000][t]*DF().bunk):3000;QB[t].scale.y=1;Object.assign(EG[t],{t:3+t,lvl:0,time:0,ct:0});CT[t]=0;ALLY[t]=false;AORD[t]={m:'free',tgt:-1};PACT[t].fill(0);EG[t].sos=false;}QT=0;closeOffer();qRenderAlly();coins=Math.round(60*DF().coin);P.gt=2;P2.gt=2;reserve=[pick(0),pick(0)];P.tgt=P2.tgt=undefined;const q=qSpawn(0);P.mesh.position.set(q[0],0,q[1]);P2.mesh.position.set(q[0]+2,0,q[1]);for(let t=0;t<4;t++)for(let k=0;k<2;k++){const[x,z]=qSpawn(t);qDef(spawnUnit(TROOPS[0],x,z,t,'def'));}renderReserve();return;}
+function setupTrench(){alarms.fill(0);setupVillages();if(QUAD){for(let t=0;t<4;t++){TB[t].max=TB[t].hp=t?Math.round([0,2500,3200,4000][t]*DF().bunk):3000;QB[t].scale.y=1;Object.assign(EG[t],{t:3+t,lvl:0,time:0,ct:0});CT[t]=0;ALLY[t]=false;AORD[t]={m:'free',tgt:-1};PACT[t].fill(0);EG[t].sos=false;}QT=0;closeOffer();qRenderAlly();coins=Math.round(60*DF().coin);P.gt=2;P2.gt=2;reserve=[pick(0),pick(0)];P.tgt=P2.tgt=undefined;const q=qSpawn(0);P.mesh.position.set(q[0],0,q[1]);P2.mesh.position.set(q[0]+2,0,q[1]);for(let t=0;t<4;t++)for(let k=0;k<2;k++){const[x,z]=qSpawn(t);qDef(spawnUnit(TROOPS[0],x,z,t,'def'));}renderReserve();return;}
  TB[0].max=TB[0].hp=3000;TB[1].max=TB[1].hp=Math.round(3000*DF().bunk);coins=Math.round(60*DF().coin);P.gt=2;P2.gt=2;egen.t=3;egen.lvl=0;egen.time=0;reserve=[pick(0),pick(0)];
  const spawnZ=ISLE?SEA.spawn:17;P.mesh.position.set(0,0,spawnZ);if(MP==='vs'){P2.team=1;P2.mesh.position.set(0,0,-spawnZ);}else P2.mesh.position.set(2,0,spawnZ);for(let k=0;k<3;k++)spawnUnit(TROOPS[0],(k-1)*6,TRZ[1],1,'def');if(MP==='vs')for(let k=0;k<3;k++)spawnUnit(TROOPS[0],(k-1)*6,TRZ[0],0,'def');renderReserve();}
 function renderReserve(){const cap=resCap();let h='';for(let i=0;i<cap;i++){const it=reserve[i];h+=it?`<div class="slot${i===selR?' sel':''}" data-i="${i}" title="${it.name} : ${it.desc}"><span class="k">${i<9?i+1:''}</span><div class="ic" style="background:${it.col}"></div><div class="n">${it.name}</div><div class="c">${it.veh?'Véhicule':'Soldat'}</div></div>`:`<div class="slot empty"><div class="ic" style="background:transparent;border:1px dashed var(--dim)"></div><div class="n">vide</div></div>`;}
@@ -1291,16 +1388,16 @@ $('villageInfo').onclick=()=>act(NET.role==='guest'?P2:P,['guard']);
 $('oAtt').onclick=()=>{if(QUAD&&selR>=0){const i=selR;openPick(()=>{if(reserve[i])sendRes(i,'att');closeOrder();});return;}if(selR>=0)sendRes(selR,'att');closeOrder();};$('oDef').onclick=()=>{if(selR>=0)sendRes(selR,'def');closeOrder();};
 function allOrder(o){if(MODE!=='tr'||state!=='play')return;if(NET.role==='guest'){act(P2,['all',o==='def'?1:0]);return;}if(ISLE&&o==='att'){const tm=CP?CP.team:0;let n=0;for(const b of BOATS)if(b.team===tm&&b.st==='dock'&&b.cargo.length){boatGo(b);n++;}if(n)toast(n+' bateau'+(n>1?'x':'')+' à l’attaque !','',1.6);}while(reserve.length)sendRes(0,o);const tm=CP?CP.team:0;for(const u of sold)if(u.team===tm&&!u.def.heal&&(!two()||!u.own||u.own===CP)){u.order=o;if(o==='def'){u.px=(Math.random()*2-1)*22;if(QUAD)qDef(u);}else if(QUAD)u.tgt=(CP||P).tgt;}closeOrder();toast(o==='att'?(QUAD&&(CP||P).tgt>0?'À l’attaque du bunker '+QNAME[(CP||P).tgt]+' !':'Tous à l’attaque !'):'Tous en défense !','',1.4);}
 $('allAtt').onclick=()=>{if(QUAD)openPick(()=>allOrder('att'));else allOrder('att');};$('allDef').onclick=()=>allOrder('def');
-function hurtTB(t,a){if(state!=='play')return;if(TRAIN){TB[t].hp-=a;if(TB[t].hp<=0){TB[t].hp=TB[t].max;burst(new THREE.Vector3(0,3,BZ[t]),'#ffb020',40,12,8);snd('boom');toast(t?'Bunker ennemi détruit !':'Ton bunker est tombé !','Entraînement : il est reconstruit.',2);}return;}if(QUAD){if(TB[t].hp<=0)return;if(t===0)a*=DF().dm;TB[t].hp-=a;const B=BPOS(t);if(Math.random()<.3)burst(new THREE.Vector3(B.x+(Math.random()-.5)*5,2,B.z+(Math.random()-.5)*5),'#8c8a82',3,3,2);if(t===0)shake=Math.max(shake,.12);if(TB[t].hp<=0)qDown(t);return;}if(t===0&&MP!=='vs')a*=DF().dm;TB[t].hp-=a;if(Math.random()<.3)burst(new THREE.Vector3((Math.random()-.5)*5,2,BZ[t]+(t?2.5:-2.5)),'#8c8a82',3,3,2);if(t===0)shake=Math.max(shake,.12);
+function hurtTB(t,a){if(state!=='play')return;if(a>0)alarms[t]=5;if(TRAIN){TB[t].hp-=a;if(TB[t].hp<=0){TB[t].hp=TB[t].max;burst(new THREE.Vector3(0,3,BZ[t]),'#ffb020',40,12,8);snd('boom');toast(t?'Bunker ennemi détruit !':'Ton bunker est tombé !','Entraînement : il est reconstruit.',2);}return;}if(QUAD){if(TB[t].hp<=0)return;if(t===0)a*=DF().dm;TB[t].hp-=a;const B=BPOS(t);if(Math.random()<.3)burst(new THREE.Vector3(B.x+(Math.random()-.5)*5,2,B.z+(Math.random()-.5)*5),'#8c8a82',3,3,2);if(t===0)shake=Math.max(shake,.12);if(TB[t].hp<=0)qDown(t);return;}if(t===0&&MP!=='vs')a*=DF().dm;TB[t].hp-=a;if(Math.random()<.3)burst(new THREE.Vector3((Math.random()-.5)*5,2,BZ[t]+(t?2.5:-2.5)),'#8c8a82',3,3,2);if(t===0)shake=Math.max(shake,.12);
  if(TB[t].hp<=0){TB[t].hp=0;state='over';closeOrder();burst(new THREE.Vector3(0,3,BZ[t]),'#ffb020',60,14,10);snd('boom');shake=.8;
   $('ovh').textContent=MP==='vs'?(t?'Le joueur 1 gagne !':'Le joueur 2 gagne !'):t?'Victoire !':'Ton bunker est tombé';$('ovtxt').textContent=t?`Le bunker ennemi est détruit. Tu as éliminé ${kills} unités ennemies.`:`L’armée adverse a détruit ton bunker. Tu as éliminé ${kills} unités ennemies. Améliore ton générateur plus tôt la prochaine fois.`;
   $('next').style.display='none';$('again').textContent='Rejouer';setTimeout(()=>{if(state==='over')$('over').classList.remove('hidden');},900);}}
-function updTr(dt){villageTick(dt);for(const pl of PLS){if(pl.team===1&&MP!=='vs')continue;const e=E(pl);pl.gt=(pl.gt===undefined?2:pl.gt)-dt;if(pl.gt<=0){if(e.reserve.length<6+2*e.lvl.gcap){e.reserve.push(pick(e.lvl.glvl));if(pl===CP)renderReserve();snd('buy');}pl.gt=6*.85**e.lvl.gspd;}}
+function updTr(dt){scanBunkers(dt);villageTick(dt);for(const pl of PLS){if(pl.team===1&&MP!=='vs')continue;const e=E(pl);pl.gt=(pl.gt===undefined?2:pl.gt)-dt;if(pl.gt<=0){if(e.reserve.length<6+2*e.lvl.gcap){e.reserve.push(pick(e.lvl.glvl));if(pl===CP)renderReserve();snd('buy');}pl.gt=6*.85**e.lvl.gspd;}}
  if(QUAD){QT+=dt;if(OFFER&&(QT>OFFER.until||!qAlive(OFFER.t)||ALLY[OFFER.t]))closeOffer();
   for(let a=1;a<4;a++)for(let b=a+1;b<4;b++)if(PACT[a][b]>0&&(PACT[a][b]<=QT||!qAlive(a)||!qAlive(b))){if(qAlive(a)&&qAlive(b))toast('Fin de l’alliance '+QNAME[a]+' / '+QNAME[b],'Ils redeviennent ennemis.',2.4);PACT[a][b]=PACT[b][a]=0;}
   for(let t=1;t<4;t++){if(!qAlive(t))continue;const g=EG[t];if(!g.sos&&TB[t].hp<TB[t].max*.4){g.sos=true;qSOS(t);}g.time+=dt;g.lvl=Math.min(3,Math.floor(g.time/DF().eup));g.ct-=dt;const ao=AORD[t];if(ALLY[t]&&ao.m==='att'&&!(qAlive(ao.tgt)&&foe(ao.tgt,t))){AORD[t]={m:'free',tgt:-1};g.ct=0;}
   if(g.ct<=0||!foe(CT[t],t)||!qAlive(CT[t])){g.ct=18+Math.random()*14;CT[t]=cpuPick(t);}
-  g.t-=dt;if(g.t<=0){g.t=DF().gen*1.15*(.85+Math.random()*.4);const tp=pick(g.lvl);const nd=sold.filter(u=>u.team===t&&u.order==='def').length;const am=ALLY[t]?AORD[t].m:'free';const order=tp.nuke?'att':am==='def'?'def':tp.heal?'att':nd<(am==='att'?1:2+g.lvl)?'def':'att';const[sx,sz]=qSpawn(t);const u=spawnUnit(tp,sx,sz,t,order);if(am==='def'&&!tp.heal)qDefAt(u,0);else qDef(u);u.tgt=CT[t];}}}
+  g.t-=dt;if(g.t<=0){g.t=DF().gen*1.15*(.85+Math.random()*.4);const tp=pick(g.lvl);const nd=sold.filter(u=>u.team===t&&u.order==='def').length;const am=ALLY[t]?AORD[t].m:'free';const order=tp.nuke?'att':am==='def'?'def':tp.heal?'att':nd<(am==='att'?1:2+g.lvl)?'def':'att';const[sx,sz]=qSpawn(t);const u=spawnUnit(tp,sx,sz,t,order);if(am==='def')qDefAt(u,alarms[t]?t:0);else qDef(u);u.tgt=CT[t];}}}
  else if(TRAIN){coins=99999;for(const pl of PLS)if(pl!==CP)pl.coins=99999;for(const pl of PLS)if(pl.gt>1)pl.gt=1;
   if(TGEN.s){TGEN.ts-=dt;if(TGEN.ts<=0){TGEN.ts=2.2;const L=TROOPS.filter(t=>!t.heal||Math.random()<.3),tp=L[Math.random()*L.length|0];const u=spawnUnit(tp,(Math.random()*2-1)*3.5,-19,1,Math.random()<.65?'att':'def');u.px=u.order==='def'?(Math.random()*2-1)*22:u.root.position.x;}}
   if(TGEN.v){TGEN.tv-=dt;if(TGEN.tv<=0){TGEN.tv=4.5;const L=VEH.concat(RARE.filter(t=>!t.nuke)),tp=L[Math.random()*L.length|0];const u=spawnUnit(tp,(Math.random()*2-1)*3.5,-19,1,tp.heal?'att':Math.random()<.7?'att':'def');u.px=u.order==='def'?(Math.random()*2-1)*22:u.root.position.x;}}}
@@ -1309,7 +1406,7 @@ function updTr(dt){villageTick(dt);for(const pl of PLS){if(pl.team===1&&MP!=='vs
   const order=tp.heal||tp.nuke?'att':nd<3+egen.lvl?'def':'att';const u=spawnUnit(tp,(Math.random()*2-1)*3.5,ISLE?-SEA.spawn-2:-19,1,order);u.px=order==='def'?(Math.random()*2-1)*22:u.root.position.x;}}
  TURS.length=0;for(const g of grid)if(g&&(g.def.id==='tourelle'||g.def.id==='dca'))TURS.push(g);
  for(const u of sold)if(!u.dead){CRED=u.own||null;HT=-1;updTrench(u,dt);}CRED=null;sold=sold.filter(u=>!u.dead);}
-function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?qTgt(s):1-s.team,ebz=BZ[et],tz0=TRZ[s.team],guard=s.order==='village'&&villages[s.team],spot=guard?guardSpot(s):null,dx0=guard?spot[0]:QUAD?s.qx:s.px,dz0=guard?spot[1]:QUAD?s.qz:tz0,EB=BPOS(et);if(ISLE&&isleAtt(s,dt))return;
+function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?qTgt(s):1-s.team,ebz=BZ[et],tz0=TRZ[s.team],guard=s.order==='village'&&villages[s.team],spot=guard?guardSpot(s):null,dx0=guard?spot[0]:QUAD?s.qx:s.px,dz0=guard?spot[1]:QUAD?s.qz:tz0,EB=BPOS(et);if(ISLE&&!wounded(s)&&isleAtt(s,dt))return;
  {const gx=toCell(p.x),gz=toCell(p.z),gb=inB(gx,gz)?grid[idx(gx,gz)]:null;s.slow=!d.fly&&(gb?foe(gb.team||0,s.team):!me&&!QUAD)?trapFx(p,dt,d.fireproof,a=>{HT=gb?(gb.team||0):-1;hurtSoldier(s,a);},s):1;}if(s.dead)return;s.cd-=dt;s.lunge=Math.max(0,s.lunge-dt);let tx,tz,act=null,face=null;s.inTr=lev(p.x,p.z)==='P';
  let best=null,bd=1e9;const skip=s.order==='att'&&d.ignore;
  const rng=d.range>2&&d.id!=='mort';
@@ -1318,7 +1415,9 @@ function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?q
  if(s.lastBy&&!s.lastBy.dead&&!skip&&performance.now()-s.lastByT<6000&&foe(s.lastBy.team,s.team)){const q=s.lastBy.root.position,dd=Math.hypot(q.x-p.x,q.z-p.z);if(dd<(d.range>2?d.range:3)+8&&(!best||dd<bd+4)){best=s.lastBy;bd=dd;}}else s.lastBy=null;
  const ag=d.range>2?d.range+(s.order==='att'?3:1):(s.order==='att'?8:6);
  // La garde reste près des maisons. Les assaillants privilégient les combattants.
- if(guard&&best){
+ const escort=QUAD&&ALLY[s.team]&&AORD[s.team].m==='def'&&s.order==='def';
+ if(escort&&best&&Math.hypot(p.x-dx0,p.z-dz0)>9)best=null;
+ if((guard||escort)&&best){
   const q=(best.mesh||best.root).position;
   if(Math.hypot(q.x-dx0,q.z-dz0)>Math.max(7,d.range))best=null;
  }
@@ -1333,7 +1432,7 @@ function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?q
  if(d.heal){const HR=d.healR||6;for(const o of sold){if(o!==s&&!o.dead&&o.team===s.team&&o.hp<o.maxHp&&o.root.position.distanceTo(p)<HR)o.hp=Math.min(o.maxHp,o.hp+d.heal*dt);}
   for(const pl of PLS)if(pl.team===s.team&&pl.alive&&pl.hp<pl.maxHp&&pl.mesh.position.distanceTo(p)<HR)pl.hp=Math.min(pl.maxHp,pl.hp+d.heal*dt);
   let f=null,fd=1e9;for(const o of sold){if(o===s||o.dead||o.team!==s.team||o.def.heal)continue;const dd=o.root.position.distanceTo(p);if(dd<fd){fd=dd;f=o;}}
-  if(guard){if(Math.hypot(dx0-p.x,dz0-p.z)>.8){tx=dx0;tz=dz0;}}else if(f){const fp=f.root.position;if(Math.hypot(fp.x-p.x,fp.z-p.z)>2.5){tx=fp.x;tz=fp.z+(me?1.5:-1.5);}}else if(Math.hypot(dx0-p.x,dz0-p.z)>1){tx=dx0;tz=dz0;}}
+  if(guard||escort){if(Math.hypot(dx0-p.x,dz0-p.z)>.8){tx=dx0;tz=dz0;}}else if(f){const fp=f.root.position;if(Math.hypot(fp.x-p.x,fp.z-p.z)>2.5){tx=fp.x;tz=fp.z+(me?1.5:-1.5);}}else if(Math.hypot(dx0-p.x,dz0-p.z)>1){tx=dx0;tz=dz0;}}
  else if(d.carry){if(bd<7||tbDist(p.x,p.z,et)<9||(s.order==='def'&&(QUAD?Math.hypot(p.x-dx0,p.z-dz0)<2:Math.abs(p.z-tz0)<1.5))){unload(s);return;}if(QUAD){tx=s.order==='def'?dx0:EB.x+Math.max(-3.4,Math.min(3.4,p.x-EB.x));tz=s.order==='def'?dz0:EB.z+Math.max(-3.4,Math.min(3.4,p.z-EB.z));}else{tx=s.order==='def'?s.px:Math.max(-3,Math.min(3,p.x));tz=s.order==='def'?tz0:ebz;}}
  else{
   if(best&&bd<ag){const q=best.isPlayer?best.mesh.position:best.root.position,reach=d.range>2?d.range:d.range+(best.isPlayer?.4:best.def.r)+(d.r||.45);
@@ -1345,8 +1444,22 @@ function updTrench(s,dt){const d=s.def,p=s.root.position,me=s.team===0,et=QUAD?q
    else if(s.order==='att'){const bdist=tbDist(p.x,p.z,et),reachB=d.range>2?Math.min(d.range,d.id==='mort'?16:7):.6;
     if(bdist<reachB)act={tb:et,pos:new THREE.Vector3(EB.x+Math.max(-3,Math.min(3,p.x-EB.x)),1,EB.z+Math.max(-3,Math.min(3,p.z-EB.z)))};else if(QUAD){tx=EB.x+Math.max(-3.4,Math.min(3.4,p.x-EB.x));tz=EB.z+Math.max(-3.4,Math.min(3.4,p.z-EB.z));}else{tx=Math.max(-2.5,Math.min(2.5,p.x));tz=ebz;}}
    else if(Math.hypot(dx0-p.x,dz0-p.z)>.8){tx=dx0;tz=dz0;}}}
- const moving=!act&&tx!==undefined;
- if(act){face=Math.atan2(act.pos.x-p.x,act.pos.z-p.z);if(s.cd<=0){soldierHit(s,act);if(act.u?.village)s.raid=false;}}
+ const dodge=evade(s,dt),weak=wounded(s);
+ if(weak&&!alarms[s.team]&&!(escort&&alarms[0])){
+  // Un blessé allié rejoint l'arrière de la formation qu'il protège.
+  const [x,z]=escort?[dx0,dz0]:shelter(s);
+  if(Math.hypot(x-p.x,z-p.z)>1.5){act=null;tx=x;tz=z;}
+  else{tx=tz=undefined;if(!act?.u&&!act?.pl)act=null;}
+ }else if(weak&&!escort&&alarms[s.team]&&(!ISLE||Math.sign(p.z)===Math.sign(BZ[s.team]))){
+  if(tbDist(p.x,p.z,s.team)>11){act=null;[tx,tz]=shelter(s);}
+  else if(!act&&(!best||bd>=ag)){[tx,tz]=shelter(s);}
+ }
+ const moving=dodge?!dodge.safe:!act&&tx!==undefined;
+ if(dodge){
+  face=Math.atan2(dodge.dx,dodge.dz);
+  if(!dodge.safe)moveBy(p,dodge.dx,dodge.dz,dt*Math.min(11,d.spd*(dodge.fast?3.2:1.85))*(s.slow||1)*(s.frz>0?.5:1),false);
+  s.frz=Math.max(0,(s.frz||0)-dt);
+ }else if(act){face=Math.atan2(act.pos.x-p.x,act.pos.z-p.z);if(s.cd<=0){soldierHit(s,act);if(act.u?.village)s.raid=false;}}
  else if(moving){if(!d.fly){const w=pathTo(p,tx,tz);if(w)[tx,tz]=w;else[tx,tz]=route(p,tx,tz);}const[dx,dz]=steer(p,tx,tz,d.r,sold,s);face=Math.atan2(dx,dz);
   if(!d.fly){const ax=toCell(p.x+dx*1.3),az=toCell(p.z+dz*1.3),g=inB(ax,az)&&grid[idx(ax,az)];if(g&&g.def.kind==='wall'&&foe(g.team||0,s.team)){act={w:g,pos:g.mesh.position};if(s.cd<=0){soldierHit(s,act);if(act.u?.village)s.raid=false;}}}
   if(!act)moveBy(p,dx,dz,d.spd*dt*(s.slow||1)*(s.frz>0?(s.frz-=dt,.5):1),d.fly);}
@@ -2240,7 +2353,11 @@ function wingAI(u,dt){
   wingCloak(u,false);u.cd=.48;
  }
  let moving=false;
- if(target){
+ const escape=ally&&!MON[u.t]?fleeMonsters(u):null;
+ if(escape){
+  const [dx,dz]=steer(p,...escape,d.r,sold,u);
+  moveBy(p,dx,dz,dt*d.spd,false);turnTo(u.body,Math.atan2(dx,dz),dt);moving=true;
+ }else if(target){
   const q=(target.mesh||target.root).position;
   const range=d.boss?3.5:(d.ranged||d.range>2)?Math.min(10,d.ranged||d.range):1.6+d.r*.55;
   if(dist>range||!lineClear(p,q.x,q.z)){
@@ -2268,7 +2385,7 @@ function wingAI(u,dt){
    }
   }
  }
- if(ally&&!u.hold&&!target&&PLS.some(pl=>pl.alive)){
+ if(ally&&!escape&&!u.hold&&!target&&PLS.some(pl=>pl.alive)){
   const q=PLS.find(pl=>pl.alive).mesh.position;
   if(p.distanceTo(q)>4){
    const [x,z]=pathTo(p,q.x,q.z)||[q.x,q.z];
@@ -2637,6 +2754,7 @@ function protectVillage(v,dt){
  v.danger=enemies[0]||null;
  const roster=sold.filter(o=>!o.dead&&o.team===v.team&&!o.board&&!o.def.carry&&!o.def.heal&&!o.def.ignore&&
    (!ISLE||o.def.fly||Math.sign(o.root.position.z)===v.side));
+ if(QUAD&&ALLY[v.team]&&AORD[v.team].m==='def')return;
  const guards=roster.filter(o=>o.order==='village');
  const required=Math.min(7,3+enemies.length);
  if(guards.length<required){
@@ -2700,7 +2818,7 @@ function guardVillage(s){
 }
 function villageRecruit(v){
  const t=v.team,guards=sold.filter(s=>!s.dead&&s.team===t&&s.order==='village').length;
- const defend=guards<(t&&MP!=='vs'?(v.danger?6:3):2),offset=(v.born%2?1:-1)*(QUAD?5:6);
+ const defend=!(QUAD&&ALLY[t]&&AORD[t].m==='def')&&guards<(t&&MP!=='vs'?(v.danger?6:3):2),offset=(v.born%2?1:-1)*(QUAD?5:6);
  const u=spawnUnit(TROOPS[0],v.x+offset,v.z-v.side*3.9,t,defend?'village':'att');
  v.born++;
  if(defend)guardVillage(u);
@@ -2708,7 +2826,7 @@ function villageRecruit(v){
   u.raid=v.born%3===0;
   if(QUAD){
    qDef(u);u.tgt=t?CT[t]:P.tgt;
-   if(t&&ALLY[t]&&AORD[t].m==='def'){u.order='def';qDefAt(u,0);}
+   if(t&&ALLY[t]&&AORD[t].m==='def'){u.order='def';qDefAt(u,alarms[t]?t:0);}
   }
  }
 }

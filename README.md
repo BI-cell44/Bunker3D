@@ -122,3 +122,11 @@ Sélectionne un soldat dans la réserve puis « Protéger le village ». Touche 
 Dans **Options**, règle la difficulté, les véhicules, l’ambiance, les joueurs, la caméra et le jeu en ligne. Le choix **Villageois · Avec / Sans** s’applique à tous les camps dès la prochaine partie. Sans villageois, il reste le générateur classique. **Règles** présente les objectifs des sept modes.
 
 En partie, appuie sur **Encadrer** et entoure tes soldats au doigt, au stylet ou à la souris. Relâche pour fermer le tracé. Vérifie le nombre de soldats et choisis un ordre ou **Retracer**. En solo, le jeu attend ta décision. Les véhicules et les unités embarquées sont exclus. En 4 bunkers, le choix de cible vaut pour le groupe. Hors des modes à tranchées, les soldats peuvent tenir leur position ou reprendre leur comportement habituel.
+
+## Comportement des soldats
+
+Les fantassins peuvent repérer un obus de mortier, de tank ou une roquette tirée par une unité. Leur réaction prend de 70 à 270 ms. Ils essaient de sortir du rayon de l’explosion et attendent l’impact avant de revenir. Un tir proche, un mur ou une réaction tardive peuvent les en empêcher.
+
+À 20 % de vie, les soldats cherchent à se mettre à l’abri. En Tranchée, Îles et 4 bunkers, ils reprennent leur mission au-dessus de 35 % de vie. Si leur bunker est attaqué, sa défense passe avant le repli.
+
+Dans 4 bunkers, « Défends-moi » place les alliés devant l’entrée et sur les flancs du bunker. Un ennemi proche de leur propre bunker, un obus dirigé sur lui ou des dégâts déclenchent leur rappel. Après cinq secondes sans menace, ils reviennent automatiquement. Le panneau Alliances indique quel bunker ils défendent.
