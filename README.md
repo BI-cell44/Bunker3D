@@ -130,3 +130,13 @@ Les fantassins peuvent repérer un obus de mortier, de tank ou une roquette tir�
 À 20 % de vie, les soldats cherchent à se mettre à l’abri. En Tranchée, Îles et 4 bunkers, ils reprennent leur mission au-dessus de 35 % de vie. Si leur bunker est attaqué, sa défense passe avant le repli.
 
 Dans 4 bunkers, « Défends-moi » place les alliés devant l’entrée et sur les flancs du bunker. Un ennemi proche de leur propre bunker, un obus dirigé sur lui ou des dégâts déclenchent leur rappel. Après cinq secondes sans menace, ils reviennent automatiquement. Le panneau Alliances indique quel bunker ils défendent.
+
+## Usine d’armes
+
+Dans **Options → Usine**, choisis Avec ou Sans avant de jouer. L’usine est activée par défaut. En partie, règle la puissance, la cadence et la portée sur cinq niveaux chacun. Le prix et le temps par arme augmentent à chaque niveau, de 12 pièces et 3 secondes à 112 pièces et 15 secondes.
+
+Les lots de 1, 3 ou 5 sont payés à la commande et produits un exemplaire à la fois. La partie continue quand l’usine est ouverte. Le stock et la file réunis peuvent contenir 50 armes par joueur. Chaque arme prête équipe automatiquement un nouveau soldat dans l’ordre de fabrication. Les unités déjà déployées gardent leur équipement, même après un trajet en bateau. Les véhicules et les monstres ne consomment aucune arme. Les médecins améliorent leurs soins. Dans Défendre, l’usine permet de déployer un fantassin pour 10 pièces si une arme est prête.
+
+## Frappe aérienne
+
+Dans **Boutique → Soutien**, achète une frappe pour 350 pièces, puis touche le centre de la zone à viser. Annuler la visée conserve la frappe pour plus tard. L’avion effectue cinq largages en ligne. Chaque impact inflige 125 dégâts aux unités ennemies et 90 aux bunkers adverses à portée. Les alliés sont épargnés. La frappe reste disponible sans usine.
